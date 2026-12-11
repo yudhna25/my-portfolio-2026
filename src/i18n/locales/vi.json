@@ -69,17 +69,35 @@
         "caseStudyLabel": "Case study coming soon",
         "previewAlt": "Ảnh giới thiệu ứng dụng VERIS"
       },
-      "viePerfume": {
-        "title": "VIE PERFUME",
-        "category": "Graphic Design",
-        "description": "Bộ nhận diện thương hiệu toàn diện cho dòng nước hoa cao cấp. Typography tối giản và thiết kế bao bì gói trọn sự thanh lịch của hương thơm.",
+      "finshield": {
+        "title": "FINSHIELD AI",
+        "category": "Product Design",
+        "event": "MoMo Tech Contest 2026",
+        "description": "Lá chắn chống lừa đảo trước khi tiền rời ví: đọc tin nhắn, ảnh bill, mã VietQR và chỉ ra vì sao đáng ngờ, kèm phanh 15 giây và người thân xem giúp. Bắt đúng 6/6 ca nguy hiểm nhất, 0/17 báo nhầm.",
         "tags": [
-          "Branding",
-          "Packaging",
-          "Visual Identity"
+          "Product Design",
+          "UX Research",
+          "Chống lừa đảo"
         ],
-        "caseStudyLabel": "Case study coming soon",
-        "previewAlt": "Ảnh nhận diện thương hiệu nước hoa VIE"
+        "story": [
+          {
+            "label": "Vấn đề",
+            "text": "Nạn nhân thường chỉ kể với người thân khi tiền đã mất. Phút nguy hiểm nhất là ngay trước khi bấm Chuyển."
+          },
+          {
+            "label": "Vai trò",
+            "text": "Trưởng nhóm ba người: nghiên cứu, luồng UX, giao diện, pitch, video và một phần code."
+          },
+          {
+            "label": "Cách làm",
+            "text": "Năm lớp, AI chỉ chạy khi cần; luật chặn mới chỉ có hiệu lực khi con người duyệt."
+          },
+          {
+            "label": "Kết quả",
+            "text": "Trên 43 ca chưa gặp: chấm đúng 19/20 ca rủi ro cao, chặn 4/4 lần lừa AI, khoảng 14 đồng mỗi lượt."
+          }
+        ],
+        "previewAlt": "Màn hình kết quả của FinShield AI ở nền tối: chữ Dừng lại màu đỏ, mức nguy hiểm 98/100 và bản đồ 3D vùng bị chỉnh sửa trên một ảnh bill giả"
       },
       "stellarOdyssey": {
         "title": "STELLAR ODYSSEY",
@@ -120,14 +138,14 @@
     "constellations": {
       "edura": "Centaurus",
       "veris": "Gemini",
-      "vie": "Cygnus",
+      "finshield": "Scutum",
       "odyssey": "Lyra",
       "kintra": "Taurus"
     },
     "myths": {
       "edura": "Chiron, người thầy của các anh hùng",
       "veris": "Castor và Pollux, hai linh hồn không rời",
-      "vie": "Thiên nga bay dọc dải Ngân Hà",
+      "finshield": "Tấm khiên của vua Jan III Sobieski, người giữ thành Vienna năm 1683",
       "odyssey": "Cây đàn của Orpheus, người xuống tận cõi tối rồi tìm được đường về",
       "kintra": "Con bò trắng đưa nàng Europa vượt biển sang một miền đất mới"
     },
@@ -140,9 +158,9 @@
         "name": "Tinh vân Sứa",
         "line": "Một ngôi sao nổ tung từ hàng nghìn năm trước, để lại dưới chân đôi song sinh một con sứa ánh sáng vẫn lặng lẽ trôi."
       },
-      "vie": {
-        "name": "Albireo",
-        "line": "Một ngôi sao vàng và một ngôi sao lam tựa vào nhau nơi mỏ thiên nga; đến nay vẫn chưa ai chắc chúng có thật sự thuộc về nhau."
+      "finshield": {
+        "name": "Cụm sao Vịt Trời",
+        "line": "Trong tấm khiên, gần ba nghìn ngôi sao sinh cùng một lúc bay thành hình chữ V như đàn vịt trời, nép sát nhau để không con nào bị bỏ lại."
       },
       "odyssey": {
         "name": "Tinh vân Chiếc Nhẫn",
@@ -152,7 +170,11 @@
         "name": "Chòm Tua Rua",
         "line": "Trên vai con bò, bảy chị em sinh ra từ cùng một đám mây vẫn rong ruổi bên nhau qua bầu trời; người Nhật gọi họ là Subaru, nghĩa là tụ lại."
       }
-    }
+    },
+    "openLive": "Dùng thử bản live",
+    "pitchDeck": "Slide thuyết trình (PDF)",
+    "storyLabel": "Nhật ký hành trình",
+    "storyClose": "Đóng nhật ký"
   },
   "skills": {
     "heading": "Tinh Vân Kỹ Năng",

@@ -69,17 +69,35 @@
         "caseStudyLabel": "Case study coming soon",
         "previewAlt": "VERIS app project cover"
       },
-      "viePerfume": {
-        "title": "VIE PERFUME",
-        "category": "Graphic Design",
-        "description": "Comprehensive brand identity for a luxury fragrance line. Minimalist typography and packaging capturing olfactory elegance.",
+      "finshield": {
+        "title": "FINSHIELD AI",
+        "category": "Product Design",
+        "event": "MoMo Tech Contest 2026",
+        "description": "An anti-scam shield for the moment before money leaves the wallet: it reads messages, bill photos and VietQR codes and shows why they look suspicious, then adds a 15-second brake and a relative who can look it over. It caught 6 of 6 of the most dangerous cases with 0 false alarms in 17 safe ones.",
         "tags": [
-          "Branding",
-          "Packaging",
-          "Visual Identity"
+          "Product Design",
+          "UX Research",
+          "Fraud Prevention"
         ],
-        "caseStudyLabel": "Case study coming soon",
-        "previewAlt": "VIE perfume brand identity cover"
+        "story": [
+          {
+            "label": "Problem",
+            "text": "Victims usually tell family only once the money is gone. The riskiest minute is the one before tapping Transfer."
+          },
+          {
+            "label": "My role",
+            "text": "Leader of a team of three: research, UX flows, interface, pitch, video and part of the code."
+          },
+          {
+            "label": "Approach",
+            "text": "Five layers where AI runs only when needed; a new blocking rule goes live only after a human approves it."
+          },
+          {
+            "label": "Outcome",
+            "text": "On 43 unseen cases: 19 of 20 high-risk cases rated right, 4 of 4 AI tricks caught, about 14 VND per check."
+          }
+        ],
+        "previewAlt": "FinShield AI result screen in dark mode: a large red Stop, a 98 out of 100 danger score and a 3D map of the edited area on a fake transfer bill"
       },
       "stellarOdyssey": {
         "title": "STELLAR ODYSSEY",
@@ -120,14 +138,14 @@
     "constellations": {
       "edura": "Centaurus",
       "veris": "Gemini",
-      "vie": "Cygnus",
+      "finshield": "Scutum",
       "odyssey": "Lyra",
       "kintra": "Taurus"
     },
     "myths": {
       "edura": "Chiron, teacher of heroes",
       "veris": "Castor and Pollux, two souls never apart",
-      "vie": "The swan flying along the Milky Way",
+      "finshield": "The shield of King Jan III Sobieski, who held Vienna in 1683",
       "odyssey": "The lyre of Orpheus, who walked down into the dark and found his way back",
       "kintra": "The white bull that carried Europa across the sea to a new land"
     },
@@ -140,9 +158,9 @@
         "name": "Jellyfish Nebula",
         "line": "A star that exploded thousands of years ago left a jellyfish of light drifting quietly at the twins' feet."
       },
-      "vie": {
-        "name": "Albireo",
-        "line": "A gold star and a blue star lean together at the swan's beak; no one is yet sure they truly belong to each other."
+      "finshield": {
+        "name": "Wild Duck Cluster",
+        "line": "Inside the shield, nearly three thousand stars born together fly in a V like a flock of wild ducks, keeping close so none is left behind."
       },
       "odyssey": {
         "name": "Ring Nebula",
@@ -152,7 +170,11 @@
         "name": "Pleiades",
         "line": "On the bull's shoulder, seven sisters born of one cloud still travel the sky together; in Japan they are called Subaru, “gathered together”."
       }
-    }
+    },
+    "openLive": "Try it live",
+    "pitchDeck": "Pitch deck (PDF)",
+    "storyLabel": "Voyage log",
+    "storyClose": "Close the log"
   },
   "skills": {
     "heading": "Arsenal Nebula",

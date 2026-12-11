@@ -148,17 +148,27 @@ export function WorksConstellations({ frozen = false, quality = 'high', layoutRe
     // A cluster's real members, around its centre: offset on the unit circle (picture height units) + brightness.
     const members = item.phenomenon?.members ?? [];
     const reach = Math.max(1e-6, ...members.map(m => Math.hypot(m.localPosition[0] - item.phenomenon.localPosition[0], m.localPosition[1] - item.phenomenon.localPosition[1])));
+    const named = members.filter(m => m.vmag !== undefined);
     const sisters = Array.from({ length: 8 }, (_, k) => {
-      const m = members[k];
+      const m = named[k];
       return m ? new Vector3((m.localPosition[0] - item.phenomenon.localPosition[0]) / reach, (m.localPosition[1] - item.phenomenon.localPosition[1]) / reach,
-        Math.min(1, Math.sqrt(10 ** (-0.4 * (m.vmag - Math.min(...members.map(n => n.vmag))))))) : new Vector3();
+        Math.min(1, Math.sqrt(10 ** (-0.4 * (m.vmag - Math.min(...named.map(n => n.vmag))))))) : new Vector3();
+    });
+    // The Wild Duck Cluster's members carry Gaia G and BP-RP: offset + brightness + warmth (dereddened colour).
+    const gaia = members.filter(m => m.gmag !== undefined);
+    const flock = Array.from({ length: 40 }, (_, k) => {
+      const m = gaia[k];
+      if (!m) return new Vector4();
+      const colour = (m.bpRp ?? 0.6) - 0.55; // E(BP-RP) ~ 0.55 towards M11
+      return new Vector4((m.localPosition[0] - item.phenomenon.localPosition[0]) / reach, (m.localPosition[1] - item.phenomenon.localPosition[1]) / reach,
+        Math.min(1, Math.sqrt(10 ** (-0.4 * (m.gmag - gaia[0].gmag)))), Math.min(1, Math.max(0, (colour + 0.1) / 1.5)));
     });
     return { points, lines, bounds, corners, projected: new Vector3(), rect, plane,
       artUniforms: { uMap: { value: null }, uField: field.uniform, uViewport: { value: new Vector2(1, 1) },
         uOrigin: { value: toUv(...bright.position.slice(0, 2), plane.width, plane.height, plane.center[0], plane.center[1]) },
         uReveal: { value: 0 }, uDissolve: { value: 0 }, uTime: { value: 0 }, uOpacity: { value: 0 }, uIdle: { value: 0.1 } },
       phenomenonUniforms: { uMap: { value: null }, uField: field.uniform, uPulse: field.pulse, uViewport: { value: new Vector2(1, 1) }, uAspect: { value: aspect },
-        uKind: { value: index }, uSource: { value: source }, uSisters: { value: sisters }, uPad: { value: PHENOMENON_PAD }, uGrain: { value: 90 }, uDraw: { value: 0 }, uOpen: { value: 0 }, uTime: { value: 0 }, uOpacity: { value: 0 } },
+        uKind: { value: index }, uSource: { value: source }, uSisters: { value: sisters }, uFlock: { value: flock }, uPad: { value: PHENOMENON_PAD }, uGrain: { value: 90 }, uDraw: { value: 0 }, uOpen: { value: 0 }, uTime: { value: 0 }, uOpacity: { value: 0 } },
       uniforms: { uPixelRatio: { value: 1 }, uStrength: { value: 1 }, uActive: { value: 0 } } };
   }), [field]);
   const trails = useMemo(() => {

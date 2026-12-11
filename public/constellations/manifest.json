@@ -1018,202 +1018,6 @@
       "calibrationStars": []
     },
     {
-      "id": "Cyg",
-      "name": "Cygnus",
-      "entityId": "vie",
-      "assignment": "VIE",
-      "section": "works",
-      "source": {
-        "url": "https://raw.githubusercontent.com/Stellarium/stellarium/daace2add6a1bf886e8ee1934f51e9c69f818d18/skycultures/modern/illustrations/cygnus.png",
-        "revision": "daace2add6a1bf886e8ee1934f51e9c69f818d18",
-        "sha256": "d9ad9d2ffea6fb50eedf1ace1353efcca35bedf7fe4c45c6b67b8b01ec5e87a0",
-        "size": [
-          512,
-          512
-        ],
-        "metadataSha256": "1f2f5ffd6c9e25a7d0dcfdbf1f756e2db03dd3b8ed4ec016a2839b09f6b0fe1e",
-        "author": "Johan Meuris",
-        "authorPage": "https://johanmeuris.eu/work/stellarium-constellation-art/",
-        "originalLicense": "Free Art License (unversioned source notice)",
-        "date": "2005-10-30 (author portfolio publication date)"
-      },
-      "license": {
-        "artwork": "Free Art License 1.3",
-        "url": "https://artlibre.org/licence/lal/en/",
-        "linePattern": "CC BY-SA 4.0 — Stellarium team",
-        "catalog": "ESA 1997 / CDS VizieR terms; no blanket FAL/CC assignment"
-      },
-      "credit": "Cygnus outline derivative, 2026-10-09. Original: Johan Meuris, Stellarium constellation art (2005), Free Art License; vector tracing/calibration: Tran Vu Anh Duy portfolio / Codex. Modified silhouette/ink contours, grayscale, removed shading; not a recovered vector master.",
-      "derivative": {
-        "method": "deterministic pixel-grid contour trace + Douglas-Peucker, three-star projective calibration; no AI/no raster embed/no upscale",
-        "vectorMasterVerified": false,
-        "silhouetteThreshold": 12,
-        "detailLocalContrast": 9,
-        "detailsMinArea": 8,
-        "sourceToVectorApplied": true,
-        "crop": "calibrated silhouette + three anchors, square with 3% margin per side",
-        "outerPaths": 15,
-        "detailContours": 48
-      },
-      "artwork": {
-        "assetId": "Cyg",
-        "url": "/constellations/cygnus.svg",
-        "sha256": "d27f0e299bffbc52a6f2ac7dab9a0926082eef373e8dfdf95dc9d71e79ffdc37",
-        "viewBox": [
-          0,
-          0,
-          512,
-          512
-        ],
-        "anchors": [
-          {
-            "hip": 107310,
-            "sourcePixel": [
-              7,
-              382
-            ],
-            "vectorPixel": [
-              18.981907893611503,
-              428.32011108515417
-            ],
-            "localPosition": [
-              -0.7335588629619689,
-              -0.35892739824372943,
-              0.0
-            ],
-            "raDeg": 326.03501874,
-            "decDeg": 28.74322228,
-            "role": "line-pattern"
-          },
-          {
-            "hip": 94779,
-            "sourcePixel": [
-              474,
-              46
-            ],
-            "vectorPixel": [
-              434.9601040814041,
-              77.84453727036296
-            ],
-            "localPosition": [
-              0.37087686417406557,
-              0.5715967223878539,
-              0.0
-            ],
-            "raDeg": 289.27545794,
-            "decDeg": 53.36816064,
-            "role": "line-pattern"
-          },
-          {
-            "hip": 95947,
-            "sourcePixel": [
-              467,
-              453
-            ],
-            "vectorPixel": [
-              456.71699601865373,
-              456.77308523339843
-            ],
-            "localPosition": [
-              0.4286421244380644,
-              -0.43447097596147244,
-              0.0
-            ],
-            "raDeg": 292.68035529,
-            "decDeg": 27.9596948,
-            "role": "line-pattern"
-          }
-        ],
-        "sourcePixelToLocal": [
-          [
-            0.0025458814112815967,
-            0.0001993931445641469,
-            -0.8344085070494163
-          ],
-          [
-            0.00020081745793134603,
-            -0.002549074445923189,
-            0.610056604156296
-          ],
-          [
-            5.82212130794179e-05,
-            2.341497473543017e-05,
-            1.0
-          ]
-        ],
-        "sourcePixelToVector": [
-          [
-            0.9760799836762658,
-            0.08201385328094186,
-            -19.00242383609725
-          ],
-          [
-            -0.05856999541487388,
-            0.9669552239015934,
-            63.358884687284416
-          ],
-          [
-            5.82212130794179e-05,
-            2.341497473543017e-05,
-            1.0
-          ]
-        ],
-        "vectorPixelToLocal": [
-          [
-            0.0026550327331037304,
-            0.0,
-            -0.7839564497562675
-          ],
-          [
-            -0.0,
-            -0.0026550327331037304,
-            0.7782765169339809
-          ],
-          [
-            0.0,
-            0.0,
-            1.0
-          ]
-        ],
-        "matrixConvention": "row-major 3x3, column [x,y,1], divide by third coordinate",
-        "plane": {
-          "center": [
-            -0.10426807008171246,
-            0.09858813725942595,
-            0
-          ],
-          "width": 1.35937675934911,
-          "height": 1.35937675934911,
-          "localZ": -0.01
-        },
-        "opacity": {
-          "idle": [
-            0.08,
-            0.12
-          ],
-          "active": [
-            0.25,
-            0.35
-          ]
-        }
-      },
-      "projection": {
-        "type": "gnomonic",
-        "origin": {
-          "raDeg": 305.0261176402872,
-          "decDeg": 39.75909427296922
-        },
-        "fieldRadiusDeg": 24.58104455374974,
-        "uniformScale": 2.186099960839337,
-        "xDirection": "celestial west right (increasing RA left)",
-        "yDirection": "north up",
-        "z": 0,
-        "view": "sky as seen from Earth, not exterior celestial globe",
-        "normalization": "same scalar for x/y; no independent stretch, mirroring or invented coordinates"
-      },
-      "calibrationStars": []
-    },
-    {
       "id": "Lyr",
       "name": "Lyra",
       "entityId": "odyssey",
@@ -1597,6 +1401,202 @@
         },
         "fieldRadiusDeg": 23.206504105937476,
         "uniformScale": 2.332443524759942,
+        "xDirection": "celestial west right (increasing RA left)",
+        "yDirection": "north up",
+        "z": 0,
+        "view": "sky as seen from Earth, not exterior celestial globe",
+        "normalization": "same scalar for x/y; no independent stretch, mirroring or invented coordinates"
+      },
+      "calibrationStars": []
+    },
+    {
+      "id": "Sct",
+      "name": "Scutum",
+      "entityId": "finshield",
+      "assignment": "FinShield AI",
+      "section": "works",
+      "source": {
+        "url": "https://raw.githubusercontent.com/Stellarium/stellarium/daace2add6a1bf886e8ee1934f51e9c69f818d18/skycultures/modern/illustrations/scutum.png",
+        "revision": "daace2add6a1bf886e8ee1934f51e9c69f818d18",
+        "sha256": "252312723d04a799482e61eecd7e357a74bbba16d58259a2eef3cfd017b06b53",
+        "size": [
+          256,
+          256
+        ],
+        "metadataSha256": "1f2f5ffd6c9e25a7d0dcfdbf1f756e2db03dd3b8ed4ec016a2839b09f6b0fe1e",
+        "author": "Johan Meuris",
+        "authorPage": "https://johanmeuris.eu/work/stellarium-constellation-art/",
+        "originalLicense": "Free Art License (unversioned source notice)",
+        "date": "2005-10-30 (author portfolio publication date)"
+      },
+      "license": {
+        "artwork": "Free Art License 1.3",
+        "url": "https://artlibre.org/licence/lal/en/",
+        "linePattern": "CC BY-SA 4.0 — Stellarium team",
+        "catalog": "ESA 1997 / CDS VizieR terms; no blanket FAL/CC assignment"
+      },
+      "credit": "Scutum outline derivative, 2026-12-11. Original: Johan Meuris, Stellarium constellation art (2005), Free Art License; vector tracing/calibration: Tran Vu Anh Duy portfolio / Claude. Modified silhouette/ink contours, grayscale, removed shading; not a recovered vector master.",
+      "derivative": {
+        "method": "deterministic pixel-grid contour trace + Douglas-Peucker, three-star projective calibration; no AI/no raster embed/no upscale",
+        "vectorMasterVerified": false,
+        "silhouetteThreshold": 12,
+        "detailLocalContrast": 9,
+        "detailsMinArea": 8,
+        "sourceToVectorApplied": true,
+        "crop": "calibrated silhouette + three anchors, square with 3% margin per side",
+        "outerPaths": 15,
+        "detailContours": 48
+      },
+      "artwork": {
+        "assetId": "Sct",
+        "url": "/constellations/scutum.svg",
+        "sha256": "c21d37f36554f75eea886e41bdf47636c2be86b6b25445a762d2ad6c514e87de",
+        "viewBox": [
+          0,
+          0,
+          256,
+          256
+        ],
+        "anchors": [
+          {
+            "hip": 92175,
+            "sourcePixel": [
+              52,
+              17
+            ],
+            "vectorPixel": [
+              127.01311561254805,
+              23.318123781847518
+            ],
+            "localPosition": [
+              -0.10214762923523721,
+              0.466979042963996,
+              0
+            ],
+            "raDeg": 281.79365558,
+            "decDeg": -4.74782871,
+            "role": "line-pattern"
+          },
+          {
+            "hip": 90595,
+            "sourcePixel": [
+              224,
+              124
+            ],
+            "vectorPixel": [
+              192.21457088864756,
+              169.48387549171701
+            ],
+            "localPosition": [
+              0.30531098448043414,
+              -0.44644373743587273,
+              0
+            ],
+            "raDeg": 277.29938301,
+            "decDeg": -14.56580499,
+            "role": "line-pattern"
+          },
+          {
+            "hip": 92814,
+            "sourcePixel": [
+              139,
+              206
+            ],
+            "vectorPixel": [
+              100.45476862022271,
+              184.9210370472793
+            ],
+            "localPosition": [
+              -0.2681167353272511,
+              -0.5429140450463222,
+              0
+            ],
+            "raDeg": 283.67964704,
+            "decDeg": -15.60302217,
+            "role": "line-pattern"
+          }
+        ],
+        "sourcePixelToLocal": [
+          [
+            0.004078690100233372,
+            -0.0027520811541758847,
+            -0.26744092266134656
+          ],
+          [
+            -0.002785286298407934,
+            -0.004053574990124453,
+            0.6806643044579141
+          ],
+          [
+            2.0108924144707376e-06,
+            -1.3759425301211564e-05,
+            1.0
+          ]
+        ],
+        "sourcePixelToVector": [
+          [
+            0.6529595472518022,
+            -0.44236007353765333,
+            100.56291204345082
+          ],
+          [
+            0.4458981766685815,
+            0.6473033232561399,
+            -10.875753955584798
+          ],
+          [
+            2.0108924144707376e-06,
+            -1.3759425301211564e-05,
+            1.0
+          ]
+        ],
+        "vectorPixelToLocal": [
+          [
+            0.006249225757159304,
+            0.0,
+            -0.895881262818225
+          ],
+          [
+            -0.0,
+            -0.006249225757159304,
+            0.6126992627101464
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "matrixConvention": "row-major 3x3, column [x,y,1], divide by third coordinate",
+        "plane": {
+          "center": [
+            -0.09598036590183406,
+            -0.18720163420624453,
+            0
+          ],
+          "width": 1.599801793832782,
+          "height": 1.599801793832782,
+          "localZ": -0.01
+        },
+        "opacity": {
+          "idle": [
+            0.08,
+            0.12
+          ],
+          "active": [
+            0.25,
+            0.35
+          ]
+        }
+      },
+      "projection": {
+        "type": "gnomonic",
+        "origin": {
+          "raDeg": 280.690960654072,
+          "decDeg": -9.779572546948176
+        },
+        "fieldRadiusDeg": 10.675708299472488,
+        "uniformScale": 5.304677053768953,
         "xDirection": "celestial west right (increasing RA left)",
         "yDirection": "north up",
         "z": 0,
