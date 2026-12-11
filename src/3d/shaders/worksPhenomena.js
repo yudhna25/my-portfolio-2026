@@ -1,6 +1,6 @@
 // Works as a sky full of hidden phenomena. Each constellation keeps a real one inside it
-// (Omega Centauri in the Centaur, the Jellyfish Nebula in the Twins, the double star Albireo
-// in the Swan, the Ring Nebula in the Lyre, the Pleiades on the Bull's shoulder), and the
+// (Omega Centauri in the Centaur, the Jellyfish Nebula in the Twins, the Wild Duck Cluster
+// in the Shield, the Ring Nebula in the Lyre, the Pleiades on the Bull's shoulder), and the
 // project's picture is made of that
 // phenomenon's light:
 //   rest   the cursor's trail lets you glimpse it behind the figure,
@@ -93,6 +93,8 @@ export const PHENOMENON_FRAG = /* glsl */ `
   uniform float uKind, uDraw, uOpen, uTime, uOpacity, uAspect, uPad, uGrain;
   // The Pleiades' brightest members around their cluster centre: offset (unit circle) + brightness.
   uniform vec3 uSisters[8];
+  // The Wild Duck Cluster's brightest real members: offset (unit circle) + brightness + warmth.
+  uniform vec4 uFlock[40];
   varying vec2 vUv;
   ${SCREEN}
   ${NOISE}
@@ -141,9 +143,12 @@ export const PHENOMENON_FRAG = /* glsl */ `
   const vec2 BELL_SIZE = vec2(0.5, 0.36);
   float ribbon(float offset, float width) { return exp(-offset * offset / (width * width)); }
 
-  // Albireo: a gold star and a fainter blue one, side by side at the heart.
-  const vec2 ALBIREO_GOLD = vec2(-0.09, 0.04);
-  const vec2 ALBIREO_BLUE = vec2(0.1, -0.045);
+  // The Wild Duck Cluster (M11, NGC 6705): nearly three thousand stars born together, seen
+  // in a small telescope as a V of wild ducks in flight. It wakes where M11 really sits in
+  // the shield (uSource) and flies to the heart as a V, the brightest star leading and the
+  // wings beating back along each arm; once it arrives every duck settles into its real
+  // place in the cluster (Gaia members), over the warm grain of the Scutum Star Cloud.
+  const vec2 GALACTIC = vec2(0.8, 0.6);
 
   // The Ring Nebula (M57): a dying star's last breath, a slightly oval shell of glowing gas
   // around a faint white dwarf, teal inside, gold in the ring, ember red at its clumpy rim.
@@ -280,30 +285,54 @@ export const PHENOMENON_FRAG = /* glsl */ `
       emission = (cyan * (teal * 0.7 + inner * 0.5) + gold * band * spokes * 0.75 + ember * rim * 0.8
         + mix(ember, amber, 0.5) * arcs + vec3(0.85, 0.92, 1.0) * dwarf) * wake;
     } else {
-      // Albireo: the pair lights the picture around it like a reflection nebula, gold on the
-      // gold star's side and sapphire on the blue's, thinning to nothing well before any edge.
-      float toGold = length(q - ALBIREO_GOLD), toBlue = length(q - ALBIREO_BLUE);
-      float edge = (fbm(q * 2.5 + uTime * 0.04) - 0.5) * 0.3;
-      float reach = bloom * 0.56;
-      float lit = smoothstep(reach, reach - 0.36, length(q * vec2(0.72, 1.0)) + edge);
-      float lum = dot(texture2D(uMap, p).rgb, vec3(0.299, 0.587, 0.114));
-      float shape = smoothstep(0.08, 0.85, lum) * cloud(p) * lit;
-      vec3 gold = vec3(1.0, 0.72, 0.36), sapphire = vec3(0.36, 0.55, 1.0);
-      float side = smoothstep(-0.45, 0.45, dot(q - (ALBIREO_GOLD + ALBIREO_BLUE) * 0.5, normalize(ALBIREO_BLUE - ALBIREO_GOLD)));
-      // The pair breathes in counterpoint.
-      float pulse = sin(uTime * 0.9) * 0.15;
-      vec3 pair = gold * (exp(-toGold * toGold / 0.0007) * 2.6 + exp(-toGold * toGold / 0.018) * 0.5 + exp(-toGold * toGold / 0.1) * 0.12) * (0.85 + pulse)
-        + sapphire * (exp(-toBlue * toBlue / 0.0005) * 2.6 + exp(-toBlue * toBlue / 0.012) * 0.45 + exp(-toBlue * toBlue / 0.08) * 0.12) * (0.85 - pulse);
-      // Soft four-point glints, as a telescope sees bright stars, longer on the brighter gold star.
-      vec2 g = q - ALBIREO_GOLD, c = q - ALBIREO_BLUE;
-      float glint = (ribbon(g.x, 0.004) * ribbon(g.y, 0.16) + ribbon(g.y, 0.004) * ribbon(g.x, 0.16)) * 0.9;
-      float glintBlue = (ribbon(c.x, 0.003) * ribbon(c.y, 0.1) + ribbon(c.y, 0.003) * ribbon(c.x, 0.1)) * 0.8;
-      // Fine dust in the lit gas catches the light and glitters.
-      vec2 cell = floor(q * 140.0);
-      float dust = step(0.985, hash(cell)) * (0.5 + 0.5 * sin(uTime * 2.0 + hash(cell + 3.0) * 30.0)) * pow(1.0 - smoothstep(0.0, 0.4, length(fract(q * 140.0) - 0.5)), 2.0);
-      vec3 tone = mix(gold, sapphire, side);
-      emission = tone * shape * 1.35 + tone * dust * lit * 0.8
-        + (pair + gold * glint * (0.85 + pulse) + sapphire * glintBlue * (0.85 - pulse)) * smoothstep(0.0, 0.2, bloom);
+      float rise = smoothstep(0.05, 0.85, bloom);
+      vec2 from = (uSource - HEART) * vec2(uAspect, 1.0);
+      vec2 centre = from * (1.0 - rise);
+      vec2 heading = length(from) > 1e-3 ? -normalize(from) : vec2(0.0, 1.0);
+      vec2 wing = vec2(-heading.y, heading.x);
+      // The cluster widens from its true size to fill the picture, and opens a little more to frame it.
+      float spread = mix(0.05, 0.34, smoothstep(0.0, 1.0, bloom)) * (1.0 + 0.012 * sin(uTime * 0.45)) + 0.12 * uOpen;
+      // In flight they hold the V; arriving, they ease into their real places.
+      float flying = 1.0 - smoothstep(0.3, 0.9, bloom);
+      float scale = mix(0.35, 1.0, smoothstep(0.0, 0.6, bloom));
+      vec3 blue = vec3(0.72, 0.84, 1.0), cream = vec3(1.0, 0.93, 0.8), ember = vec3(1.0, 0.62, 0.32);
+      vec3 stars = vec3(0.0);
+      float lit = 0.0;
+      for (int i = 0; i < 40; i++) {
+        vec4 m = uFlock[i];
+        float k = float(i);
+        float arm = mod(k, 2.0) * 2.0 - 1.0;
+        float rank = floor((k + 1.0) * 0.5);
+        // Each wing beat ripples back along the arm, so the flock reads as alive, never drawn.
+        vec2 slot = (-heading * rank * 0.017 + wing * arm * rank * 0.014) * scale
+          + wing * arm * sin(uTime * 2.1 - rank * 0.55) * 0.0025 * rank * scale;
+        vec2 at = centre + mix(m.xy * spread, slot, flying);
+        vec2 d = q - at;
+        float r2 = dot(d, d);
+        float born = smoothstep(0.0, 0.15, bloom * 1.6 - k * 0.012 - (1.0 - m.z) * 0.25) * step(0.001, m.z);
+        float twinkle = 0.82 + 0.18 * sin(uTime * (1.3 + fract(k * 0.37) * 2.0) + k * 1.7);
+        float sun = (exp(-r2 / (0.00003 + m.z * 0.00009)) * 2.2 + exp(-r2 / (0.0012 + m.z * 0.002)) * 0.22) * m.z * born * twinkle;
+        stars += mix(mix(blue, cream, smoothstep(0.0, 0.5, m.w)), ember, smoothstep(0.55, 1.0, m.w)) * sun;
+        lit += exp(-r2 / (0.01 + m.z * 0.02)) * m.z * born;
+      }
+      // The leader's light catches the optics in a soft four-point glint.
+      vec4 lead = uFlock[0];
+      vec2 g = q - centre - mix(lead.xy * spread, vec2(0.0), flying);
+      float glint = (ribbon(g.x, 0.003) * ribbon(g.y, 0.09) + ribbon(g.y, 0.003) * ribbon(g.x, 0.09)) * 0.6 * smoothstep(0.0, 0.3, bloom);
+      // Thousands of fainter members: fine grains, crowded at the core, thinning outward.
+      vec2 dq = q - centre;
+      vec2 cell = floor(dq * 150.0);
+      float crowd = exp(-dot(dq, dq) / max(spread * spread * 0.35, 1e-5)) * (1.0 - flying * 0.7);
+      float grain = step(1.0 - crowd * 0.35, hash(cell + 7.1)) * pow(1.0 - smoothstep(0.0, 0.32, length(fract(dq * 150.0) - 0.5)), 2.0)
+        * (0.55 + 0.45 * sin(uTime * 1.7 + hash(cell) * 40.0)) * smoothstep(0.1, 0.5, bloom);
+      // The Scutum Star Cloud behind: warm grain along the Milky Way, no dark lanes.
+      float across = dot(q, normalize(GALACTIC).yx * vec2(-1.0, 1.0));
+      float cloudBand = exp(-across * across / 0.05) * exp(-dot(dq, dq) / max(spread * spread * 2.5, 1e-4))
+        * (0.3 + 0.7 * fbm(q * 4.0 + vec2(uTime * 0.01, 0.0))) * smoothstep(0.0, 0.6, bloom);
+      float halo = exp(-dot(dq, dq) / max(spread * spread * 1.4, 1e-4)) * smoothstep(0.0, 0.3, bloom);
+      float light = glowAt(p, length(dq));
+      emission = cream * (cloudBand * 0.12 + halo * 0.16 + light * 0.45 * rise) + mix(cream, blue, 0.4) * grain * 0.9
+        + stars + cream * glint + ember * lit * 0.04;
     }
     // Once the picture is open the phenomenon steps back to frame it.
     emission *= shown * (1.0 + wave * 2.5) * (1.0 - 0.35 * uOpen);

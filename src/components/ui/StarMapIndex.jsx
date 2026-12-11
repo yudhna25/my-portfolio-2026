@@ -147,7 +147,7 @@ export function StarMapIndex() {
       </ol>
     </div>
     <nav aria-label={t('starMap.label')} data-star-map
-      className={`fixed left-[max(0.75rem,env(safe-area-inset-left))] top-1/2 z-[60] hidden -translate-y-1/2 transition-opacity duration-700 lg:block ${shown ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+      className={`fixed left-[max(0.75rem,env(safe-area-inset-left))] top-1/2 z-[60] hidden -translate-y-1/2 transition-opacity duration-700 pointer-events-none lg:block ${shown ? 'opacity-100' : 'opacity-0'}`}
       inert={!shown}>
       <div className="relative">
       {/* The route line, filled to the journey's progress. */}
@@ -162,14 +162,15 @@ export function StarMapIndex() {
             <li key={section.id}>
               <button type="button" onClick={() => fly(section.id)} aria-current={current ? 'step' : undefined}
                 aria-label={t('starMap.jump', { index: NUMERALS[index], name })}
-                className="group flex min-h-8 items-center gap-3 rounded-sm py-1 pr-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                className="group pointer-events-auto relative flex min-h-8 items-center gap-3 rounded-sm py-1 pr-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                 <span aria-hidden="true" className={`relative z-10 grid size-[1.375rem] place-items-center rounded-full border bg-(--bg-void) transition-colors duration-500 ${current ? 'border-[var(--accent-amber,#F2A65A)]' : 'border-white/15 group-hover:border-white/50'}`}>
                   <span className={`size-1.5 rounded-full transition-all duration-500 ${current ? 'bg-[var(--accent-amber,#F2A65A)] shadow-[0_0_10px_var(--accent-amber,#F2A65A)]' : 'bg-white/30 group-hover:bg-white/70'}`} />
                 </span>
                 <span aria-hidden="true" className={`w-6 font-mono text-sm tracking-[0.2em] transition-colors duration-500 ${current ? 'text-white' : 'text-white/75 group-hover:text-white'}`}>{NUMERALS[index]}</span>
-                {/* Names stay hidden over the reading column until hover or focus; the current one is named below the rail. */}
+                {/* Names stay hidden over the reading column until hover or focus; the current one is named below the rail.
+                    They float outside the button, so the rail never blocks clicks in a column beside it. */}
                 <span aria-hidden="true"
-                  className="star-map-label flex flex-col rounded-sm bg-(--bg-void)/85 px-2 py-1 leading-tight opacity-0 transition-[opacity,translate] duration-500 -translate-x-1 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100">
+                  className="star-map-label pointer-events-none absolute top-1/2 left-full flex w-max -translate-y-1/2 flex-col rounded-sm bg-(--bg-void)/85 px-2 py-1 leading-tight opacity-0 transition-[opacity,translate] duration-500 -translate-x-1 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100">
                   <span className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-white">{name}</span>
                 </span>
               </button>

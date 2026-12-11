@@ -44,13 +44,17 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: '03',
-      title: 'VIE PERFUME',
-      subtitle: 'BRAND',
-      category: 'Graphic Design',
+      title: 'FINSHIELD AI',
+      subtitle: 'PRODUCT',
+      category: 'Product Design',
       description:
-        'Comprehensive brand identity for a luxury fragrance line. Minimalist typography and packaging capturing olfactory elegance.',
-      tags: ['Branding', 'Packaging', 'Visual Identity'],
+        'An anti-scam shield for the moment before money leaves the wallet: it reads messages, bill photos and VietQR codes, shows why they look suspicious, then adds a 15-second brake and a relative who can look it over.',
+      tags: ['Product Design', 'UX Research', 'Fraud Prevention'],
       imageUrl: '/project3.webp',
+      link: 'https://finshield-ai-phi.vercel.app',
+      deck: '/finshield/finshield-ai-pitch.pdf',
+      repo: 'https://github.com/yudhna25/finshield-ai-momo-techday-2026',
+      event: true,
     },
     {
       id: '04',

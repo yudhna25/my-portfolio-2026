@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useGSAP } from '@gsap/react';
 import { gsap, ScrollTrigger, ScrollSmoother } from '@/hooks/useGSAPSetup';
@@ -13,7 +13,7 @@ import { placeWorksPreview, WORKS_IDS } from '@/3d/utils/worksOrbit';
 import { revealDust, revealStarlight } from '@/lib/textReveal';
 
 const projects = PORTFOLIO_DATA.projects.map((project, index) => ({
-  ...project, id: WORKS_IDS[index], key: ['eduraLms', 'verisApp', 'viePerfume', 'stellarOdyssey', 'kintra'][index],
+  ...project, id: WORKS_IDS[index], key: ['eduraLms', 'verisApp', 'finshield', 'stellarOdyssey', 'kintra'][index],
 }));
 const focusRing = 'focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4';
 
@@ -25,6 +25,8 @@ export default function Work({ layoutRef, nativeNavigation = false }) {
   const closeTimer = useRef(0);
   const presentation = useRef(null);
   const { t, i18n } = useTranslation();
+  // The open column swaps its overview for the project's voyage log, so its height barely changes.
+  const [logFor, setLogFor] = useState(null);
   const reduced = useReducedMotion();
   const active = useScrollStore(state => state.storyChapter === 'works');
   const fallback = useScrollStore(state => state.sceneFallback) || !layoutRef;
@@ -40,6 +42,8 @@ export default function Work({ layoutRef, nativeNavigation = false }) {
   const path = project ? `works.projects.${project.key}` : null;
   // A held selection is the open project: its picture clears out of its phenomenon (WorksConstellations).
   const open = Boolean(project) && selection === project.id && !fallback;
+  const story = project && open ? t(`${path}.story`, { returnObjects: true, defaultValue: null }) : null;
+  const log = open && logFor === target;
   const cancelClose = () => clearTimeout(closeTimer.current);
   const leave = () => {
     cancelClose();
@@ -50,7 +54,7 @@ export default function Work({ layoutRef, nativeNavigation = false }) {
       if (!root.current?.contains(focused)) interact('Focus', null);
     }, 180);
   };
-  const dismiss = () => { cancelClose(); cancelAnimationFrame(focusFrame.current); root.current.focus({ preventScroll: true }); clear(); };
+  const dismiss = () => { setLogFor(null); cancelClose(); cancelAnimationFrame(focusFrame.current); root.current.focus({ preventScroll: true }); clear(); };
   // Stellar Odyssey is this very site: its only action sends the visitor back to first light.
   const voyageAgain = event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -66,7 +70,10 @@ export default function Work({ layoutRef, nativeNavigation = false }) {
   const external = (href, label, onDark) => <a href={href} onClick={playRadioClick} target="_blank" rel="noopener noreferrer"
     aria-label={`${label} (${t('common.opensInNewTab')})`}
     className={`inline-flex min-h-11 min-w-11 items-center font-mono text-sm underline underline-offset-4 ${onDark ? 'text-(--color-amber,#FFB45A)' : 'text-white/70 decoration-white/25'} ${focusRing}`}>{label} <span aria-hidden="true" className="ml-2">↗</span></a>;
-  const action = (item, open) => item.id === 'edura' ? null : item.id === 'kintra'
+  const action = (item, open) => item.id === 'edura' ? null : item.id === 'finshield'
+    ? <div className={`flex flex-wrap gap-x-4 ${open ? '' : `justify-center ${fallback ? '' : 'lg:justify-start'}`}`}>
+      {external(item.link, t('works.openLive'), true)}{external(item.deck, t('works.pitchDeck'), false)}{external(item.repo, t('works.sourceCode'), false)}</div>
+    : item.id === 'kintra'
     ? <div className={`flex flex-wrap gap-x-4 ${open ? '' : `justify-center ${fallback ? '' : 'lg:justify-start'}`}`}>
       {external(item.link, t('works.openPrototype'), true)}{item.caseStudy && external(item.caseStudy, t('works.caseStudyPrd'), false)}{external(item.repo, t('works.sourceCode'), false)}</div>
     : item.id === 'odyssey'
@@ -220,6 +227,13 @@ export default function Work({ layoutRef, nativeNavigation = false }) {
           <p data-work-ink className="font-mono text-sm tracking-[0.18em] text-white/55 uppercase">{t(`works.constellations.${project.id}`)} · {t(`works.phenomena.${project.id}.name`)}</p>
           <h3 data-work-star className="mt-3 font-display text-xl leading-tight font-bold tracking-[-0.03em] lg:text-3xl">{t(`${path}.title`)}</h3>
           {project.award && <p data-work-ink className="mt-2 font-mono text-sm tracking-[0.16em] text-(--color-amber,#FFB25B) uppercase"><span aria-hidden="true" className="mr-2">✦</span>{t(`${path}.award`)}</p>}
+          {project.event && <p data-work-ink className="mt-2 font-mono text-sm tracking-[0.16em] text-white/55 uppercase">{t(`${path}.event`)}</p>}
+          {log && Array.isArray(story) ? <dl id="work-story" className="works-story mt-3 grid gap-2.5">
+            {story.map(item => <div key={item.label}>
+              <dt className="font-mono text-sm tracking-[0.12em] text-(--color-amber,#FFB25B) uppercase">{item.label}</dt>
+              <dd className="mt-1 font-body text-sm leading-relaxed text-white/75">{item.text}</dd>
+            </div>)}
+          </dl> : <>
           <p data-work-dust className="mt-2 font-serif text-sm text-white/80 italic lg:text-base">{t(`works.myths.${project.id}`)}</p>
           <p data-work-dust className="mt-4 font-serif text-sm leading-relaxed text-(--color-amber,#FFB25B) italic">{t(`works.phenomena.${project.id}.line`)}</p>
           <p data-work-ink className="mt-4 font-mono text-sm tracking-[0.12em] text-white/55 uppercase">{t(`${path}.category`)}</p>
@@ -227,6 +241,10 @@ export default function Work({ layoutRef, nativeNavigation = false }) {
           <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1 font-mono text-sm text-white/50" aria-label={t('works.tagsLabel')}>
             {t(`${path}.tags`, { returnObjects: true }).map(tag => <li key={tag}>{tag}</li>)}
           </ul>
+          </>}
+          {Array.isArray(story) && <button type="button" data-work-story aria-expanded={log} aria-controls={log ? 'work-story' : undefined} onClick={() => { playRadioClick(); setLogFor(log ? null : target); }}
+            className={`mt-3 inline-flex min-h-11 min-w-11 items-center font-mono text-sm text-white/80 underline decoration-white/25 underline-offset-4 hover:text-white ${focusRing}`}>
+            <span aria-hidden="true" className="mr-2">{log ? '↑' : '✦'}</span>{t(log ? 'works.storyClose' : 'works.storyLabel')}</button>}
           <div className="mt-4 flex flex-wrap items-center gap-x-5">
             {project.id === 'edura' ? <>
               <a id="work-case-edura" href={EDURA_ROUTE} data-work-action onClick={event => { playRadioClick(); if (!nativeNavigation) navigateRoute(event, EDURA_ROUTE); }}
@@ -250,6 +268,7 @@ export default function Work({ layoutRef, nativeNavigation = false }) {
             <p className="mb-2 font-mono text-sm tracking-[0.18em] text-white/60 uppercase">{t(`works.phenomena.${project.id}.name`)}</p>
             <h3 className="font-display text-sm leading-tight font-bold tracking-[-0.03em] lg:text-base">{t(`${path}.title`)}</h3>
             {project.award && <p className="mt-1 font-mono text-sm tracking-[0.14em] text-(--color-amber,#FFB25B) uppercase"><span aria-hidden="true" className="mr-1.5">✦</span>{t(`${path}.award`)}</p>}
+            {project.event && <p className="mt-1 font-mono text-sm tracking-[0.14em] text-white/55 uppercase">{t(`${path}.event`)}</p>}
             <p className="mt-2 font-body text-sm leading-relaxed text-white/70">{t(`${path}.category`)}</p>
             {project.id === 'edura' ? <div className={`flex flex-wrap justify-center gap-x-4 ${fallback ? '' : 'lg:justify-start'}`}>
               <a id="work-case-edura" href={EDURA_ROUTE} data-work-action onClick={event => { playRadioClick(); if (!nativeNavigation) navigateRoute(event, EDURA_ROUTE); }}
@@ -307,6 +326,7 @@ export default function Work({ layoutRef, nativeNavigation = false }) {
               <p className="mt-3 font-mono text-sm tracking-[0.14em] text-white/60 uppercase">{t(`works.phenomena.${item.id}.name`)}</p>
               <h3 className="mt-1 font-display text-base leading-tight font-bold tracking-[-0.03em]">{t(`${base}.title`)}</h3>
               {item.award && <p className="mt-1 font-mono text-sm tracking-[0.14em] text-(--color-amber,#FFB25B) uppercase"><span aria-hidden="true" className="mr-1.5">✦</span>{t(`${base}.award`)}</p>}
+              {item.event && <p className="mt-1 font-mono text-sm tracking-[0.14em] text-white/55 uppercase">{t(`${base}.event`)}</p>}
               <p className="mt-2 font-body text-sm leading-relaxed text-white/70">{t(`${base}.category`)}</p>
               <div className="mt-auto pt-2">{item.id === 'edura' ? <div className="flex flex-wrap gap-x-4">
                 <a id="work-case-edura" href={EDURA_ROUTE} data-work-action onClick={event => { playRadioClick(); if (!nativeNavigation) navigateRoute(event, EDURA_ROUTE); }}
@@ -321,7 +341,7 @@ export default function Work({ layoutRef, nativeNavigation = false }) {
       </header>
 
       {(!project || fallback) && <div id="work-preview" data-work-preview data-active="empty" hidden />}
-      <p aria-live="polite" aria-atomic="true" className="sr-only">{project ? `${t(`${path}.title`)}, ${project.award ? `${t(`${path}.award`)}, ` : ''}${t(`${path}.category`)}` : t('works.selectLabel')}</p>
+      <p aria-live="polite" aria-atomic="true" className="sr-only">{project ? `${t(`${path}.title`)}, ${project.award ? `${t(`${path}.award`)}, ` : ''}${project.event ? `${t(`${path}.event`)}, ` : ''}${t(`${path}.category`)}` : t('works.selectLabel')}</p>
     </div>
   </section>;
 }
