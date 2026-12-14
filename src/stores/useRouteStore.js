@@ -5,7 +5,10 @@ import { useLoadingStore } from '@/stores/useLoadingStore';
 import { storyCameraPath } from '@/3d/utils/cameraPath';
 import { WORKS_IDS } from '@/3d/utils/worksOrbit';
 
-export const EDURA_ROUTE = '/projects/edura';
+// Case study & PRD readers, one per Works project that has one.
+export const CASE_ROUTES = { edura: '/projects/edura', kintra: '/projects/kintra', finshield: '/projects/finshield' };
+const CASE_PATHS = Object.values(CASE_ROUTES);
+export const caseOf = path => Object.keys(CASE_ROUTES).find(id => CASE_ROUTES[id] === path) ?? null;
 const chapters = { hero: 'hero', about: 'about', skills: 'skills', education: 'education', experience: 'experience', work: 'works', transmission: 'contact' };
 const finite = value => Number.isFinite(value) && Math.abs(value) < 1e7;
 
@@ -21,7 +24,8 @@ export function readMainSnapshot(value) {
 }
 
 function readRoute() {
-  const path = location.pathname.replace(/\/$/, '') === EDURA_ROUTE ? EDURA_ROUTE : '/';
+  const trimmed = location.pathname.replace(/\/$/, '');
+  const path = CASE_PATHS.includes(trimmed) ? trimmed : '/';
   const entry = history.state?.stellar ?? {};
   const key = typeof entry.id === 'string' ? entry.id : crypto.randomUUID();
   const snapshot = path === '/' ? readMainSnapshot(entry.snapshot) : null;
@@ -31,14 +35,14 @@ function readRoute() {
 }
 
 function prepare(route) {
-  if (route.path === EDURA_ROUTE || route.restore) useLoadingStore.getState().setLoading(false);
+  if (route.path !== '/' || route.restore) useLoadingStore.getState().setLoading(false);
   const state = useScrollStore.getState();
   if (route.restore) {
     const saved = route.restore;
     state.setStoryPosition(saved.chapter, saved.p, saved.scrollProgress ?? 0, true);
     if (saved.orbit) Object.assign(state.worksOrbit, saved.orbit, saved.selection ? { velocity: 0 } : {});
     useScrollStore.setState({ worksSelection: saved.selection, worksHover: null, worksFocus: null });
-  } else if (route.path === EDURA_ROUTE) state.setStoryManual(true);
+  } else if (route.path !== '/') state.setStoryManual(true);
   else state.setStoryPosition('hero', 0, 0, false);
 }
 

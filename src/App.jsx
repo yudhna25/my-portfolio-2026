@@ -9,8 +9,10 @@ import { useScrollStore } from '@/stores/useScrollStore';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { portalProgress } from '@/3d/utils/portal';
 import { createWorksLayout } from '@/3d/utils/worksOrbit';
-import { EDURA_ROUTE, useRouteStore, returnToWorks } from '@/stores/useRouteStore';
-import Edura from '@/components/pages/Edura';
+import { caseOf, useRouteStore } from '@/stores/useRouteStore';
+import CaseStudy from '@/components/pages/CaseStudy';
+import { RouteVeil } from '@/components/ui/RouteVeil';
+import { revealVeil, veilBack } from '@/stores/useVeilStore';
 
 import Preloader from '@/components/Preloader';
 import LanguageGate from '@/components/LanguageGate';
@@ -98,6 +100,8 @@ function Portfolio({ restore }) {
             : restore.chapter === 'contact' ? 'transmission' : restore.chapter);
           target?.setAttribute('tabindex', target.matches('button,a') ? '0' : '-1');
           target?.focus({ preventScroll: true });
+          // The sky is back in place under the route veil: open it.
+          requestAnimationFrame(revealVeil);
         };
         focus();
       });
@@ -197,7 +201,7 @@ export default function App() {
   const route = useRouteStore(state => state.path);
   const restore = useRouteStore(state => state.restore);
   const [menuOpen, setMenuOpen] = useState(false);
-  const reader = route === EDURA_ROUTE;
+  const reader = caseOf(route);
   useEffect(() => {
     const previous = history.scrollRestoration;
     history.scrollRestoration = 'manual';
@@ -215,14 +219,15 @@ export default function App() {
   useGSAPSetup(() => {
     if (!reader) return;
     window.scrollTo(0, 0);
-    const heading = document.getElementById('edura-title');
+    const heading = document.getElementById('case-title');
     heading?.setAttribute('tabindex', '-1');
     heading?.focus({ preventScroll: true });
   }, { dependencies: [reader] });
   return <>
-    <Nav reader={reader} menuOpen={menuOpen} onMenuClick={() => setMenuOpen(true)} />
-    <MenuOverlay key={route} reader={reader} open={menuOpen} onClose={() => setMenuOpen(false)} />
+    <Nav reader={Boolean(reader)} menuOpen={menuOpen} onMenuClick={() => setMenuOpen(true)} />
+    <MenuOverlay key={route} reader={Boolean(reader)} open={menuOpen} onClose={() => setMenuOpen(false)} />
     <ConstellationCredits />
-    {reader ? <Edura onReturn={returnToWorks} /> : <Portfolio restore={restore} />}
+    <RouteVeil />
+    {reader ? <CaseStudy key={reader} id={reader} onReturn={veilBack} /> : <Portfolio restore={restore} />}
   </>;
 }

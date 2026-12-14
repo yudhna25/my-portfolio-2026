@@ -6,7 +6,8 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useScrollStore } from '@/stores/useScrollStore';
 import { PORTFOLIO_DATA } from '@/data';
 import { playRadioClick } from '@/lib/audioEngine';
-import { EDURA_ROUTE, navigateRoute, pushMainAnchor } from '@/stores/useRouteStore';
+import { CASE_ROUTES, pushMainAnchor } from '@/stores/useRouteStore';
+import { veilTo } from '@/stores/useVeilStore';
 import { ConstellationCreditButton } from '@/components/ui/ConstellationCredits';
 import { finaleState } from '@/3d/utils/finale';
 import { placeWorksPreview, WORKS_IDS } from '@/3d/utils/worksOrbit';
@@ -70,15 +71,21 @@ export default function Work({ layoutRef, nativeNavigation = false }) {
   const external = (href, label, onDark) => <a href={href} onClick={playRadioClick} target="_blank" rel="noopener noreferrer"
     aria-label={`${label} (${t('common.opensInNewTab')})`}
     className={`inline-flex min-h-11 min-w-11 items-center font-mono text-sm underline underline-offset-4 ${onDark ? 'text-(--color-amber,#FFB45A)' : 'text-white/70 decoration-white/25'} ${focusRing}`}>{label} <span aria-hidden="true" className="ml-2">↗</span></a>;
-  const action = (item, open) => item.id === 'edura' ? null : item.id === 'finshield'
+  // Every project with a case study & PRD leads with it; live, prototype, Behance and source links follow.
+  const caseLink = (item, open) => <a id={`work-case-${item.id}`} href={CASE_ROUTES[item.id]} data-work-action
+    onClick={event => { playRadioClick(); if (!nativeNavigation) veilTo(event, CASE_ROUTES[item.id], t(`works.projects.${item.key}.title`), t('works.caseStudyPrd')); }}
+    className={`inline-flex min-h-11 min-w-11 items-center font-mono text-sm text-(--color-amber,#FFB45A) underline underline-offset-4 ${focusRing}`}>
+    {t('works.caseStudyPrd')} <span aria-hidden="true" className="ml-2">{open ? '→' : '↗'}</span></a>;
+  const action = (item, open) => CASE_ROUTES[item.id]
     ? <div className={`flex flex-wrap gap-x-4 ${open ? '' : `justify-center ${fallback ? '' : 'lg:justify-start'}`}`}>
-      {external(item.link, t('works.openLive'), true)}{external(item.deck, t('works.pitchDeck'), false)}{external(item.repo, t('works.sourceCode'), false)}</div>
-    : item.id === 'kintra'
-    ? <div className={`flex flex-wrap gap-x-4 ${open ? '' : `justify-center ${fallback ? '' : 'lg:justify-start'}`}`}>
-      {external(item.link, t('works.openPrototype'), true)}{item.caseStudy && external(item.caseStudy, t('works.caseStudyPrd'), false)}{external(item.repo, t('works.sourceCode'), false)}</div>
+      {caseLink(item, open)}
+      {item.id === 'edura' && external(item.link, t('works.behanceReference'), false)}
+      {item.id === 'finshield' && external(item.link, t('works.openLive'), false)}
+      {item.id === 'kintra' && external(item.link, t('works.openPrototype'), false)}
+      {item.repo && external(item.repo, t('works.sourceCode'), false)}</div>
     : item.id === 'odyssey'
     ? <a href="/#hero" data-work-action onClick={voyageAgain}
-      className={`inline-flex min-h-11 min-w-11 items-center font-mono ${open ? 'text-sm' : 'text-sm'} text-(--color-amber,#FFB45A) underline underline-offset-4 ${focusRing}`}>
+      className={`inline-flex min-h-11 min-w-11 items-center font-mono text-sm text-(--color-amber,#FFB45A) underline underline-offset-4 ${focusRing}`}>
       <span aria-hidden="true" className="mr-2">↺</span>{t('works.voyageAgain')}</a>
     : <p className={open ? 'min-h-11 py-3 font-mono text-sm text-white/55' : 'mt-4 font-mono text-sm leading-relaxed text-white/55'}>{t('works.comingSoon')}</p>;
   const focusProject = (event, id) => {
@@ -246,13 +253,7 @@ export default function Work({ layoutRef, nativeNavigation = false }) {
             className={`mt-3 inline-flex min-h-11 min-w-11 items-center font-mono text-sm text-white/80 underline decoration-white/25 underline-offset-4 hover:text-white ${focusRing}`}>
             <span aria-hidden="true" className="mr-2">{log ? '↑' : '✦'}</span>{t(log ? 'works.storyClose' : 'works.storyLabel')}</button>}
           <div className="mt-4 flex flex-wrap items-center gap-x-5">
-            {project.id === 'edura' ? <>
-              <a id="work-case-edura" href={EDURA_ROUTE} data-work-action onClick={event => { playRadioClick(); if (!nativeNavigation) navigateRoute(event, EDURA_ROUTE); }}
-                className={`inline-flex min-h-11 min-w-11 items-center font-mono text-sm text-(--color-amber,#FFB45A) underline underline-offset-4 ${focusRing}`}>{t('works.viewCaseStudy')} <span aria-hidden="true" className="ml-2">→</span></a>
-              <a href={project.link} data-work-behance onClick={playRadioClick} target="_blank" rel="noopener noreferrer"
-                aria-label={`${t('works.behanceReference')} (${t('common.opensInNewTab')})`}
-                className={`inline-flex min-h-11 min-w-11 items-center font-mono text-sm text-white/70 underline decoration-white/25 underline-offset-4 ${focusRing}`}>{t('works.behanceReference')} <span aria-hidden="true" className="ml-2">↗</span></a>
-            </> : action(project, true)}
+            {action(project, true)}
           </div>
           <button type="button" data-work-close onClick={dismiss}
             className={`mt-2 inline-flex min-h-11 min-w-11 items-center font-mono text-sm text-white/80 hover:text-white ${focusRing}`}>
@@ -270,13 +271,7 @@ export default function Work({ layoutRef, nativeNavigation = false }) {
             {project.award && <p className="mt-1 font-mono text-sm tracking-[0.14em] text-(--color-amber,#FFB25B) uppercase"><span aria-hidden="true" className="mr-1.5">✦</span>{t(`${path}.award`)}</p>}
             {project.event && <p className="mt-1 font-mono text-sm tracking-[0.14em] text-white/55 uppercase">{t(`${path}.event`)}</p>}
             <p className="mt-2 font-body text-sm leading-relaxed text-white/70">{t(`${path}.category`)}</p>
-            {project.id === 'edura' ? <div className={`flex flex-wrap justify-center gap-x-4 ${fallback ? '' : 'lg:justify-start'}`}>
-              <a id="work-case-edura" href={EDURA_ROUTE} data-work-action onClick={event => { playRadioClick(); if (!nativeNavigation) navigateRoute(event, EDURA_ROUTE); }}
-                className={`inline-flex min-h-11 min-w-11 items-center font-mono text-sm text-white underline underline-offset-4 ${focusRing}`}>{t('works.viewCaseStudy')} <span aria-hidden="true" className="ml-2">↗</span></a>
-              <a href={project.link} data-work-behance onClick={playRadioClick} target="_blank" rel="noopener noreferrer"
-                aria-label={`${t('works.behanceReference')} (${t('common.opensInNewTab')})`}
-                className={`inline-flex min-h-11 min-w-11 items-center font-mono text-sm text-white/70 underline decoration-white/25 underline-offset-4 ${focusRing}`}>{t('works.behanceReference')} <span aria-hidden="true" className="ml-2">↗</span></a>
-            </div> : action(project, false)}
+            {action(project, false)}
           </div>
         </div> : null}
       </div>;
@@ -328,13 +323,7 @@ export default function Work({ layoutRef, nativeNavigation = false }) {
               {item.award && <p className="mt-1 font-mono text-sm tracking-[0.14em] text-(--color-amber,#FFB25B) uppercase"><span aria-hidden="true" className="mr-1.5">✦</span>{t(`${base}.award`)}</p>}
               {item.event && <p className="mt-1 font-mono text-sm tracking-[0.14em] text-white/55 uppercase">{t(`${base}.event`)}</p>}
               <p className="mt-2 font-body text-sm leading-relaxed text-white/70">{t(`${base}.category`)}</p>
-              <div className="mt-auto pt-2">{item.id === 'edura' ? <div className="flex flex-wrap gap-x-4">
-                <a id="work-case-edura" href={EDURA_ROUTE} data-work-action onClick={event => { playRadioClick(); if (!nativeNavigation) navigateRoute(event, EDURA_ROUTE); }}
-                  className={`inline-flex min-h-11 min-w-11 items-center font-mono text-sm text-white underline underline-offset-4 ${focusRing}`}>{t('works.viewCaseStudy')} <span aria-hidden="true" className="ml-2">↗</span></a>
-                <a href={item.link} data-work-behance onClick={playRadioClick} target="_blank" rel="noopener noreferrer"
-                  aria-label={`${t('works.behanceReference')} (${t('common.opensInNewTab')})`}
-                  className={`inline-flex min-h-11 min-w-11 items-center font-mono text-sm text-white/70 underline decoration-white/25 underline-offset-4 ${focusRing}`}>{t('works.behanceReference')} <span aria-hidden="true" className="ml-2">↗</span></a>
-              </div> : action(item, false)}</div>
+              <div className="mt-auto pt-2">{action(item, false)}</div>
             </li>;
           })}
         </ul>}
