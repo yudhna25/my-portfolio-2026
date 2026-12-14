@@ -1,10 +1,11 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useGSAP } from '@gsap/react';
 import { gsap } from '@/hooks/useGSAPSetup';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useLangStore } from '@/stores/useLangStore';
 import { PORTFOLIO_DATA } from '@/data';
+import { revealVeil } from '@/stores/useVeilStore';
 
 // One reader for every Works case study & PRD (EDURA, KINTRA, FinShield AI).
 // Copy lives in i18n under cases.<id>; this file only knows images and outbound links.
@@ -91,6 +92,15 @@ export default function CaseStudy({ id, onReturn }) {
   const notes = arr(get('notes.items'));
   const { hero } = CASES[id];
   const contents = [...chapters.map(chapter => ({ id: `case-${chapter.id}`, label: chapter.kicker })), { id: 'case-prd', label: t('caseStudy.prdKicker') }];
+
+  // Open the route veil once the hero image is decoded and the page has painted.
+  useEffect(() => {
+    let frame = 0, live = true;
+    const image = root.current?.querySelector('img');
+    Promise.race([image?.decode?.().catch(() => {}), new Promise(done => setTimeout(done, 1500))])
+      .then(() => { if (live) frame = requestAnimationFrame(() => { frame = requestAnimationFrame(revealVeil); }); });
+    return () => { live = false; cancelAnimationFrame(frame); };
+  }, [id]);
 
   useGSAP(() => {
     if (reduced) return;

@@ -339,3 +339,36 @@ section[tabindex="-1"]:focus-visible, [data-story-chapter][tabindex="-1"]:focus-
   }
 
 }
+
+/* Route veil between the sky and a case study: one breathing star with a soft halo. */
+.route-veil-star {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff6e8;
+  box-shadow: 0 0 12px 3px rgba(255, 178, 91, 0.75), 0 0 48px 14px rgba(255, 178, 91, 0.22);
+  transform: scale(0.4);
+  transition: transform 700ms cubic-bezier(.22,1,.36,1);
+}
+.route-veil-star::after {
+  content: '';
+  position: absolute;
+  inset: -34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 178, 91, 0.28);
+  opacity: 0;
+}
+[data-route-veil='in'] .route-veil-star, [data-route-veil='hold'] .route-veil-star { transform: scale(1); }
+[data-route-veil='hold'] .route-veil-star::after { animation: route-veil-ring 1.6s cubic-bezier(.22,1,.36,1) infinite; }
+[data-route-veil='out'] .route-veil-star { transform: scale(2.2); transition-duration: 650ms; }
+.route-veil-text { opacity: 0; transform: translateY(6px); transition: opacity 500ms ease 120ms, transform 700ms cubic-bezier(.22,1,.36,1) 120ms; }
+[data-route-veil='in'] .route-veil-text, [data-route-veil='hold'] .route-veil-text { opacity: 1; transform: none; }
+@keyframes route-veil-ring {
+  from { transform: scale(0.3); opacity: 0.9; }
+  to { transform: scale(1.6); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-veil, .route-veil-star, .route-veil-text { transition: none !important; }
+  [data-route-veil='hold'] .route-veil-star::after { animation: none; }
+}

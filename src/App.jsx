@@ -9,8 +9,10 @@ import { useScrollStore } from '@/stores/useScrollStore';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { portalProgress } from '@/3d/utils/portal';
 import { createWorksLayout } from '@/3d/utils/worksOrbit';
-import { caseOf, useRouteStore, returnToWorks } from '@/stores/useRouteStore';
+import { caseOf, useRouteStore } from '@/stores/useRouteStore';
 import CaseStudy from '@/components/pages/CaseStudy';
+import { RouteVeil } from '@/components/ui/RouteVeil';
+import { revealVeil, veilBack } from '@/stores/useVeilStore';
 
 import Preloader from '@/components/Preloader';
 import LanguageGate from '@/components/LanguageGate';
@@ -98,6 +100,8 @@ function Portfolio({ restore }) {
             : restore.chapter === 'contact' ? 'transmission' : restore.chapter);
           target?.setAttribute('tabindex', target.matches('button,a') ? '0' : '-1');
           target?.focus({ preventScroll: true });
+          // The sky is back in place under the route veil: open it.
+          requestAnimationFrame(revealVeil);
         };
         focus();
       });
@@ -223,6 +227,7 @@ export default function App() {
     <Nav reader={Boolean(reader)} menuOpen={menuOpen} onMenuClick={() => setMenuOpen(true)} />
     <MenuOverlay key={route} reader={Boolean(reader)} open={menuOpen} onClose={() => setMenuOpen(false)} />
     <ConstellationCredits />
-    {reader ? <CaseStudy key={reader} id={reader} onReturn={returnToWorks} /> : <Portfolio restore={restore} />}
+    <RouteVeil />
+    {reader ? <CaseStudy key={reader} id={reader} onReturn={veilBack} /> : <Portfolio restore={restore} />}
   </>;
 }

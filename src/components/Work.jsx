@@ -6,7 +6,8 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useScrollStore } from '@/stores/useScrollStore';
 import { PORTFOLIO_DATA } from '@/data';
 import { playRadioClick } from '@/lib/audioEngine';
-import { CASE_ROUTES, navigateRoute, pushMainAnchor } from '@/stores/useRouteStore';
+import { CASE_ROUTES, pushMainAnchor } from '@/stores/useRouteStore';
+import { veilTo } from '@/stores/useVeilStore';
 import { ConstellationCreditButton } from '@/components/ui/ConstellationCredits';
 import { finaleState } from '@/3d/utils/finale';
 import { placeWorksPreview, WORKS_IDS } from '@/3d/utils/worksOrbit';
@@ -72,7 +73,7 @@ export default function Work({ layoutRef, nativeNavigation = false }) {
     className={`inline-flex min-h-11 min-w-11 items-center font-mono text-sm underline underline-offset-4 ${onDark ? 'text-(--color-amber,#FFB45A)' : 'text-white/70 decoration-white/25'} ${focusRing}`}>{label} <span aria-hidden="true" className="ml-2">↗</span></a>;
   // Every project with a case study & PRD leads with it; live, prototype, Behance and source links follow.
   const caseLink = (item, open) => <a id={`work-case-${item.id}`} href={CASE_ROUTES[item.id]} data-work-action
-    onClick={event => { playRadioClick(); if (!nativeNavigation) navigateRoute(event, CASE_ROUTES[item.id]); }}
+    onClick={event => { playRadioClick(); if (!nativeNavigation) veilTo(event, CASE_ROUTES[item.id], t(`works.projects.${item.key}.title`), t('works.caseStudyPrd')); }}
     className={`inline-flex min-h-11 min-w-11 items-center font-mono text-sm text-(--color-amber,#FFB45A) underline underline-offset-4 ${focusRing}`}>
     {t('works.caseStudyPrd')} <span aria-hidden="true" className="ml-2">{open ? '→' : '↗'}</span></a>;
   const action = (item, open) => CASE_ROUTES[item.id]
