@@ -194,7 +194,7 @@
 /* Keyboard focus stays visible on the dark background, including animated entrances. */
 
 /* Sections focused after a jump (Nav, hash) are not Tab stops: no full-screen ring. */
-section[tabindex="-1"]:focus-visible, [data-story-chapter][tabindex="-1"]:focus-visible { outline: none; box-shadow: none; }
+section[tabindex="-1"]:focus-visible, [data-story-chapter][tabindex="-1"]:focus-visible, h1[tabindex="-1"]:focus-visible, main[tabindex="-1"]:focus-visible { outline: none; box-shadow: none; }
 
 :focus-visible {
 
@@ -225,7 +225,7 @@ section[tabindex="-1"]:focus-visible, [data-story-chapter][tabindex="-1"]:focus-
 @media (forced-colors: active) {
 
   /* Sections focused after a jump (Nav, hash) are not Tab stops: no full-screen ring. */
-section[tabindex="-1"]:focus-visible, [data-story-chapter][tabindex="-1"]:focus-visible { outline: none; box-shadow: none; }
+section[tabindex="-1"]:focus-visible, [data-story-chapter][tabindex="-1"]:focus-visible, h1[tabindex="-1"]:focus-visible, main[tabindex="-1"]:focus-visible { outline: none; box-shadow: none; }
 
 :focus-visible { outline-color: CanvasText; }
 
@@ -246,7 +246,7 @@ section[tabindex="-1"]:focus-visible, [data-story-chapter][tabindex="-1"]:focus-
 .hover-card:focus-within,
 
 .cta-hover/* Sections focused after a jump (Nav, hash) are not Tab stops: no full-screen ring. */
-section[tabindex="-1"]:focus-visible, [data-story-chapter][tabindex="-1"]:focus-visible { outline: none; box-shadow: none; }
+section[tabindex="-1"]:focus-visible, [data-story-chapter][tabindex="-1"]:focus-visible, h1[tabindex="-1"]:focus-visible, main[tabindex="-1"]:focus-visible { outline: none; box-shadow: none; }
 
 :focus-visible {
 
@@ -292,7 +292,7 @@ section[tabindex="-1"]:focus-visible, [data-story-chapter][tabindex="-1"]:focus-
     .cta-hover:hover,
 
     .cta-hover/* Sections focused after a jump (Nav, hash) are not Tab stops: no full-screen ring. */
-section[tabindex="-1"]:focus-visible, [data-story-chapter][tabindex="-1"]:focus-visible { outline: none; box-shadow: none; }
+section[tabindex="-1"]:focus-visible, [data-story-chapter][tabindex="-1"]:focus-visible, h1[tabindex="-1"]:focus-visible, main[tabindex="-1"]:focus-visible { outline: none; box-shadow: none; }
 
 :focus-visible {
 

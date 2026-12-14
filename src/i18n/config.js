@@ -3,7 +3,7 @@ import { initReactI18next } from 'react-i18next';
 import vi from '@/i18n/locales/vi.json';
 import en from '@/i18n/locales/en.json';
 import { useLangStore } from '@/stores/useLangStore';
-import { EDURA_ROUTE, useRouteStore } from '@/stores/useRouteStore';
+import { caseOf, useRouteStore } from '@/stores/useRouteStore';
 
 i18n.use(initReactI18next).init({
   lng: useLangStore.getState().lang, // The store defaults to 'vi'.
@@ -35,12 +35,13 @@ const META_COPY = {
 function applyLanguage(lang) {
   if (typeof document === 'undefined') return;
   document.documentElement.lang = lang;
-  const reader = useRouteStore.getState().path === EDURA_ROUTE;
-  const copy = reader ? { title: i18n.t('edura.metaTitle', { lng: lang }), description: i18n.t('edura.metaDescription', { lng: lang }) } : META_COPY[lang] || META_COPY.vi;
+  const path = useRouteStore.getState().path;
+  const reader = caseOf(path);
+  const copy = reader ? { title: i18n.t(`cases.${reader}.metaTitle`, { lng: lang }), description: i18n.t(`cases.${reader}.metaDescription`, { lng: lang }) } : META_COPY[lang] || META_COPY.vi;
   document.title = copy.title;
   const metaDesc = document.querySelector('meta[name="description"]');
   if (metaDesc) metaDesc.setAttribute('content', copy.description);
-  const url = `https://stellar-odyssey.vercel.app${reader ? EDURA_ROUTE : '/'}`;
+  const url = `https://stellar-odyssey.vercel.app${reader ? path : '/'}`;
   document.querySelectorAll('link[rel="canonical"],link[rel="alternate"]').forEach(link => link.setAttribute('href', url));
   for (const [name, value] of Object.entries({ title: copy.title, description: copy.description, url })) {
     document.querySelector(`meta[property="og:${name}"]`)?.setAttribute('content', value);

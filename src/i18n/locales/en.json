@@ -124,7 +124,6 @@
       }
     },
     "tagsLabel": "Disciplines",
-    "viewCaseStudy": "View case study",
     "selectLabel": "Select a project",
     "interactionHint": "Choose a constellation to wake it, choose again to open.",
     "fallbackHint": "Five projects, each hidden in a constellation.",
@@ -172,7 +171,6 @@
       }
     },
     "openLive": "Try it live",
-    "pitchDeck": "Pitch deck (PDF)",
     "storyLabel": "Voyage log",
     "storyClose": "Close the log"
   },
@@ -378,84 +376,6 @@
       "disciplines": "UX/UI + Graphic + Motion"
     }
   },
-  "edura": {
-    "metaTitle": "EDURA LMS · UI/UX concept · Tran Vu Anh Duy",
-    "metaDescription": "The final UX/UI semester project at Arena Multimedia: an EDURA LMS concept and Figma prototype. Lead UI scope, interface decisions and the project's constraints.",
-    "overview": {
-      "intro": {
-        "heading": "EDURA LMS",
-        "body": "EDURA is a Figma UI/UX concept and prototype for a learning-management platform serving learners at training centers. The design aims to bring schedules, grades, tuition and assignments into one place."
-      },
-      "role": {
-        "heading": "Role: Lead UI",
-        "body": "As Lead UI, I made decisions about EDURA’s layout rules, primary color direction and interface system design."
-      }
-    },
-    "problem": {
-      "framing": {
-        "heading": "Learning information across multiple channels",
-        "body": "The project materials frame a problem of schedules, materials and submission deadlines spread across multiple channels. EDURA’s proposed direction is to bring this information together in a learner interface."
-      }
-    },
-    "decisions": {
-      "layout": {
-        "heading": "Layout rules",
-        "body": "I was responsible for decisions about layout rules. In the overview, entry points for grades, schedules, tuition and courses appear together, with attendance and learning progress below."
-      },
-      "color": {
-        "heading": "Primary color direction",
-        "body": "I was responsible for the primary color direction. The EDURA materials show blue in the identity and interface, alongside light surfaces and distinct colors for function groups in the overview."
-      },
-      "system": {
-        "heading": "Interface system design",
-        "body": "Interface system design was part of my Lead UI scope for the EDURA concept and Figma prototype."
-      },
-      "heading": "UI decisions"
-    },
-    "artifacts": {
-      "overview": {
-        "body": "The EDURA mockup presents information and actions for grades, schedules, tuition, courses, attendance, assignments, submission and progress. It is a design overview rather than a screen sequence documenting a complete interaction flow."
-      },
-      "direction": {
-        "body": "The concept materials propose centralized learning information, a progress dashboard and support tailored to training centers. These descriptions document design intent, without establishing operational features or measured impact."
-      },
-      "heading": "Interface and direction"
-    },
-    "results": {
-      "deliverables": {
-        "heading": "Concept and prototype deliverables",
-        "body": "The design takes the form of a UI/UX concept and Figma prototype."
-      }
-    },
-    "eyebrow": "Product Design · Concept & prototype",
-    "skip": "Skip to project content",
-    "return": "Back to projects",
-    "viewOriginal": "View original image",
-    "behance": "Source project on Behance",
-    "context": "The final project for the UX/UI semester at Arena Multimedia.",
-    "reflection": {
-      "heading": "Project reflection",
-      "prototype": "Partway through the project, the team was short of one member, which held up prototype work for a period.",
-      "references": "The project also had few references from LMS products with publicly available information and interfaces."
-    },
-    "figures": {
-      "overview": {
-        "alt": "EDURA overview mockup showing grades, schedules, tuition, courses, attendance, assignments and progress.",
-        "caption": "EDURA interface overview; figures within the mockup are sample interface data.",
-        "name": "Interface overview"
-      },
-      "problem": {
-        "alt": "Slide describing fragmented learning information and schedule tracking difficulties.",
-        "caption": "The problem as framed in the EDURA concept materials.",
-        "name": "Learning information across multiple channels"
-      },
-      "solution": {
-        "alt": "EDURA solution slide proposing centralized information, automated support, a dashboard and center-specific customization.",
-        "caption": "The EDURA concept’s proposed solution. The quote in this slide is a design statement.",
-        "name": "Proposed solution"
-      }
-    }
-  },
   "constellationCredits": {
     "label": "Constellation credits",
     "title": "Sources & licenses",
@@ -484,5 +404,1044 @@
       "text": "Open or close this panel"
     },
     "menuHint": "Press ? for keys"
+  },
+  "caseStudy": {
+    "skip": "Skip to project content",
+    "return": "Back to projects",
+    "viewOriginal": "View original image",
+    "contents": "On this page",
+    "caseStudy": "Case study",
+    "prdKicker": "PRD",
+    "prdHeading": "Product requirements",
+    "goals": "Goals",
+    "nonGoals": "Non-goals",
+    "stories": "User stories & acceptance criteria",
+    "metrics": "Metrics",
+    "phases": "Rollout plan",
+    "risks": "Risks & assumptions",
+    "role": "Role",
+    "links": "Project links",
+    "behance": "Source project on Behance",
+    "openLive": "Try the live product",
+    "openPrototype": "Open the prototype",
+    "sourceCode": "Source code on GitHub",
+    "figure": "Figure"
+  },
+  "cases": {
+    "edura": {
+      "metaTitle": "EDURA LMS · Case study & PRD · Tran Vu Anh Duy",
+      "metaDescription": "Case study and PRD for EDURA LMS, the final UX/UI project at Arena Multimedia: learner research, site map, user flows, interface decisions and product requirements.",
+      "eyebrow": "Case study & PRD · UX/UI project",
+      "title": "EDURA LMS",
+      "lead": "One place to learn, track and ask.",
+      "intro": "EDURA is a Figma concept and prototype for an app that helps learners at training centers keep track of their studies. Schedules, assignments, attendance, grades and notices live in one place, with a chatbot that answers outside office hours.",
+      "context": "Final team project for the UX/UI module at Arena Multimedia, designed in Figma.",
+      "facts": [
+        {
+          "label": "Role",
+          "value": "Lead UI"
+        },
+        {
+          "label": "Context",
+          "value": "Final UX/UI project · Arena Multimedia"
+        },
+        {
+          "label": "Platform",
+          "value": "Mobile app · Figma prototype"
+        },
+        {
+          "label": "Scope",
+          "value": "Identity, UX, UI, campaign"
+        }
+      ],
+      "role": {
+        "heading": "My role",
+        "items": [
+          {
+            "title": "Lead UI",
+            "body": "I set EDURA's layout rules, primary color and interface system, then kept every screen from the team speaking the same language.",
+            "points": [
+              "Home layout: four utility shortcuts on top, an attendance reminder with an exact time, a learning progress ring below.",
+              "Color: the identity's navy as the primary color on light surfaces, with a distinct color per utility group so it scans fast.",
+              "The interface system for sign-in, search, progress, schedule, reminders and the chatbot."
+            ]
+          }
+        ]
+      },
+      "chapters": [
+        {
+          "id": "problem",
+          "kicker": "Problem",
+          "heading": "Learning information lives in too many places",
+          "body": [
+            "At many centers, schedules, materials, attendance and assignments are still scattered across Facebook Groups, Zalo, Google Drive and email. Learners cannot tell which channel is official, while lecturers and the training office answer hundreds of messages a day.",
+            "An OnCourse Systems survey (2024) found nearly 60% of respondents felt their technology tools were not adequately integrated. Research also shows learners lose focus and direction when they juggle many disconnected tools."
+          ],
+          "points": [
+            "Scattered information: no single official channel.",
+            "Too many chat groups and managers: unclear who to ask.",
+            "No unified platform: off-the-shelf SaaS LMSs are bloated and hard for small centers to roll out.",
+            "No after-hours help: questions asked in the evening go unanswered."
+          ],
+          "figures": [
+            "problem"
+          ]
+        },
+        {
+          "id": "people",
+          "kicker": "Learners",
+          "heading": "Three learners, three rhythms",
+          "body": [
+            "The team built three personas from people who actually study at centers. Thảo is a Gen Z student taking extra courses, mostly on her phone, who often forgets deadlines. Nam is an office worker studying online after hours on a laptop, often interrupted by work. Hùng is a busy manager with short gaps on a tablet who wants skills he can use right away.",
+            "What they share: schedules and deadlines in one place, knowing where they stand in a course, and reminders that arrive at the right time instead of having to go looking."
+          ],
+          "figures": [
+            "persona"
+          ]
+        },
+        {
+          "id": "audit",
+          "kicker": "Current app review",
+          "heading": "Learning from the app the center already uses",
+          "body": [
+            "Before drawing anything, the team reviewed APMS, the center's current app. Its Facebook-style newsfeed home feels familiar, but notices, posts and features all blur together."
+          ],
+          "points": [
+            "Attendance lists only sessions scanned by QR, with no absences, missing check-ins or totals.",
+            "The schedule is clear but has no upcoming, missed or attended status, and sessions cannot be opened for detail.",
+            "The More menu piles up rarely used features, and some pages return server errors, which erodes trust."
+          ],
+          "table": {
+            "head": [
+              "Keep",
+              "Change"
+            ],
+            "rows": [
+              [
+                "The familiar feel of a feed",
+                "Split notices by source: training office, lecturers, learners, reminders"
+              ],
+              [
+                "An easy weekly schedule",
+                "Add session status and reminders at times the learner picks"
+              ],
+              [
+                "QR check-in",
+                "Show absences, attendance rate and a warning before the limit is reached"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "structure",
+          "kicker": "Structure & journey",
+          "heading": "Five doors, one home",
+          "body": [
+            "After sign-in, EDURA has only five doors: Home, Course info, EDURA Chatbot, Notifications and Profile. Home holds search, the utilities (grades, schedule, tuition, courses, reminders) and a highlights area with upcoming events and featured student projects.",
+            "The learner journey runs through four stages: discovery, starting to study, daily use and finishing the course. The emotional low point is at the start, when learners are curious but confused by too many channels; the biggest opportunity is daily use, when they can check schedules, progress and get answers in one place."
+          ],
+          "figures": [
+            "sitemap",
+            "journey"
+          ]
+        },
+        {
+          "id": "interface",
+          "kicker": "Interface decisions",
+          "heading": "Answer today's question first",
+          "body": [
+            "The first screen answers what learners ask most: what is on today, have I checked in, how many subjects are left. The attendance card shows an exact time and a check-in button; the progress ring shows subjects completed, in progress and not started.",
+            "Sign-in uses the center-issued ID and a phone number with an OTP, because center learners rarely have an institutional email. Grades have two routes: through the utilities, or by asking the chatbot for an automatic answer.",
+            "The logo joins Edu and A, hinting at Education, Era, Application and Innovation. Its navy is the primary color, set on light surfaces so text and numbers always stay easy to read."
+          ],
+          "figures": [
+            "overview",
+            "chatbot"
+          ]
+        },
+        {
+          "id": "solution",
+          "kicker": "Solution",
+          "heading": "EDURA's four pillars",
+          "points": [
+            "Centralized: schedules, assignments, attendance, notices and materials updated in one system.",
+            "A 24/7 chatbot for schedules, deadlines and attendance, with no wait for the training office.",
+            "A dashboard that tracks all progress, deadlines and notices on one screen.",
+            "Tailored per center: just enough features, easy for both learners and administrators."
+          ],
+          "figures": [
+            "solution"
+          ]
+        }
+      ],
+      "prd": {
+        "intro": "This PRD is reconstructed from the project materials to make the concept's scope explicit. Metrics are proposals for a pilot; there is no real data yet.",
+        "goals": [
+          "Learners have one official source for schedules, deadlines, grades and notices.",
+          "Learners know where they stand in the semester and in each subject.",
+          "Common questions get answered outside office hours.",
+          "Centers can roll it out without a heavyweight LMS."
+        ],
+        "nonGoals": [
+          "Not a social network: the feed is no longer the center of Home.",
+          "The chatbot does not replace the training office for decisions such as leave or grade appeals.",
+          "The prototype is not connected to real center data; on-screen numbers are illustrative."
+        ],
+        "stories": [
+          {
+            "id": "US-1",
+            "title": "Quick sign-in",
+            "story": "As a learner, I want to sign in with my center ID and phone number, so I do not have to remember another account.",
+            "criteria": [
+              "Pick the learner role before signing in.",
+              "Enter the center-issued ID and phone number, receive an OTP.",
+              "A wrong OTP returns to the input step without losing what was typed.",
+              "A forgot-password flow by email with a verification code."
+            ]
+          },
+          {
+            "id": "US-2",
+            "title": "Know what today needs",
+            "story": "As a learner, I want to open the app and see sessions, attendance and progress, so I miss nothing.",
+            "criteria": [
+              "Home shows an attendance card with an exact time and a check-in button.",
+              "The progress ring splits subjects into completed, in progress and not started.",
+              "The four main utilities are one tap away."
+            ]
+          },
+          {
+            "id": "US-3",
+            "title": "See grades by semester",
+            "story": "As a learner, I want to see each subject's grade by semester, so I know whether I passed.",
+            "criteria": [
+              "Go from Utilities to Grades, then pick a semester.",
+              "Each subject shows a score out of 100 and its pass status.",
+              "Asking the chatbot returns the same result."
+            ]
+          },
+          {
+            "id": "US-4",
+            "title": "Reminded at the right time",
+            "story": "As a working learner, I want study reminders on days and times I choose, so I keep a steady pace even when busy.",
+            "criteria": [
+              "Choose weekdays and a time slot.",
+              "Show a confirmation once the reminder is on.",
+              "Turn reminders off in one action."
+            ]
+          },
+          {
+            "id": "US-5",
+            "title": "Ask after hours",
+            "story": "As a learner, I want to ask the chatbot about my schedule and absences, so I do not wait for the training office.",
+            "criteria": [
+              "Ask through suggested categories or free text.",
+              "Answers use the learner's own data.",
+              "Warn when absences approach a subject's limit."
+            ]
+          }
+        ],
+        "metrics": {
+          "note": "Proposed · no real data yet",
+          "items": [
+            {
+              "label": "North Star",
+              "body": "Share of learners who open EDURA to check a schedule or deadline at least once a week."
+            },
+            {
+              "label": "Operations",
+              "body": "Fewer repeated questions reaching the training office once the chatbot is live."
+            },
+            {
+              "label": "Learning",
+              "body": "Rate of late submissions and unannounced absences."
+            },
+            {
+              "label": "Satisfaction",
+              "body": "End-of-course rating and NPS at the course completion stage."
+            }
+          ]
+        },
+        "risks": {
+          "head": [
+            "Risk / assumption",
+            "How to test or mitigate"
+          ],
+          "rows": [
+            [
+              "Learners keep asking in Zalo groups",
+              "The center posts official notices only in the app; chat groups link back to EDURA"
+            ],
+            [
+              "The chatbot gets a schedule or grade wrong",
+              "Answer from system data, with a handoff to the training office when unsure"
+            ],
+            [
+              "Lecturers do not keep data up to date",
+              "A minimal lecturer flow: create lessons, grade and answer questions in one place"
+            ],
+            [
+              "Few public LMS references",
+              "Review the current app in depth and test early with real learners"
+            ]
+          ]
+        }
+      },
+      "next": {
+        "heading": "If we kept going",
+        "items": [
+          "Usability tests with real learners at the center, timing how long it takes to find the schedule and grades.",
+          "Finish the lecturer and training office flows, both already in the system diagram.",
+          "Test chatbot answers against real questions about attendance and deadlines."
+        ]
+      },
+      "notes": {
+        "heading": "Reflection & sources",
+        "items": [
+          "Midway through, the team was a member short and prototype work stalled for a while.",
+          "Survey quoted: OnCourse Systems (2024), Making School Data Work: Fixing Fragmentation.",
+          "Numbers and names in the mockups are illustrative."
+        ]
+      },
+      "figures": {
+        "overview": {
+          "name": "EDURA home",
+          "alt": "EDURA home mockup with grades, schedule, tuition, courses, an attendance reminder card and a learning progress ring.",
+          "caption": "Home answers today's question first. Numbers are illustrative."
+        },
+        "problem": {
+          "name": "Problem",
+          "alt": "Problem and solution slide: learners dig through group messages and class links, EDURA gathers them into one learning hub.",
+          "caption": "The problem as framed in the project materials."
+        },
+        "persona": {
+          "name": "Persona Phạm Thanh Thảo",
+          "alt": "Persona of young learner Phạm Thanh Thảo with her pain points, needs and phone-first study habits.",
+          "caption": "One of three personas: a young learner who studies mostly on her phone."
+        },
+        "sitemap": {
+          "name": "Site map",
+          "alt": "EDURA site map: home, course info, chatbot, notifications and profile with their sub-pages.",
+          "caption": "Five doors after sign-in, and what sits behind each."
+        },
+        "journey": {
+          "name": "Learner journey",
+          "alt": "Learner journey table across discovery, studying, using and goal, with activities, touchpoints, emotions and opportunities.",
+          "caption": "The learner journey and its emotional low points."
+        },
+        "chatbot": {
+          "name": "EDURA Chatbot",
+          "alt": "Four EDURA chatbot screens answering a learner about today's schedule and the number of missed sessions.",
+          "caption": "The chatbot answers schedule questions and warns about absences."
+        },
+        "solution": {
+          "name": "Solution",
+          "alt": "EDURA solution slide with four pillars: centralized information, chatbot, dashboard and per-center tailoring.",
+          "caption": "The four solution pillars from the project materials."
+        }
+      }
+    },
+    "kintra": {
+      "metaTitle": "KINTRA · Case study & PRD · Tran Vu Anh Duy",
+      "metaDescription": "Case study and PRD for KINTRA, TOKEN LEADER winner at Designathon 2026: job matching for Vietnamese workers in Aichi through Zalo and a web app. AI explains, people decide.",
+      "eyebrow": "Case study & PRD · Designathon 2026",
+      "title": "KINTRA",
+      "lead": "AI matches. People decide.",
+      "intro": "KINTRA connects Vietnamese workers in Aichi with factories that need them. Suitable jobs arrive through Zalo, with take-home pay broken down line by line and an explanation of why you fit.",
+      "context": "Team 7 at Designathon 2026 by Lolipop Studio Vietnam. A working prototype with demo data.",
+      "facts": [
+        {
+          "label": "Role",
+          "value": "UI Design Lead · UX Researcher"
+        },
+        {
+          "label": "Award",
+          "value": "TOKEN LEADER · Designathon 2026"
+        },
+        {
+          "label": "Channels",
+          "value": "Zalo OA and a mobile-first web app"
+        },
+        {
+          "label": "Status",
+          "value": "Working prototype · demo data"
+        }
+      ],
+      "role": {
+        "heading": "My role",
+        "items": [
+          {
+            "title": "UI Design Lead",
+            "body": "Led the interface for both channels: Zalo OA onboarding with quick-reply buttons, and the web app showing pay in yen with job details.",
+            "points": [
+              "Built on the ZEN Kaiz Design System: Inter, an 8px grid, mobile-first.",
+              "Designed every state people actually meet: fit level, pending, under review, error.",
+              "Designed how the AI presents its reasons: a fit band and a list of met or missing criteria."
+            ]
+          },
+          {
+            "title": "UX Researcher",
+            "body": "Pulled together Aichi labor market data and built the worker persona.",
+            "points": [
+              "Joined qualitative interviews (n = 2): a recruitment company owner and a worker in Japan.",
+              "Turned interview insight into design: from a web app alone to Zalo OA plus a web app."
+            ]
+          }
+        ]
+      },
+      "chapters": [
+        {
+          "id": "problem",
+          "kicker": "Users & problem",
+          "heading": "The jobs exist. The people exist. They never meet.",
+          "body": [
+            "Vietnamese blue-collar workers living in Japan want more income, but with few recruiting connections they cannot find work quickly. Vietnamese make up 24.2% of foreign workers in Aichi (Aichi Labour Bureau, Oct 2025).",
+            "Persona Tuấn: 27, came to Japan alone, has worked about a year on a Specified Skilled Worker visa and needs more income for living costs. His biggest pain is missing the latest hiring rounds.",
+            "Evidence for Zalo as the channel is still thin (two qualitative interviews), so phase 1 is a pilot to prove demand, not a full product build."
+          ],
+          "figures": [
+            "hub"
+          ]
+        },
+        {
+          "id": "tradeoffs",
+          "kicker": "Trade-offs",
+          "heading": "Not every request gets built",
+          "body": [
+            "The CEO passed the team six AI-generated suggestions for the Japanese model. Suggestions 4 and 6 contradicted each other, so the team checked each one against Japanese legal and immigration reality and kept four of six."
+          ],
+          "table": {
+            "head": [
+              "Suggestion",
+              "Decision",
+              "Why"
+            ],
+            "rows": [
+              [
+                "Show pay, shift and location before accepting",
+                "Keep",
+                "Became the core feature: what workers need most to decide"
+              ],
+              [
+                "Support multiple languages",
+                "Keep",
+                "Zalo OA speaks Vietnamese, the web is multilingual"
+              ],
+              [
+                "Sign up through Zalo as in Vietnam",
+                "Keep",
+                "The channel workers already use daily"
+              ],
+              [
+                "Phone number only, skip residence checks",
+                "Drop",
+                "Contradicts the verification suggestion and carries legal risk when hiring foreign workers"
+              ],
+              [
+                "Match within 24 hours instead of 48",
+                "Drop",
+                "Changing employer on an SSW visa needs a status change, usually 6 to 9 weeks"
+              ],
+              [
+                "Fully verify every profile before matching",
+                "Keep",
+                "Factories and workers both need to trust each other"
+              ],
+              [
+                "Daily wage advances as in Vietnam",
+                "Drop",
+                "Legal risk in Japan"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "journey",
+          "kicker": "Core journey",
+          "heading": "From a message to an HR decision",
+          "steps": [
+            {
+              "title": "Discover",
+              "channel": "Zalo OA",
+              "body": "Job suggestions already matched on visa, experience and distance."
+            },
+            {
+              "title": "Match",
+              "channel": "AI matching",
+              "body": "A fit level and a list of met or missing criteria."
+            },
+            {
+              "title": "Explore",
+              "channel": "Web app",
+              "body": "Company, take-home pay, shifts, location, dorm, Vietnamese already working there."
+            },
+            {
+              "title": "Apply",
+              "channel": "Web app",
+              "body": "One-step application."
+            },
+            {
+              "title": "Track",
+              "channel": "Web app · Zalo",
+              "body": "Pending, under review, interview, then the HR decision."
+            }
+          ],
+          "points": [
+            "Low fit: show exactly what is missing; the worker chooses to update the profile or apply anyway. The decision is theirs.",
+            "Slow HR reply: show the response window and suggest alternatives. Slow is never shown as rejected.",
+            "Changed after interviews: before, a web app alone that workers had to visit; after, Zalo OA plus a web app, so jobs arrive in the channel they already chat in."
+          ],
+          "figures": [
+            "screens"
+          ]
+        },
+        {
+          "id": "ai",
+          "kicker": "AI behavior spec",
+          "heading": "AI explains. People verify.",
+          "body": [
+            "The AI searches, screens, matches profiles to factory requirements, explains why someone fits or not, and hands HR a shortlist. People verify documents, check legal work status and make every hiring decision.",
+            "Each criterion is marked Met, Missing or Unclear, then rolled into a 0 to 100 score: below 60 is Not Yet a Fit, 60 to 85 is Possible, above 85 is Great. The 60 and 85 thresholds are prototype placeholders, to be calibrated against how often HR accepts Great candidates.",
+            "Example, CNC lathe operator at Mikawa Precision: manufacturing visa, 25 km away and the start date all met; CNC lathe experience and Japanese N5 missing."
+          ],
+          "table": {
+            "head": [
+              "Situation",
+              "What the AI must do"
+            ],
+            "rows": [
+              [
+                "Fewer than 3 questions answered",
+                "No score; invite the worker to answer all 3"
+              ],
+              [
+                "One criterion unclear",
+                "Mark it Unclear, never count it as Met"
+              ],
+              [
+                "Visa does not match",
+                "Show it as missing, send no proactive alert, note that HR will verify"
+              ],
+              [
+                "Low score",
+                "Still allow applying, suggest updating the profile"
+              ],
+              [
+                "Explanations",
+                "Vietnamese, short, per criterion, no technical terms"
+              ],
+              [
+                "Pay",
+                "Always labelled an estimate with the method, never presented as a promise"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "pay",
+          "kicker": "Trust feature",
+          "heading": "Money in hand, not gross pay",
+          "body": [
+            "The job detail shows estimated take-home pay: ¥221,526 a month, about 38.1 million VND, roughly 70% of gross, within ±5%. Tapping it reveals every addition and deduction, including dorm and utilities, plus a ¥15,000 attendance bonus for a full month.",
+            "The example is a CNC lathe operator role at Mikawa Precision, Toyota-shi. It is prototype demo data."
+          ]
+        }
+      ],
+      "prd": {
+        "intro": "Scope for the Aichi pilot, written so the team and factories share one view of what is promised and what is not.",
+        "goals": [
+          "Suitable jobs reach workers; they do not have to hunt.",
+          "Understand a job before applying: take-home pay, shift, location, what is met or missing.",
+          "HR gets a shortlist of suitable candidates faster.",
+          "Prove demand before investing heavily."
+        ],
+        "nonGoals": [
+          "The AI does not decide who is hired or confirm legal work status.",
+          "No promise to match within 24 hours.",
+          "No daily wage advances in Japan.",
+          "No other prefectures or nationalities before there is evidence in Aichi."
+        ],
+        "stories": [
+          {
+            "id": "US-1",
+            "title": "Get suitable jobs on Zalo",
+            "story": "As a Vietnamese worker in Aichi, I want suitable jobs sent to me on Zalo, so I do not have to search myself.",
+            "criteria": [
+              "Sign up with Zalo and answer 3 questions, mostly with quick replies.",
+              "Only send jobs when the visa matches and the distance is within my limit.",
+              "Each message has the job, location, estimated take-home pay, fit level and a details button.",
+              "Mute notifications in one action."
+            ]
+          },
+          {
+            "id": "US-2",
+            "title": "Understand why I fit or not",
+            "story": "As a worker, I want to know which criteria I meet and miss, so I can decide whether to apply.",
+            "criteria": [
+              "Each job has a level and a Met, Missing, Unclear list.",
+              "Missing criteria show Update profile and Apply anyway.",
+              "Always show: the AI score is a suggestion, HR decides.",
+              "No score when data is incomplete."
+            ]
+          },
+          {
+            "id": "US-3",
+            "title": "Know take-home pay before applying",
+            "story": "As a worker, I want to see the money I actually receive, so I can compare jobs.",
+            "criteria": [
+              "Show take-home pay in JPY and VND with the share of gross.",
+              "Tap to see each addition and deduction.",
+              "Always label it an estimate with its assumptions."
+            ]
+          },
+          {
+            "id": "US-4",
+            "title": "Track my application",
+            "story": "As a worker, I want to know where my application stands, so I am not left waiting in silence.",
+            "criteria": [
+              "Statuses: Pending, Under review, Interview, HR result.",
+              "Past the response window, notify me and suggest alternatives, never shown as rejected."
+            ]
+          },
+          {
+            "id": "US-5",
+            "title": "HR gets a shortlist",
+            "story": "As factory HR, I want candidates ranked by fit with reasons, so I can screen faster.",
+            "criteria": [
+              "Ranked by score, each with match reasons and points to verify.",
+              "HR records decisions; decisions are kept to calibrate the model."
+            ]
+          }
+        ],
+        "metrics": {
+          "note": "Proposed framework · no real data yet",
+          "items": [
+            {
+              "label": "North Star",
+              "body": "Workers hired and still employed after 90 days, per month. It tracks value for workers and revenue, since employers pay when they hire."
+            },
+            {
+              "label": "Funnel",
+              "body": "OA followers, 3-question completion, suggestion open rate, application rate, interview and hire rate, still working after 30 and 90 days."
+            },
+            {
+              "label": "AI quality",
+              "body": "HR acceptance of Great candidates must be clearly higher than Possible and Not Yet; track how often HR overrides the AI."
+            },
+            {
+              "label": "Guardrails",
+              "body": "Estimated versus actual pay within ±5%, Zalo OA block or unfollow rate, complaints about jobs not matching the listing."
+            }
+          ]
+        },
+        "phases": [
+          {
+            "label": "Phase 1 · Test",
+            "title": "Zalo OA pilot",
+            "body": "Send jobs manually or semi-automatically to a small group in Aichi. Can we reach job seekers, and do they really want factory jobs?",
+            "gate": "Move on once enough interest and applications lead to real hires."
+          },
+          {
+            "label": "Phase 2 · Build",
+            "title": "Web app and applications",
+            "body": "Job discovery, candidate profiles, applying, tracking. Do workers finish profiles on their own, and does HR use the shortlist?",
+            "gate": "Move on once real hires happen steadily."
+          },
+          {
+            "label": "Phase 3 · Grow",
+            "title": "AI and expansion",
+            "body": "AI matching, more prefectures and nationalities. Does AI raise the hire rate and cut screening time?",
+            "gate": "Keep the employer-pays model."
+          }
+        ],
+        "risks": {
+          "head": [
+            "Risk / assumption",
+            "How to test or mitigate"
+          ],
+          "rows": [
+            [
+              "Zalo really is the main channel (only 2 interviews)",
+              "Phase 1 pilot, interview more workers"
+            ],
+            [
+              "Wrong pay estimates lose trust",
+              "Label as estimates, compare with real payslips, track the gap"
+            ],
+            [
+              "Users read the AI score as hired",
+              "A fixed line: AI suggests, HR decides; check understanding in usability tests"
+            ],
+            [
+              "Rules for hiring foreign workers and changing status",
+              "People verify; never promise impossible timelines"
+            ],
+            [
+              "Too many notifications",
+              "Cap frequency, track OA block rate"
+            ],
+            [
+              "Factories do not join",
+              "Interview factory HR during the pilot, time how long shortlists take"
+            ]
+          ]
+        }
+      },
+      "next": {
+        "heading": "If we kept going",
+        "items": [
+          "Interview 5 to 8 more workers and 3 factory HR staff before locking phase 1 scope.",
+          "Define fit weights with HR and test the 60 and 85 thresholds on real hiring data.",
+          "Usability test the AI explanations: do people understand what Missing: Japanese means and what to do next?",
+          "Check the take-home pay formula against real payslips."
+        ]
+      },
+      "notes": {
+        "heading": "Sources & data notes",
+        "items": [
+          "24.2%: Aichi Labour Bureau, Oct 2025.",
+          "Qualitative interviews n = 2. Interface and pay are demo data.",
+          "Some figures in the pitch had no source, so they are not used as evidence here.",
+          "UI on the ZEN Kaiz Design System (free edition, Dizai Studio). Not yet audited for WCAG."
+        ]
+      },
+      "figures": {
+        "hub": {
+          "name": "KINTRA landing",
+          "alt": "KINTRA's dark landing page with the headline Jobs that fit your skills and three figures about Vietnamese workers in Aichi.",
+          "caption": "The prototype's opening page, where you pick the worker or factory side."
+        },
+        "screens": {
+          "name": "Three worker screens",
+          "alt": "Three KINTRA mobile screens: jobs in Aichi, the CNC lathe operator job detail, and the AI fit explanation with take-home pay.",
+          "caption": "Job list, job detail and the AI's explanation. Demo data."
+        }
+      }
+    },
+    "finshield": {
+      "metaTitle": "FinShield AI · Case study & PRD · Tran Vu Anh Duy",
+      "metaDescription": "Case study and PRD for FinShield AI: an anti-scam shield for the moment before money leaves the wallet, with a 15-second brake, a relative who co-signs and a human-approved investigation workspace.",
+      "eyebrow": "Case study & PRD · MoMo Tech Contest 2026",
+      "title": "FinShield AI",
+      "lead": "Stop before the money leaves.",
+      "intro": "FinShield AI checks messages, links, chat screenshots, transfer bills and VietQR codes before someone sends money. It shows why something looks suspicious, then brings people in at the right moment: a 15-second brake, a relative who can look it over, and specialists who approve new blocking rules.",
+      "context": "Entry by team HooCsGang (3 people) at MoMo Tech Contest 2026. An independent product, not using MoMo branding and not integrated with MoMo or any bank.",
+      "facts": [
+        {
+          "label": "Role",
+          "value": "Team leader · research, UX flows, UI, pitch, video, part of the code"
+        },
+        {
+          "label": "Team",
+          "value": "HooCsGang · 3 people"
+        },
+        {
+          "label": "Platform",
+          "value": "Mobile-first web · live"
+        },
+        {
+          "label": "Stack",
+          "value": "Next.js 15 · Supabase · DeepSeek Vision"
+        }
+      ],
+      "role": {
+        "heading": "My role",
+        "items": [
+          {
+            "title": "Team leader",
+            "body": "I led a team of three from research to a live product and made most of what users see. The two other members built the rest of the code.",
+            "points": [
+              "Researched scam patterns in Vietnam and the moment people are easiest to manipulate.",
+              "UX flows for four surfaces: the sender, the relative, the Fraud Ops specialist and the partner developer.",
+              "Interface, pitch deck, demo video and part of the code."
+            ]
+          }
+        ]
+      },
+      "chapters": [
+        {
+          "id": "problem",
+          "kicker": "Problem",
+          "heading": "The riskiest minute is the one before tapping Transfer",
+          "body": [
+            "Scam victims are usually being pressured on the phone by someone posing as a call center, the police or a courier. They are panicked or rushed, and a small warning gets tapped past in a second. Most only tell family once the money is gone.",
+            "On the business side, signals from users never reach Fraud Ops cleanly: specialists trace accounts by hand and take days to get a new blocking rule live."
+          ]
+        },
+        {
+          "id": "people",
+          "kicker": "Users",
+          "heading": "Four people, one closed loop",
+          "points": [
+            "The sender, older people included: paste a message or upload a photo and learn whether to send.",
+            "The relative: gets a one-time link, reads the situation quickly and approves or blocks.",
+            "The Fraud Ops specialist: investigates alerts with three AI agents and approves rules before they apply.",
+            "The partner developer: calls one API to embed the shield in their wallet or bank."
+          ],
+          "figures": [
+            "community"
+          ]
+        },
+        {
+          "id": "decisions",
+          "kicker": "Design decisions",
+          "heading": "Show why, not just the verdict",
+          "body": [
+            "Evidence is the hero. Instead of a black-box score, the result screen marks the edited amount on a bill with a heatmap, a four-phase scam chain and the evidence from every layer.",
+            "Step in at the right moment and leave clean transfers alone. The 15-second cognitive brake only starts when the user taps Continue transfer, and never hides the evidence; two reality-check questions break the panic. The 30-minute transfer lock only applies when risk is critical and the user is on a call with an unknown number, and it is always labelled Simulation.",
+            "Older people are real users: an Easy read mode, large tap targets, high contrast, and the relative's page always starts light."
+          ],
+          "figures": [
+            "result"
+          ]
+        },
+        {
+          "id": "system",
+          "kicker": "Architecture",
+          "heading": "Five layers, AI only when needed",
+          "points": [
+            "Layer 1, deterministic checks (zero cost): VietQR decoding with CRC checks, spoofed links and .apk files, EXIF and Error Level Analysis on images, a manipulation score, personal data masking.",
+            "Layer 2, scam knowledge base: full-text search over Vietnamese scam patterns, no embeddings needed.",
+            "Layer 3, Vision AI: reads bills and chats into a strict JSON schema, with a fallback.",
+            "Layer 4, rule gate: blocks dangerous expressions and catch-all rules before a specialist signs off.",
+            "Layer 5, Public API: a newly approved rule applies to the app and partners at once, with no redeploy."
+          ],
+          "figures": [
+            "api"
+          ]
+        },
+        {
+          "id": "recovery",
+          "kicker": "Community & recovery",
+          "heading": "When the money has already gone",
+          "body": [
+            "People start without signing in. Community warnings are reports, not verdicts of guilt: phone and account numbers are masked before storage, posts with images always wait for a specialist, and five violation flags send a post back to review.",
+            "The assistant personalizes what to do after a scam: contact the bank, report it, keep evidence, secure accounts and avoid recovery scams. It never moves money, calls on the user's behalf or promises a refund."
+          ],
+          "figures": [
+            "recovery"
+          ]
+        },
+        {
+          "id": "results",
+          "kicker": "Results",
+          "heading": "Measured on 43 unseen cases",
+          "body": [
+            "The holdout ran on 1 December 2026 against the live product. High-risk cases scored 15/20 on 27 November; after fixing the AI gate for transfers, that rose to 19/20."
+          ],
+          "table": {
+            "head": [
+              "Measure",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Critical cases caught",
+                "6/6"
+              ],
+              [
+                "False alarms on clean cases",
+                "0/17"
+              ],
+              [
+                "High-risk cases rated right",
+                "19/20"
+              ],
+              [
+                "Prompt injections blocked",
+                "4/4"
+              ],
+              [
+                "Valid Ops rule drafts",
+                "6/6"
+              ],
+              [
+                "Cost per check",
+                "about 14 VND"
+              ]
+            ]
+          }
+        }
+      ],
+      "prd": {
+        "intro": "Scope of the contest build. Every simulated part is labelled as such in the interface.",
+        "goals": [
+          "People stop before a scam transfer without friction on clean ones.",
+          "Every verdict comes with evidence an ordinary person can read.",
+          "Relatives and specialists step in at the right time; AI proposes, people approve.",
+          "One approved rule applies to the app and partners at once."
+        ],
+        "nonGoals": [
+          "No real integration with MoMo, banks or SIMO; the SIMO format is a proposal only.",
+          "No real money lock: the 30-minute lock is simulated.",
+          "Uploaded images are not stored; they are used only for that check.",
+          "The assistant never moves money, calls on the user's behalf or promises refunds."
+        ],
+        "stories": [
+          {
+            "id": "US-1",
+            "title": "Check before sending",
+            "story": "As someone about to send money, I want to paste a message or upload a bill, chat or QR code, so I know whether to send.",
+            "criteria": [
+              "Accept messages, links, chat screenshots, bills and VietQR codes on one screen.",
+              "Return a risk level with evidence from each layer.",
+              "Clean cases trigger no brake and no needless warning."
+            ]
+          },
+          {
+            "id": "US-2",
+            "title": "A 15-second brake",
+            "story": "As someone being rushed, I want a short pause before sending, so I can think again.",
+            "criteria": [
+              "Only starts on Continue transfer from a risky result.",
+              "Shows two reality-check questions over 15 seconds.",
+              "Evidence stays visible while waiting."
+            ]
+          },
+          {
+            "id": "US-3",
+            "title": "Ask a relative",
+            "story": "As the child of an older parent, I want to read the situation quickly and block in time, so my parents do not lose money.",
+            "criteria": [
+              "A one-time link and QR that expire after 30 minutes, sent by Zalo or SMS.",
+              "The relative's page always starts light, with large type and high contrast.",
+              "Block now locks the sender's screen in real time."
+            ]
+          },
+          {
+            "id": "US-4",
+            "title": "Investigate and approve rules",
+            "story": "As a Fraud Ops specialist, I want AI to assemble evidence and draft rules, so I only need to review and approve.",
+            "criteria": [
+              "Risk signals of 50 and above enter the queue in real time.",
+              "Three agents: forensics, mule account graph, rule drafter; AI only creates drafts.",
+              "A specialist signs off and every decision is logged; four base rules cannot be edited."
+            ]
+          },
+          {
+            "id": "US-5",
+            "title": "Embed the shield by API",
+            "story": "As a developer at a wallet or bank, I want to call one API before authentication, so I can stop scam transfers in my product.",
+            "criteria": [
+              "One check endpoint returns the same verdict as the app.",
+              "Newly approved rules apply at once, with no redeploy."
+            ]
+          },
+          {
+            "id": "US-6",
+            "title": "Know what to do after a scam",
+            "story": "As someone who was just scammed, I want a clear step-by-step plan, so I do not lose more.",
+            "criteria": [
+              "The plan covers the bank, reporting, keeping evidence and securing accounts.",
+              "Warns about recovery scams.",
+              "Official numbers and links come only from verified sources."
+            ]
+          }
+        ],
+        "metrics": {
+          "note": "Measured on a synthetic holdout · no real users yet",
+          "items": [
+            {
+              "label": "Primary",
+              "body": "Share of critical and high-risk cases stopped before sending (holdout: 6/6 and 19/20)."
+            },
+            {
+              "label": "Guardrail",
+              "body": "False alarm rate on clean transfers, kept as low as possible (holdout: 0/17)."
+            },
+            {
+              "label": "AI safety",
+              "body": "Prompt injections blocked (4/4) and valid rule drafts (6/6)."
+            },
+            {
+              "label": "Cost",
+              "body": "Cost per check, about 14 VND; clean transfers stop at layer 1 at zero cost."
+            }
+          ]
+        },
+        "phases": [
+          {
+            "label": "Stage 1 · Now",
+            "title": "Live product",
+            "body": "The consumer shield, relative co-sign, the three-agent workspace and Public API v1."
+          },
+          {
+            "label": "Stage 2 · Q1 2027",
+            "title": "Partner SDK",
+            "body": "An embeddable SDK for wallets and banks, and anonymous alert sharing between banks."
+          },
+          {
+            "label": "Stage 3 · Q2 2027",
+            "title": "Multichannel protection",
+            "body": "Regional adaptive learning, and protection for live calls and Zalo or SMS messages."
+          }
+        ],
+        "risks": {
+          "head": [
+            "Risk / assumption",
+            "How to test or mitigate"
+          ],
+          "rows": [
+            [
+              "False alarms annoy people into ignoring warnings",
+              "The brake only starts on Continue transfer; false alarm rate is tracked as a guardrail"
+            ],
+            [
+              "Scammers inject instructions to fool the AI",
+              "Deterministic layer runs first, AI answers in a strict schema, a prompt injection test set"
+            ],
+            [
+              "Personal data leaks",
+              "Mask phone and ID numbers before storage; account numbers are one-way hashed"
+            ],
+            [
+              "Community warnings turn into defamation",
+              "Labelled as reports, identifiers masked, image posts wait for a specialist"
+            ],
+            [
+              "People mistake simulated parts for real ones",
+              "Every simulated part carries a Simulation label on screen"
+            ]
+          ]
+        }
+      },
+      "next": {
+        "heading": "If we kept going",
+        "items": [
+          "Test with older people and their children, measuring whether the 15-second brake really changes decisions.",
+          "Run a larger holdout with scam patterns that appeared after the contest.",
+          "Find a partner to pilot the API before the transfer authentication step."
+        ]
+      },
+      "notes": {
+        "heading": "Notes",
+        "items": [
+          "A contest entry that did not win an award; not a MoMo product.",
+          "Sample bills, QR codes and chats in the product are fictional and labelled Demo.",
+          "There are no real customers or testimonials."
+        ]
+      },
+      "figures": {
+        "result": {
+          "name": "Result screen",
+          "alt": "FinShield AI result screen in dark mode: a large red Stop, a 98 out of 100 danger score and a heatmap of the edited area on a fake bill.",
+          "caption": "The verdict comes with evidence: the edited amount is marked on the bill itself."
+        },
+        "community": {
+          "name": "Community feed",
+          "alt": "FinShield AI community warning feed with the first-visit prompt asking whether you need urgent help.",
+          "caption": "On a first visit, people are asked whether they need urgent help."
+        },
+        "recovery": {
+          "name": "Self-defense after a scam",
+          "alt": "FinShield AI self-defense page with a step-by-step plan after a scam.",
+          "caption": "A post-scam plan, personalized to the situation."
+        },
+        "api": {
+          "name": "Developer page",
+          "alt": "FinShield AI developers page describing the check endpoint and a sample response.",
+          "caption": "The Public API partners use to embed the same shield."
+        }
+      }
+    }
   }
 }

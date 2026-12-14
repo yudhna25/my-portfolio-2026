@@ -1,6 +1,14 @@
 {
   "rewrites": [
     { "source": "/projects/edura", "destination": "/index.html" },
-    { "source": "/projects/edura/", "destination": "/index.html" }
+    { "source": "/projects/edura/", "destination": "/index.html" },
+    { "source": "/projects/kintra", "destination": "/index.html" },
+    { "source": "/projects/kintra/", "destination": "/index.html" },
+    { "source": "/projects/finshield", "destination": "/index.html" },
+    { "source": "/projects/finshield/", "destination": "/index.html" }
+  ],
+  "redirects": [
+    { "source": "/kintra-prd", "destination": "/projects/kintra", "permanent": true },
+    { "source": "/kintra-prd/(.*)", "destination": "/projects/kintra", "permanent": true }
   ]
 }

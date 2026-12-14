@@ -84,7 +84,7 @@ export function Nav({ onMenuClick, menuOpen = false, reader = false }) {
 
   function navigate(event, id) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    if (reader && id !== 'edura-main') { navigateRoute(event, `/#${id}`); return; }
+    if (reader && id !== 'case-main') { navigateRoute(event, `/#${id}`); return; }
     event.preventDefault();
     const target = document.getElementById(id);
     if (!target) return;
@@ -129,11 +129,11 @@ export function Nav({ onMenuClick, menuOpen = false, reader = false }) {
   return (
     <header ref={root}>
       <a
-        href={reader ? '#edura-main' : '#about'}
-        onClick={(event) => navigate(event, reader ? 'edura-main' : 'about')}
+        href={reader ? '#case-main' : '#about'}
+        onClick={(event) => navigate(event, reader ? 'case-main' : 'about')}
         className={`fixed left-[max(1.5rem,env(safe-area-inset-left))] top-[calc(0.75rem+env(safe-area-inset-top))] z-[10000] -translate-y-[150%] border border-white bg-(--bg-void) px-4 py-3 font-body text-sm text-white focus-visible:translate-y-0 ${focusRing}`}
       >
-        {t(reader ? 'edura.skip' : 'nav.skip')}
+        {t(reader ? 'caseStudy.skip' : 'nav.skip')}
       </a>
       <div data-portal-controls className="fixed inset-x-0 top-0 z-[70] origin-center [&[data-absorbing=true]>nav]:border-transparent [&[data-absorbing=true]>nav]:bg-transparent">
       <nav

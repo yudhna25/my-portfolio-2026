@@ -124,7 +124,6 @@
       }
     },
     "tagsLabel": "Chuyên môn",
-    "viewCaseStudy": "Xem case study",
     "selectLabel": "Chọn dự án",
     "interactionHint": "Chọn một chòm sao để đánh thức nó, chọn lần nữa để mở.",
     "fallbackHint": "Năm dự án, mỗi dự án ẩn trong một chòm sao.",
@@ -172,7 +171,6 @@
       }
     },
     "openLive": "Dùng thử bản live",
-    "pitchDeck": "Slide thuyết trình (PDF)",
     "storyLabel": "Nhật ký hành trình",
     "storyClose": "Đóng nhật ký"
   },
@@ -378,84 +376,6 @@
       "disciplines": "UX/UI + Đồ họa + Motion"
     }
   },
-  "edura": {
-    "metaTitle": "EDURA LMS · UI/UX concept · Trần Vũ Anh Duy",
-    "metaDescription": "Đồ án cuối kỳ UX/UI tại Arena Multimedia: concept và prototype EDURA LMS trên Figma. Vai trò Lead UI, quyết định giao diện và những giới hạn thực tế của dự án.",
-    "overview": {
-      "intro": {
-        "heading": "EDURA LMS",
-        "body": "EDURA là concept và prototype UI/UX trên Figma cho một nền tảng quản lý học tập dành cho học viên tại các trung tâm đào tạo. Thiết kế hướng tới việc đưa lịch học, điểm số, học phí và bài tập về cùng một nơi."
-      },
-      "role": {
-        "heading": "Vai trò: Lead UI",
-        "body": "Trong vai trò Lead UI, tôi đưa ra các quyết định về quy tắc bố cục, màu chủ đạo và thiết kế hệ thống giao diện của EDURA."
-      }
-    },
-    "problem": {
-      "framing": {
-        "heading": "Thông tin học tập nằm ở nhiều nơi",
-        "body": "Tài liệu dự án đặt vấn đề về lịch học, tài liệu và hạn nộp bài nằm trên nhiều kênh thông tin. Hướng giải pháp của EDURA là tập trung các thông tin này trong một giao diện dành cho học viên."
-      }
-    },
-    "decisions": {
-      "layout": {
-        "heading": "Quy tắc bố cục",
-        "body": "Tôi phụ trách các quyết định về quy tắc bố cục. Ở hình tổng quan, các lối vào bảng điểm, lịch học, học phí và khóa học được đặt cạnh nhau; khu vực điểm danh và tiến độ học tập xuất hiện bên dưới."
-      },
-      "color": {
-        "heading": "Màu chủ đạo",
-        "body": "Tôi phụ trách quyết định về màu chủ đạo. Tư liệu EDURA thể hiện xanh lam ở nhận diện và giao diện, kết hợp các bề mặt sáng và những nhóm chức năng có màu riêng trong hình tổng quan."
-      },
-      "system": {
-        "heading": "Thiết kế hệ thống giao diện",
-        "body": "Thiết kế hệ thống giao diện là một phần phạm vi Lead UI tôi phụ trách cho concept và prototype EDURA trên Figma."
-      },
-      "heading": "Các quyết định UI"
-    },
-    "artifacts": {
-      "overview": {
-        "body": "Mockup EDURA giới thiệu các nhóm thông tin và thao tác như bảng điểm, lịch học, học phí, khóa học, điểm danh, bài tập, nộp bài và tiến độ. Đây là hình tổng quan thiết kế, chưa phải chuỗi màn hình mô tả đầy đủ một luồng thao tác."
-      },
-      "direction": {
-        "body": "Tài liệu concept đề xuất tập trung thông tin học tập, dashboard theo dõi tiến trình và hỗ trợ theo nhu cầu trung tâm. Những mô tả này thể hiện định hướng thiết kế; chưa chứng minh các tính năng đã vận hành hoặc tạo ra tác động đo được."
-      },
-      "heading": "Giao diện và định hướng"
-    },
-    "results": {
-      "deliverables": {
-        "heading": "Kết quả ở cấp concept và prototype",
-        "body": "Thiết kế được thể hiện dưới dạng concept và prototype UI/UX trên Figma."
-      }
-    },
-    "eyebrow": "Thiết kế sản phẩm · Concept & prototype",
-    "skip": "Đi đến nội dung dự án",
-    "return": "Trở lại dự án",
-    "viewOriginal": "Xem ảnh gốc",
-    "behance": "Hồ sơ dự án trên Behance",
-    "context": "Đồ án cuối kỳ của học kỳ UX/UI tại Arena Multimedia.",
-    "reflection": {
-      "heading": "Nhìn lại đồ án",
-      "prototype": "Giữa quá trình làm đồ án, nhóm thiếu một thành viên, khiến phần prototype bị chững lại trong một khoảng thời gian.",
-      "references": "Dự án cũng có ít mẫu tham khảo từ các sản phẩm LMS công khai thông tin và giao diện."
-    },
-    "figures": {
-      "overview": {
-        "alt": "Mockup trang tổng quan EDURA với bảng điểm, lịch học, học phí, khóa học, điểm danh, bài tập và tiến độ.",
-        "caption": "Bản tổng quan giao diện EDURA; số liệu trong mockup là dữ liệu minh họa.",
-        "name": "Tổng quan giao diện"
-      },
-      "problem": {
-        "alt": "Slide mô tả thông tin học tập phân tán và khó khăn theo dõi lịch học.",
-        "caption": "Cách đặt vấn đề trong tài liệu concept EDURA.",
-        "name": "Thông tin học tập nằm ở nhiều nơi"
-      },
-      "solution": {
-        "alt": "Slide định hướng EDURA: tập trung thông tin, hỗ trợ tự động, dashboard và tùy biến theo trung tâm.",
-        "caption": "Định hướng giải pháp của concept EDURA. Trích dẫn trong slide là thông điệp thiết kế.",
-        "name": "Định hướng giải pháp"
-      }
-    }
-  },
   "constellationCredits": {
     "label": "Nguồn hình sao",
     "title": "Nguồn & giấy phép",
@@ -484,5 +404,1044 @@
       "text": "Mở hoặc đóng bảng này"
     },
     "menuHint": "Nhấn ? để xem phím tắt"
+  },
+  "caseStudy": {
+    "skip": "Đi đến nội dung dự án",
+    "return": "Trở lại dự án",
+    "viewOriginal": "Xem ảnh gốc",
+    "contents": "Trong trang này",
+    "caseStudy": "Case study",
+    "prdKicker": "PRD",
+    "prdHeading": "Yêu cầu sản phẩm",
+    "goals": "Mục tiêu",
+    "nonGoals": "Ngoài phạm vi",
+    "stories": "User stories & tiêu chí nghiệm thu",
+    "metrics": "Chỉ số đo lường",
+    "phases": "Kế hoạch triển khai",
+    "risks": "Rủi ro & giả định",
+    "role": "Vai trò",
+    "links": "Liên kết dự án",
+    "behance": "Hồ sơ dự án trên Behance",
+    "openLive": "Dùng thử bản live",
+    "openPrototype": "Mở bản prototype",
+    "sourceCode": "Mã nguồn trên GitHub",
+    "figure": "Hình"
+  },
+  "cases": {
+    "edura": {
+      "metaTitle": "EDURA LMS · Case study & PRD · Trần Vũ Anh Duy",
+      "metaDescription": "Case study và PRD của EDURA LMS, đồ án cuối kỳ UX/UI tại Arena Multimedia: nghiên cứu người học, site map, user flow, quyết định giao diện và yêu cầu sản phẩm.",
+      "eyebrow": "Case study & PRD · Đồ án UX/UI",
+      "title": "EDURA LMS",
+      "lead": "Một nơi duy nhất để học, theo dõi và hỏi.",
+      "intro": "EDURA là concept và prototype trên Figma cho ứng dụng quản lý tiến độ học tập dành cho học viên ở các trung tâm đào tạo. Lịch học, bài tập, điểm danh, bảng điểm và thông báo về chung một chỗ, kèm một chatbot trả lời ngoài giờ hành chính.",
+      "context": "Đồ án cuối kỳ học phần UX/UI tại Arena Multimedia, thực hiện theo nhóm trên Figma.",
+      "facts": [
+        {
+          "label": "Vai trò",
+          "value": "Lead UI"
+        },
+        {
+          "label": "Bối cảnh",
+          "value": "Đồ án cuối kỳ UX/UI · Arena Multimedia"
+        },
+        {
+          "label": "Nền tảng",
+          "value": "Ứng dụng di động · prototype Figma"
+        },
+        {
+          "label": "Phạm vi",
+          "value": "Nhận diện, UX, UI, quảng bá"
+        }
+      ],
+      "role": {
+        "heading": "Vai trò của tôi",
+        "items": [
+          {
+            "title": "Lead UI",
+            "body": "Tôi quyết định quy tắc bố cục, màu chủ đạo và hệ thống giao diện của EDURA, rồi giữ cho các màn hình của cả nhóm nói cùng một ngôn ngữ.",
+            "points": [
+              "Bố cục trang chủ: bốn lối tắt tiện ích ở trên, thẻ nhắc điểm danh có giờ cụ thể, vòng tiến độ học tập bên dưới.",
+              "Màu: xanh navy của nhận diện làm màu chủ đạo trên nền sáng, mỗi nhóm tiện ích có màu riêng để quét nhanh.",
+              "Hệ thống giao diện cho các màn đăng nhập, tìm kiếm, tiến độ, lịch học, nhắc nhở và chatbot."
+            ]
+          }
+        ]
+      },
+      "chapters": [
+        {
+          "id": "problem",
+          "kicker": "Vấn đề",
+          "heading": "Thông tin học tập nằm ở quá nhiều nơi",
+          "body": [
+            "Lịch học, tài liệu, điểm danh và bài tập ở nhiều trung tâm vẫn rải rác trên Facebook Group, Zalo, Google Drive và email. Học viên không biết kênh nào là kênh chính thức, còn giảng viên và phòng đào tạo phải trả lời hàng trăm tin nhắn mỗi ngày.",
+            "Một khảo sát của OnCourse Systems (2024) cho thấy gần 60% người được hỏi cho rằng các công cụ công nghệ của họ không được tích hợp đầy đủ. Nghiên cứu cũng chỉ ra học viên dễ mất tập trung và lạc hướng khi phải dùng nhiều công cụ rời rạc."
+          ],
+          "points": [
+            "Thông tin bị phân tán: không biết nơi nào là kênh chính thức.",
+            "Quá nhiều nhóm chat và người quản lý: không biết hỏi ai.",
+            "Thiếu nền tảng thống nhất: các LMS SaaS có sẵn thừa tính năng và khó triển khai cho trung tâm nhỏ.",
+            "Không có hỗ trợ ngoài giờ: hỏi sau giờ hành chính thì không ai trả lời."
+          ],
+          "figures": [
+            "problem"
+          ]
+        },
+        {
+          "id": "people",
+          "kicker": "Người học",
+          "heading": "Ba người học, ba nhịp sống khác nhau",
+          "body": [
+            "Nhóm xây ba persona từ những người thật sự học ở trung tâm. Thảo là sinh viên Gen Z học thêm, chủ yếu dùng điện thoại và hay quên deadline. Nam là nhân viên văn phòng, học online ngoài giờ trên laptop và thường bị công việc cắt ngang. Anh Hùng là quản lý bận rộn, chỉ có những khoảng thời gian ngắn trên tablet và muốn học thứ áp dụng được ngay.",
+            "Điểm chung của cả ba: cần lịch và deadline ở một nơi, cần biết mình đang ở đâu trong khóa học, và cần được nhắc đúng lúc thay vì phải tự đi tìm."
+          ],
+          "figures": [
+            "persona"
+          ]
+        },
+        {
+          "id": "audit",
+          "kicker": "Đánh giá app hiện có",
+          "heading": "Học từ ứng dụng trung tâm đang dùng",
+          "body": [
+            "Trước khi vẽ, nhóm phân tích APMS, ứng dụng mà trung tâm đang dùng. Trang chủ dạng newsfeed giống Facebook nên quen thuộc, nhưng thông báo, bài đăng và chức năng trộn vào nhau."
+          ],
+          "points": [
+            "Điểm danh chỉ ghi nhận buổi đã quét QR, không hiện buổi vắng hay buổi chưa điểm danh, cũng không có tổng số buổi.",
+            "Lịch học rõ ràng nhưng không có trạng thái sắp tới, đã bỏ lỡ hay đã học, và không mở được chi tiết từng buổi.",
+            "Mục Thêm gom quá nhiều tính năng ít dùng, một số trang trả về lỗi máy chủ, làm giảm lòng tin."
+          ],
+          "table": {
+            "head": [
+              "Giữ lại",
+              "Thay đổi"
+            ],
+            "rows": [
+              [
+                "Cảm giác quen thuộc của bảng tin",
+                "Tách thông báo theo nguồn: phòng đào tạo, giảng viên, học viên, nhắc nhở"
+              ],
+              [
+                "Lịch theo tuần dễ đọc",
+                "Thêm trạng thái buổi học và nhắc nhở theo giờ người học chọn"
+              ],
+              [
+                "Điểm danh bằng QR",
+                "Hiện cả buổi vắng, tỷ lệ chuyên cần và cảnh báo trước khi chạm giới hạn"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "structure",
+          "kicker": "Cấu trúc & hành trình",
+          "heading": "Năm lối vào, một trang chủ",
+          "body": [
+            "Sau khi đăng nhập, EDURA chỉ có năm lối vào: Trang chủ, Thông tin khóa học, EDURA Chatbot, Thông báo và Cá nhân. Trang chủ chứa tìm kiếm, các tiện ích (bảng điểm, lịch học, học phí, khóa học, nhắc nhở) và mục nổi bật với sự kiện sắp diễn ra và đồ án tiêu biểu.",
+            "Hành trình người học đi qua bốn chặng: khám phá, bắt đầu học, sử dụng hằng ngày và hoàn thành khóa học. Cảm xúc thấp nhất nằm ở đầu, khi người học tò mò nhưng rối vì quá nhiều kênh; cơ hội lớn nhất nằm ở chặng sử dụng, khi họ có thể kiểm tra lịch, tiến độ và hỏi đáp ở một nơi."
+          ],
+          "figures": [
+            "sitemap",
+            "journey"
+          ]
+        },
+        {
+          "id": "interface",
+          "kicker": "Quyết định giao diện",
+          "heading": "Trả lời câu hỏi hôm nay trước",
+          "body": [
+            "Màn hình đầu tiên trả lời câu hỏi học viên hay hỏi nhất: hôm nay học gì, đã điểm danh chưa, còn bao nhiêu môn. Thẻ nhắc điểm danh hiện giờ cụ thể và một nút điểm danh ngay; vòng tiến độ cho biết số môn đã hoàn thành, đang học và chưa học.",
+            "Đăng nhập dùng mã trung tâm cấp và số điện thoại kèm OTP, vì học viên trung tâm thường không có email tổ chức. Bảng điểm có hai đường đến: qua tiện ích, hoặc hỏi chatbot và nhận câu trả lời tự động.",
+            "Logo ghép Edu và A, gợi Education, Era, Application, Innovation. Xanh navy của logo là màu chủ đạo, đặt trên nền sáng để chữ và số liệu luôn dễ đọc."
+          ],
+          "figures": [
+            "overview",
+            "chatbot"
+          ]
+        },
+        {
+          "id": "solution",
+          "kicker": "Giải pháp",
+          "heading": "Bốn trụ cột của EDURA",
+          "points": [
+            "Tập trung hóa: lịch học, bài tập, điểm danh, thông báo và tài liệu cập nhật trên một hệ thống.",
+            "Chatbot hỗ trợ 24/7 về lịch học, deadline và điểm danh mà không cần chờ phòng đào tạo.",
+            "Dashboard theo dõi toàn bộ tiến trình học tập, deadline và thông báo trên một màn hình.",
+            "Tùy biến theo trung tâm: vừa đủ tính năng, dễ dùng cho cả học viên và quản trị viên."
+          ],
+          "figures": [
+            "solution"
+          ]
+        }
+      ],
+      "prd": {
+        "intro": "PRD viết lại từ tư liệu đồ án để làm rõ phạm vi của concept. Chỉ số là đề xuất cho giai đoạn thử nghiệm, chưa có dữ liệu thật.",
+        "goals": [
+          "Học viên có một nguồn chính thức cho lịch học, deadline, điểm và thông báo.",
+          "Học viên biết mình đang ở đâu trong học kỳ và từng môn.",
+          "Câu hỏi thường gặp được trả lời ngoài giờ hành chính.",
+          "Trung tâm triển khai được mà không cần một LMS cồng kềnh."
+        ],
+        "nonGoals": [
+          "Không làm mạng xã hội: bảng tin không còn là trung tâm của trang chủ.",
+          "Chatbot không thay phòng đào tạo ra quyết định như xin nghỉ hay phúc khảo.",
+          "Prototype chưa kết nối dữ liệu thật của trung tâm; số liệu trên màn hình là minh họa."
+        ],
+        "stories": [
+          {
+            "id": "US-1",
+            "title": "Đăng nhập nhanh",
+            "story": "Là học viên, tôi muốn đăng nhập bằng mã trung tâm và số điện thoại, để không phải nhớ thêm một tài khoản.",
+            "criteria": [
+              "Chọn vai trò học viên trước khi đăng nhập.",
+              "Nhập mã trung tâm cấp và số điện thoại, nhận OTP.",
+              "OTP sai thì quay lại bước nhập, không mất dữ liệu đã điền.",
+              "Có luồng quên mật khẩu qua email kèm mã xác minh."
+            ]
+          },
+          {
+            "id": "US-2",
+            "title": "Biết hôm nay cần làm gì",
+            "story": "Là học viên, tôi muốn mở app là thấy buổi học, điểm danh và tiến độ, để không bỏ lỡ gì.",
+            "criteria": [
+              "Trang chủ hiện thẻ nhắc điểm danh với giờ cụ thể và nút điểm danh ngay.",
+              "Vòng tiến độ chia môn đã hoàn thành, đang học, chưa học.",
+              "Bốn tiện ích chính truy cập được bằng một chạm."
+            ]
+          },
+          {
+            "id": "US-3",
+            "title": "Xem bảng điểm theo kỳ",
+            "story": "Là học viên, tôi muốn xem điểm từng môn theo học kỳ, để biết mình đạt hay chưa.",
+            "criteria": [
+              "Đi từ Tiện ích, chọn Bảng điểm, chọn kỳ.",
+              "Mỗi môn hiện điểm trên 100 và trạng thái đạt.",
+              "Có thể hỏi chatbot và nhận cùng kết quả."
+            ]
+          },
+          {
+            "id": "US-4",
+            "title": "Được nhắc đúng lúc",
+            "story": "Là người đi làm, tôi muốn đặt nhắc học theo ngày và giờ mình chọn, để học đều dù bận.",
+            "criteria": [
+              "Chọn ngày trong tuần và khung giờ nhắc.",
+              "Hiện xác nhận khi bật nhắc nhở thành công.",
+              "Tắt nhắc nhở bằng một thao tác."
+            ]
+          },
+          {
+            "id": "US-5",
+            "title": "Hỏi ngoài giờ",
+            "story": "Là học viên, tôi muốn hỏi chatbot về lịch và số buổi vắng, để không phải chờ phòng đào tạo.",
+            "criteria": [
+              "Hỏi bằng danh mục gợi ý hoặc tự gõ câu hỏi.",
+              "Câu trả lời dùng dữ liệu của chính học viên.",
+              "Cảnh báo khi số buổi vắng gần chạm giới hạn của môn."
+            ]
+          }
+        ],
+        "metrics": {
+          "note": "Đề xuất · chưa có dữ liệu thật",
+          "items": [
+            {
+              "label": "North Star",
+              "body": "Tỷ lệ học viên mở EDURA để xem lịch hoặc deadline ít nhất một lần mỗi tuần."
+            },
+            {
+              "label": "Hiệu quả vận hành",
+              "body": "Số câu hỏi lặp lại gửi tới phòng đào tạo giảm sau khi có chatbot."
+            },
+            {
+              "label": "Kết quả học tập",
+              "body": "Tỷ lệ bài nộp trễ và buổi vắng không báo trước."
+            },
+            {
+              "label": "Hài lòng",
+              "body": "Điểm đánh giá cuối khóa và NPS ở chặng hoàn thành khóa học."
+            }
+          ]
+        },
+        "risks": {
+          "head": [
+            "Rủi ro / giả định",
+            "Cách kiểm chứng hoặc giảm thiểu"
+          ],
+          "rows": [
+            [
+              "Học viên vẫn quen hỏi qua nhóm Zalo",
+              "Trung tâm chỉ đăng thông báo chính thức trong app, nhóm chat dẫn link về EDURA"
+            ],
+            [
+              "Chatbot trả lời sai về lịch hoặc điểm",
+              "Trả lời từ dữ liệu hệ thống, kèm lối chuyển sang phòng đào tạo khi không chắc"
+            ],
+            [
+              "Giảng viên không cập nhật dữ liệu",
+              "Luồng giảng viên tối giản: tạo bài giảng, chấm điểm, trả lời câu hỏi ở một nơi"
+            ],
+            [
+              "Ít mẫu LMS công khai để tham khảo",
+              "Phân tích sâu app đang dùng và kiểm thử sớm với học viên thật"
+            ]
+          ]
+        }
+      },
+      "next": {
+        "heading": "Nếu làm tiếp",
+        "items": [
+          "Usability test với học viên thật ở trung tâm, đo thời gian tìm lịch và bảng điểm.",
+          "Hoàn thiện luồng cho giảng viên và phòng đào tạo, hai vai trò đã có trong sơ đồ hệ thống.",
+          "Kiểm thử câu trả lời của chatbot với các câu hỏi thực tế về điểm danh và deadline."
+        ]
+      },
+      "notes": {
+        "heading": "Nhìn lại & nguồn",
+        "items": [
+          "Giữa đồ án nhóm thiếu một thành viên, phần prototype bị chững lại một thời gian.",
+          "Trích dẫn khảo sát: OnCourse Systems (2024), Making School Data Work: Fixing Fragmentation.",
+          "Số liệu và tên người trong mockup là dữ liệu minh họa."
+        ]
+      },
+      "figures": {
+        "overview": {
+          "name": "Trang chủ EDURA",
+          "alt": "Mockup trang chủ EDURA với bảng điểm, lịch học, học phí, khóa học, thẻ nhắc điểm danh và vòng tiến độ học tập.",
+          "caption": "Trang chủ trả lời câu hỏi của hôm nay trước. Số liệu là dữ liệu minh họa."
+        },
+        "problem": {
+          "name": "Vấn đề",
+          "alt": "Slide vấn đề và giải pháp: học viên phải lục tìm tin nhắn nhóm và link lớp, EDURA gom về một trung tâm học tập.",
+          "caption": "Cách đặt vấn đề trong tư liệu đồ án."
+        },
+        "persona": {
+          "name": "Persona Phạm Thanh Thảo",
+          "alt": "Persona học viên trẻ Phạm Thanh Thảo với khó khăn, nhu cầu và thói quen học trên điện thoại.",
+          "caption": "Một trong ba persona: học viên trẻ, học chủ yếu trên điện thoại."
+        },
+        "sitemap": {
+          "name": "Site map",
+          "alt": "Site map ứng dụng EDURA: trang chủ, thông tin khóa học, chatbot, thông báo và cá nhân cùng các trang con.",
+          "caption": "Năm lối vào sau đăng nhập và các trang con."
+        },
+        "journey": {
+          "name": "Hành trình học viên",
+          "alt": "Bảng hành trình học viên qua bốn chặng khám phá, học, sử dụng, mục tiêu với hoạt động, điểm chạm, cảm xúc và cơ hội.",
+          "caption": "Hành trình học viên và những điểm cảm xúc thấp nhất."
+        },
+        "chatbot": {
+          "name": "EDURA Chatbot",
+          "alt": "Bốn màn hình chatbot EDURA trả lời học viên về lịch học hôm nay và số buổi đã nghỉ.",
+          "caption": "Chatbot trả lời về lịch học và cảnh báo số buổi vắng."
+        },
+        "solution": {
+          "name": "Giải pháp",
+          "alt": "Slide giải pháp EDURA với bốn trụ cột: tập trung thông tin, chatbot, dashboard và tùy biến theo trung tâm.",
+          "caption": "Bốn trụ cột giải pháp trong tư liệu đồ án."
+        }
+      }
+    },
+    "kintra": {
+      "metaTitle": "KINTRA · Case study & PRD · Trần Vũ Anh Duy",
+      "metaDescription": "Case study và PRD của KINTRA, giải TOKEN LEADER Designathon 2026: ghép việc cho lao động Việt ở Aichi qua Zalo và web app, AI giải thích, con người quyết định.",
+      "eyebrow": "Case study & PRD · Designathon 2026",
+      "title": "KINTRA",
+      "lead": "AI ghép việc. Con người quyết định.",
+      "intro": "KINTRA kết nối lao động người Việt ở Aichi với nhà máy cần người. Việc phù hợp đến qua Zalo, kèm lương thực nhận bóc tách từng khoản và lời giải thích vì sao bạn hợp.",
+      "context": "Team 7 tại Designathon 2026 của Lolipop Studio Vietnam. Prototype chạy được với dữ liệu demo.",
+      "facts": [
+        {
+          "label": "Vai trò",
+          "value": "UI Design Lead · UX Researcher"
+        },
+        {
+          "label": "Giải thưởng",
+          "value": "TOKEN LEADER · Designathon 2026"
+        },
+        {
+          "label": "Kênh",
+          "value": "Zalo OA và web app mobile-first"
+        },
+        {
+          "label": "Trạng thái",
+          "value": "Prototype chạy được · dữ liệu demo"
+        }
+      ],
+      "role": {
+        "heading": "Vai trò của tôi",
+        "items": [
+          {
+            "title": "UI Design Lead",
+            "body": "Dẫn dắt giao diện cho cả hai kênh: onboarding trên Zalo OA bằng nút trả lời nhanh, và web app hiển thị lương bằng yên cùng chi tiết công việc.",
+            "points": [
+              "Xây trên ZEN Kaiz Design System: font Inter, lưới 8px, mobile-first.",
+              "Thiết kế đủ các trạng thái người dùng thật sự gặp: mức phù hợp, đang chờ, đang xem xét, lỗi.",
+              "Thiết kế cách AI trình bày lý do: dải điểm phù hợp và danh sách tiêu chí đạt hoặc thiếu."
+            ]
+          },
+          {
+            "title": "UX Researcher",
+            "body": "Tổng hợp dữ liệu thị trường lao động ở Aichi và xây persona người lao động.",
+            "points": [
+              "Tham gia phỏng vấn định tính (n = 2): một chủ công ty tuyển dụng, một người lao động ở Nhật.",
+              "Đưa insight từ phỏng vấn vào thiết kế: chuyển từ chỉ web app sang Zalo OA kèm web app."
+            ]
+          }
+        ]
+      },
+      "chapters": [
+        {
+          "id": "problem",
+          "kicker": "Người dùng & vấn đề",
+          "heading": "Việc có. Người có. Hai bên không gặp nhau.",
+          "body": [
+            "Lao động phổ thông người Việt đang sống ở Nhật cần việc để có thêm thu nhập, nhưng vì ít kết nối tuyển dụng nên không tìm được việc nhanh. Người Việt chiếm 24,2% lao động nước ngoài ở Aichi (Cục Lao động Aichi, 10/2025).",
+            "Persona anh Tuấn: 27 tuổi, sang Nhật một mình, đã làm khoảng một năm với visa Kỹ năng đặc định, cần thêm thu nhập để trang trải chi phí sống. Nỗi đau lớn nhất là thiếu kết nối tới các đợt tuyển mới.",
+            "Bằng chứng về kênh Zalo còn mỏng (hai phỏng vấn định tính), nên giai đoạn 1 là pilot kiểm chứng nhu cầu chứ không xây ngay sản phẩm đầy đủ."
+          ],
+          "figures": [
+            "hub"
+          ]
+        },
+        {
+          "id": "tradeoffs",
+          "kicker": "Quyết định đánh đổi",
+          "heading": "Không làm theo mọi yêu cầu",
+          "body": [
+            "CEO chuyển cho nhóm sáu góp ý do AI tạo cho mô hình Nhật. Góp ý số 4 và số 6 mâu thuẫn nhau, nên nhóm đối chiếu từng điểm với thực tế pháp lý và di trú ở Nhật, giữ lại bốn trong sáu."
+          ],
+          "table": {
+            "head": [
+              "Góp ý",
+              "Quyết định",
+              "Lý do"
+            ],
+            "rows": [
+              [
+                "Cho xem lương, ca, địa điểm trước khi nhận việc",
+                "Giữ",
+                "Thành tính năng cốt lõi: điều người lao động cần nhất để quyết định"
+              ],
+              [
+                "Hỗ trợ nhiều ngôn ngữ",
+                "Giữ",
+                "Zalo OA nói tiếng Việt, web đa ngôn ngữ"
+              ],
+              [
+                "Đăng ký qua Zalo như ở Việt Nam",
+                "Giữ",
+                "Kênh người lao động đã dùng hằng ngày"
+              ],
+              [
+                "Chỉ cần số điện thoại, bỏ kiểm tra giấy tờ cư trú",
+                "Bỏ",
+                "Mâu thuẫn với góp ý xác minh và rủi ro pháp lý khi tuyển lao động nước ngoài"
+              ],
+              [
+                "Ghép việc trong 24 giờ thay vì 48",
+                "Bỏ",
+                "Đổi công ty với visa SSW phải xin chuyển tư cách lưu trú, thường mất 6 đến 9 tuần"
+              ],
+              [
+                "Xác minh đầy đủ mọi hồ sơ trước khi ghép",
+                "Giữ",
+                "Nhà máy và người lao động đều cần tin nhau"
+              ],
+              [
+                "Ứng lương theo ngày như mô hình Việt Nam",
+                "Bỏ",
+                "Rủi ro pháp lý ở Nhật"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "journey",
+          "kicker": "Hành trình chính",
+          "heading": "Từ tin nhắn đến kết quả HR",
+          "steps": [
+            {
+              "title": "Discover",
+              "channel": "Zalo OA",
+              "body": "Tin gợi ý việc đã khớp visa, kinh nghiệm và khoảng cách."
+            },
+            {
+              "title": "Match",
+              "channel": "AI matching",
+              "body": "Mức phù hợp và danh sách tiêu chí đạt hoặc thiếu."
+            },
+            {
+              "title": "Explore",
+              "channel": "Web app",
+              "body": "Công ty, lương thực nhận, ca, địa điểm, ký túc xá, người Việt đang làm ở đó."
+            },
+            {
+              "title": "Apply",
+              "channel": "Web app",
+              "body": "Ứng tuyển một bước."
+            },
+            {
+              "title": "Track",
+              "channel": "Web app · Zalo",
+              "body": "Đang chờ, đang xem xét, phỏng vấn, rồi HR quyết định."
+            }
+          ],
+          "points": [
+            "Mức phù hợp thấp: hiện rõ thiếu gì, người dùng chọn cập nhật hồ sơ hoặc vẫn ứng tuyển. Quyết định thuộc về họ.",
+            "HR chậm phản hồi: hiện khung thời gian và gợi ý việc thay thế. Chậm không bao giờ hiển thị như bị từ chối.",
+            "Thay đổi sau phỏng vấn: trước chỉ có web app, người lao động phải tự vào tìm; sau là Zalo OA kèm web app, việc đến trong kênh họ đang chat."
+          ],
+          "figures": [
+            "screens"
+          ]
+        },
+        {
+          "id": "ai",
+          "kicker": "Đặc tả hành vi AI",
+          "heading": "AI giải thích. Con người xác minh.",
+          "body": [
+            "AI tìm kiếm, sàng lọc, ghép hồ sơ với yêu cầu của nhà máy, giải thích vì sao hợp hoặc chưa hợp và đưa danh sách ngắn cho HR. Con người xác minh giấy tờ, xét tư cách làm việc hợp pháp và ra mọi quyết định tuyển.",
+            "Mỗi tiêu chí được chấm Đạt, Thiếu hoặc Chưa rõ, rồi gộp thành điểm 0 đến 100: dưới 60 là Not Yet a Fit, 60 đến 85 là Possible, trên 85 là Great. Ngưỡng 60 và 85 là tạm của prototype, cần hiệu chỉnh bằng tỷ lệ ứng viên Great được HR chấp nhận.",
+            "Ví dụ vận hành máy tiện CNC ở Mikawa Precision: đạt visa sản xuất, cách 25 km, kịp ngày bắt đầu; thiếu kinh nghiệm tiện CNC và tiếng Nhật N5."
+          ],
+          "table": {
+            "head": [
+              "Tình huống",
+              "AI phải làm"
+            ],
+            "rows": [
+              [
+                "Chưa trả lời đủ 3 câu",
+                "Không chấm điểm, mời trả lời 3 câu để được chấm"
+              ],
+              [
+                "Một tiêu chí chưa rõ",
+                "Đánh dấu Chưa rõ, không bao giờ tính là Đạt"
+              ],
+              [
+                "Visa không khớp",
+                "Hiện là tiêu chí thiếu, không gửi thông báo chủ động, nhắc rằng HR sẽ xác minh"
+              ],
+              [
+                "Điểm thấp",
+                "Vẫn cho ứng tuyển, gợi ý cập nhật hồ sơ"
+              ],
+              [
+                "Lời giải thích",
+                "Tiếng Việt, ngắn, theo từng tiêu chí, không thuật ngữ kỹ thuật"
+              ],
+              [
+                "Lương",
+                "Luôn ghi ước tính và cách tính, không trình bày như cam kết"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "pay",
+          "kicker": "Tính năng tạo niềm tin",
+          "heading": "Tiền về tay, không phải lương gộp",
+          "body": [
+            "Màn chi tiết việc hiện lương thực nhận ước tính: ¥221.526 mỗi tháng, khoảng 38,1 triệu đồng, bằng khoảng 70% lương gộp, sai số ±5%. Bấm vào là thấy từng khoản cộng và trừ, kể cả ký túc xá và điện nước, cùng thưởng chuyên cần ¥15.000 nếu đi làm đủ ngày.",
+            "Ví dụ lấy từ việc vận hành máy tiện CNC ở Mikawa Precision, Toyota-shi. Đây là dữ liệu demo của prototype."
+          ]
+        }
+      ],
+      "prd": {
+        "intro": "Phạm vi pilot ở Aichi, viết để cả nhóm và nhà máy cùng hiểu điều gì được hứa và điều gì không.",
+        "goals": [
+          "Việc phù hợp đến với người lao động, họ không phải đi tìm.",
+          "Hiểu rõ việc trước khi ứng tuyển: lương thực nhận, ca, địa điểm, mình đạt hay thiếu gì.",
+          "HR nhận danh sách ứng viên phù hợp nhanh hơn.",
+          "Kiểm chứng nhu cầu trước khi đầu tư lớn."
+        ],
+        "nonGoals": [
+          "AI không quyết định ai được tuyển, không xác nhận tư cách làm việc hợp pháp.",
+          "Không cam kết ghép việc trong 24 giờ.",
+          "Không ứng lương theo ngày ở Nhật.",
+          "Không mở rộng tỉnh hoặc quốc tịch khác trước khi có bằng chứng ở Aichi."
+        ],
+        "stories": [
+          {
+            "id": "US-1",
+            "title": "Nhận việc phù hợp qua Zalo",
+            "story": "Là người lao động Việt ở Aichi, tôi muốn nhận tin việc phù hợp qua Zalo, để không phải tự đi tìm.",
+            "criteria": [
+              "Đăng ký bằng Zalo, trả lời 3 câu chủ yếu bằng nút trả lời nhanh.",
+              "Chỉ gửi việc khi visa khớp và khoảng cách trong giới hạn người dùng chọn.",
+              "Mỗi tin có tên việc, nơi làm, lương thực nhận ước tính, mức phù hợp, nút xem chi tiết.",
+              "Tắt thông báo bằng một thao tác."
+            ]
+          },
+          {
+            "id": "US-2",
+            "title": "Hiểu vì sao mình hợp hay chưa",
+            "story": "Là người lao động, tôi muốn biết mình đạt và thiếu tiêu chí nào, để quyết định có ứng tuyển không.",
+            "criteria": [
+              "Mỗi việc có một mức và danh sách tiêu chí Đạt, Thiếu, Chưa rõ.",
+              "Có tiêu chí Thiếu thì hiện Cập nhật hồ sơ và Vẫn ứng tuyển.",
+              "Luôn hiện câu: điểm AI là gợi ý, HR quyết định.",
+              "Chưa đủ dữ liệu thì không hiện điểm."
+            ]
+          },
+          {
+            "id": "US-3",
+            "title": "Biết lương thực nhận trước khi ứng tuyển",
+            "story": "Là người lao động, tôi muốn thấy số tiền thực sự về tay, để so sánh các việc.",
+            "criteria": [
+              "Hiện lương thực nhận bằng JPY và VND cùng tỷ lệ so với lương gộp.",
+              "Bấm vào thì thấy từng khoản cộng và trừ.",
+              "Luôn có nhãn ước tính và các giả định."
+            ]
+          },
+          {
+            "id": "US-4",
+            "title": "Theo dõi đơn, không bị bỏ rơi",
+            "story": "Là người lao động, tôi muốn biết đơn đang ở đâu, để không phải chờ trong im lặng.",
+            "criteria": [
+              "Trạng thái: Đang chờ, Đang xem xét, Phỏng vấn, Kết quả HR.",
+              "Quá khung phản hồi thì báo người dùng và gợi ý việc thay thế, không hiển thị như bị từ chối."
+            ]
+          },
+          {
+            "id": "US-5",
+            "title": "HR nhận danh sách ngắn",
+            "story": "Là HR nhà máy, tôi muốn danh sách ứng viên đã sắp theo mức phù hợp kèm lý do, để sàng lọc nhanh hơn.",
+            "criteria": [
+              "Sắp theo điểm, mỗi ứng viên có lý do khớp và điểm cần xác minh.",
+              "HR ghi nhận quyết định; quyết định được lưu để hiệu chỉnh mô hình."
+            ]
+          }
+        ],
+        "metrics": {
+          "note": "Khung đề xuất · chưa có dữ liệu thật",
+          "items": [
+            {
+              "label": "North Star",
+              "body": "Số người lao động được tuyển và vẫn làm việc sau 90 ngày, mỗi tháng. Gắn với giá trị cho người lao động và với doanh thu, vì nhà tuyển dụng trả phí khi tuyển được người."
+            },
+            {
+              "label": "Phễu",
+              "body": "Người theo dõi OA, tỷ lệ hoàn thành 3 câu hỏi, tỷ lệ mở tin gợi ý, tỷ lệ ứng tuyển, tỷ lệ phỏng vấn và nhận việc, còn làm sau 30 và 90 ngày."
+            },
+            {
+              "label": "Chất lượng AI",
+              "body": "Tỷ lệ ứng viên Great được HR chấp nhận phải cao hơn rõ rệt so với Possible và Not Yet; theo dõi tỷ lệ HR đi ngược gợi ý của AI."
+            },
+            {
+              "label": "Chỉ số bảo vệ",
+              "body": "Chênh lệch lương ước tính và thực tế trong ±5%, tỷ lệ chặn hoặc hủy theo dõi Zalo OA, khiếu nại việc không đúng mô tả."
+            }
+          ]
+        },
+        "phases": [
+          {
+            "label": "Phase 1 · Test",
+            "title": "Zalo OA pilot",
+            "body": "Gửi việc thủ công hoặc bán tự động cho một nhóm nhỏ ở Aichi. Có tiếp cận được người tìm việc không, họ có quan tâm thật đến việc nhà máy không?",
+            "gate": "Sang phase 2 khi đủ người quan tâm và ứng tuyển để có tuyển dụng thật."
+          },
+          {
+            "label": "Phase 2 · Build",
+            "title": "Web app và ứng tuyển",
+            "body": "Khám phá việc, hồ sơ ứng viên, ứng tuyển, theo dõi đơn. Người lao động có tự hoàn thành hồ sơ không, HR có dùng danh sách ứng viên không?",
+            "gate": "Sang phase 3 khi có tuyển dụng thật, đều đặn."
+          },
+          {
+            "label": "Phase 3 · Grow",
+            "title": "AI và mở rộng",
+            "body": "AI matching, mở rộng tỉnh và quốc tịch. AI có làm tăng tỷ lệ tuyển và giảm thời gian sàng lọc không?",
+            "gate": "Giữ nguyên mô hình nhà tuyển dụng trả phí."
+          }
+        ],
+        "risks": {
+          "head": [
+            "Rủi ro / giả định",
+            "Cách kiểm chứng hoặc giảm thiểu"
+          ],
+          "rows": [
+            [
+              "Zalo thật sự là kênh chính (mới có 2 phỏng vấn)",
+              "Pilot phase 1, phỏng vấn thêm người lao động"
+            ],
+            [
+              "Ước tính lương sai, mất niềm tin",
+              "Ghi rõ ước tính, so với phiếu lương thật, theo dõi chênh lệch"
+            ],
+            [
+              "Người dùng hiểu điểm AI là được nhận",
+              "Câu cố định AI gợi ý, HR quyết định; kiểm tra mức hiểu qua usability test"
+            ],
+            [
+              "Quy định tuyển lao động nước ngoài, chuyển tư cách lưu trú",
+              "Con người xác minh, không hứa mốc thời gian không khả thi"
+            ],
+            [
+              "Gửi quá nhiều thông báo",
+              "Giới hạn tần suất, theo dõi tỷ lệ chặn OA"
+            ],
+            [
+              "Nhà máy không tham gia",
+              "Phỏng vấn HR nhà máy trong pilot, đo thời gian tạo danh sách ngắn"
+            ]
+          ]
+        }
+      },
+      "next": {
+        "heading": "Nếu làm tiếp",
+        "items": [
+          "Phỏng vấn thêm 5 đến 8 người lao động và 3 HR nhà máy trước khi khóa phạm vi phase 1.",
+          "Định nghĩa trọng số điểm phù hợp cùng HR, kiểm tra ngưỡng 60 và 85 bằng dữ liệu tuyển thật.",
+          "Usability test lời giải thích của AI: người dùng có hiểu Thiếu: tiếng Nhật nghĩa là gì và nên làm gì không.",
+          "Đối chiếu công thức lương thực nhận với phiếu lương thật."
+        ]
+      },
+      "notes": {
+        "heading": "Nguồn & lưu ý dữ liệu",
+        "items": [
+          "24,2%: Cục Lao động Aichi, 10/2025.",
+          "Phỏng vấn định tính n = 2. Giao diện và lương là dữ liệu demo.",
+          "Một số con số trong bản pitch chưa có nguồn nên không dùng làm căn cứ ở đây.",
+          "UI trên ZEN Kaiz Design System (bản miễn phí, Dizai Studio). Chưa kiểm định WCAG."
+        ]
+      },
+      "figures": {
+        "hub": {
+          "name": "Trang giới thiệu KINTRA",
+          "alt": "Trang giới thiệu KINTRA ở nền tối với tiêu đề Việc đúng tay nghề và ba con số về lao động Việt ở Aichi.",
+          "caption": "Trang mở đầu của prototype, nơi chọn vai người lao động hoặc nhà máy."
+        },
+        "screens": {
+          "name": "Ba màn hình người lao động",
+          "alt": "Ba màn hình di động KINTRA: danh sách việc ở Aichi, chi tiết việc vận hành máy tiện CNC và phần AI giải thích mức phù hợp cùng lương thực nhận.",
+          "caption": "Danh sách việc, chi tiết việc và lời giải thích của AI. Dữ liệu demo."
+        }
+      }
+    },
+    "finshield": {
+      "metaTitle": "FinShield AI · Case study & PRD · Trần Vũ Anh Duy",
+      "metaDescription": "Case study và PRD của FinShield AI: lá chắn chống lừa đảo trước khi tiền rời ví, với phanh 15 giây, người thân đồng duyệt và không gian điều tra có người duyệt.",
+      "eyebrow": "Case study & PRD · MoMo Tech Contest 2026",
+      "title": "FinShield AI",
+      "lead": "Dừng lại trước khi tiền rời ví.",
+      "intro": "FinShield AI kiểm tra tin nhắn, đường link, ảnh chụp chat, bill chuyển khoản và mã VietQR trước khi người dùng chuyển tiền. Hệ thống chỉ ra vì sao đáng ngờ, rồi đưa con người vào đúng lúc: phanh 15 giây, người thân xem giúp và chuyên viên duyệt luật chặn mới.",
+      "context": "Bài dự thi của đội HooCsGang (3 người) tại MoMo Tech Contest 2026. Sản phẩm độc lập, không dùng thương hiệu và không tích hợp với MoMo hay ngân hàng.",
+      "facts": [
+        {
+          "label": "Vai trò",
+          "value": "Trưởng nhóm · research, UX flow, UI, pitch, video, một phần code"
+        },
+        {
+          "label": "Đội",
+          "value": "HooCsGang · 3 người"
+        },
+        {
+          "label": "Nền tảng",
+          "value": "Web mobile-first · bản live"
+        },
+        {
+          "label": "Công nghệ",
+          "value": "Next.js 15 · Supabase · DeepSeek Vision"
+        }
+      ],
+      "role": {
+        "heading": "Vai trò của tôi",
+        "items": [
+          {
+            "title": "Trưởng nhóm",
+            "body": "Tôi dẫn dắt đội ba người từ nghiên cứu tới bản live, và tự làm phần lớn mọi thứ người dùng nhìn thấy. Hai thành viên còn lại làm phần code còn lại.",
+            "points": [
+              "Nghiên cứu thủ đoạn lừa đảo ở Việt Nam và khoảnh khắc người dùng dễ bị thao túng nhất.",
+              "Luồng UX cho bốn bề mặt: người chuyển tiền, người thân, chuyên viên Fraud Ops, lập trình viên đối tác.",
+              "Giao diện, slide pitch, video demo và một phần code."
+            ]
+          }
+        ]
+      },
+      "chapters": [
+        {
+          "id": "problem",
+          "kicker": "Vấn đề",
+          "heading": "Phút nguy hiểm nhất là phút trước khi bấm Chuyển",
+          "body": [
+            "Người bị lừa thường đang bị ép qua điện thoại: giả danh tổng đài, công an, shipper. Họ đang hoảng hoặc vội, và một dòng cảnh báo chữ nhỏ bị bấm lướt trong một giây. Phần lớn chỉ kể với người thân khi tiền đã mất.",
+            "Ở phía doanh nghiệp, tín hiệu từ người dùng và đội Fraud Ops bị đứt gãy: chuyên viên truy vết thủ công và mất nhiều ngày mới đưa được một luật chặn mới vào hệ thống."
+          ]
+        },
+        {
+          "id": "people",
+          "kicker": "Người dùng",
+          "heading": "Bốn người, một vòng khép kín",
+          "points": [
+            "Người chuyển tiền, kể cả người lớn tuổi: dán tin nhắn hoặc tải ảnh lên và biết có nên chuyển hay không.",
+            "Người thân: nhận một link dùng một lần, đọc nhanh tình huống và bấm đồng ý hoặc chặn.",
+            "Chuyên viên Fraud Ops: điều tra cảnh báo cùng ba AI agent và duyệt luật trước khi áp dụng.",
+            "Lập trình viên đối tác: gọi một API để nhúng lá chắn vào ví hoặc ngân hàng của họ."
+          ],
+          "figures": [
+            "community"
+          ]
+        },
+        {
+          "id": "decisions",
+          "kicker": "Quyết định thiết kế",
+          "heading": "Cho thấy vì sao, không chỉ nói kết quả",
+          "body": [
+            "Bằng chứng là nhân vật chính. Thay vì một điểm số hộp đen, màn kết quả chỉ ra vùng số tiền bị sửa trên bill bằng heatmap, chuỗi thủ đoạn bốn pha và bằng chứng của từng tầng kiểm tra.",
+            "Can thiệp đúng lúc, không làm phiền giao dịch sạch. Phanh nhận thức 15 giây chỉ bật khi người dùng bấm Tiếp tục chuyển và không che bằng chứng; hai câu hỏi đối chiếu thực tế giúp phá trạng thái hoảng loạn. Khóa chuyển tiền 30 phút chỉ bật khi rủi ro nghiêm trọng và người dùng đang nghe máy lạ, luôn ghi Mô phỏng.",
+            "Người lớn tuổi là người dùng thật: chế độ Dễ đọc, vùng bấm lớn, tương phản cao, và trang của người thân luôn nền sáng."
+          ],
+          "figures": [
+            "result"
+          ]
+        },
+        {
+          "id": "system",
+          "kicker": "Kiến trúc",
+          "heading": "Năm tầng, AI chỉ chạy khi cần",
+          "points": [
+            "Tầng 1, kiểm tra xác định (0 đồng): giải mã VietQR và kiểm CRC, phát hiện link giả mạo và file .apk, soi EXIF và Error Level Analysis trên ảnh, chấm điểm thao túng tâm lý, che thông tin cá nhân.",
+            "Tầng 2, kho thủ đoạn: tìm kiếm toàn văn trên các mẫu lừa đảo ở Việt Nam, không cần embedding.",
+            "Tầng 3, Vision AI: đọc ảnh bill và chat theo JSON schema chặt, có phương án dự phòng.",
+            "Tầng 4, cổng duyệt luật: chặn biểu thức nguy hiểm và luật bao trùm trước khi chuyên viên ký duyệt.",
+            "Tầng 5, Public API: luật vừa duyệt có hiệu lực ngay cho cả ứng dụng lẫn đối tác, không cần deploy lại."
+          ],
+          "figures": [
+            "api"
+          ]
+        },
+        {
+          "id": "recovery",
+          "kicker": "Cộng đồng & phục hồi",
+          "heading": "Khi đã lỡ chuyển tiền",
+          "body": [
+            "Người dùng bắt đầu mà không cần đăng nhập. Cảnh báo cộng đồng là báo cáo, không phải kết luận ai có tội: số điện thoại và số tài khoản được che trước khi lưu, bài có ảnh luôn chờ chuyên viên duyệt, năm lượt báo cáo vi phạm sẽ đưa bài về hàng chờ.",
+            "Trợ lý cá nhân hóa các bước sau khi bị lừa: liên hệ ngân hàng, trình báo, giữ bằng chứng, khóa tài khoản và tránh lừa đảo lấy lại tiền. Trợ lý không bao giờ chuyển tiền, gọi điện thay người dùng hay hứa hoàn tiền."
+          ],
+          "figures": [
+            "recovery"
+          ]
+        },
+        {
+          "id": "results",
+          "kicker": "Kết quả",
+          "heading": "Đo trên 43 ca chưa từng gặp",
+          "body": [
+            "Bộ holdout chạy ngày 01/12/2026 trên bản live. Ở nhóm rủi ro cao, kết quả là 15/20 ngày 27/11; sau khi vá cổng AI cho giao dịch chuyển tiền, con số lên 19/20."
+          ],
+          "table": {
+            "head": [
+              "Chỉ số",
+              "Kết quả"
+            ],
+            "rows": [
+              [
+                "Ca nghiêm trọng bắt đúng",
+                "6/6"
+              ],
+              [
+                "Báo nhầm trên ca sạch",
+                "0/17"
+              ],
+              [
+                "Ca rủi ro cao chấm đúng",
+                "19/20"
+              ],
+              [
+                "Chặn prompt injection",
+                "4/4"
+              ],
+              [
+                "Bản nháp luật Ops hợp lệ",
+                "6/6"
+              ],
+              [
+                "Chi phí mỗi lượt kiểm tra",
+                "khoảng 14 đồng"
+              ]
+            ]
+          }
+        }
+      ],
+      "prd": {
+        "intro": "Phạm vi của bản dự thi. Mọi phần mô phỏng đều được ghi rõ trên giao diện.",
+        "goals": [
+          "Người dùng dừng lại trước giao dịch lừa đảo mà không bị làm phiền ở giao dịch sạch.",
+          "Mỗi kết luận đi kèm bằng chứng người thường đọc hiểu được.",
+          "Người thân và chuyên viên tham gia đúng lúc; AI đề xuất, con người duyệt.",
+          "Một luật được duyệt áp dụng ngay cho cả ứng dụng và đối tác."
+        ],
+        "nonGoals": [
+          "Không tích hợp thật với MoMo, ngân hàng hay SIMO; định dạng SIMO chỉ là đề xuất.",
+          "Không khóa tiền thật: khóa 30 phút là mô phỏng.",
+          "Không lưu ảnh người dùng tải lên; ảnh chỉ dùng cho lượt phân tích đó.",
+          "Trợ lý không chuyển tiền, không gọi điện thay, không hứa hoàn tiền."
+        ],
+        "stories": [
+          {
+            "id": "US-1",
+            "title": "Kiểm tra trước khi chuyển",
+            "story": "Là người sắp chuyển tiền, tôi muốn dán tin nhắn hoặc tải ảnh bill, chat, mã QR lên, để biết có nên chuyển không.",
+            "criteria": [
+              "Nhận tin nhắn, link, ảnh chat, ảnh bill và mã VietQR trong một màn.",
+              "Trả về mức rủi ro kèm bằng chứng của từng tầng.",
+              "Ca sạch không bật phanh và không hiện cảnh báo thừa."
+            ]
+          },
+          {
+            "id": "US-2",
+            "title": "Phanh 15 giây",
+            "story": "Là người đang bị hối thúc, tôi muốn được dừng lại một chút trước khi chuyển, để kịp nghĩ lại.",
+            "criteria": [
+              "Chỉ bật khi bấm Tiếp tục chuyển trên kết quả rủi ro.",
+              "Hiện hai câu hỏi đối chiếu thực tế trong 15 giây.",
+              "Bằng chứng luôn nhìn thấy được trong lúc chờ."
+            ]
+          },
+          {
+            "id": "US-3",
+            "title": "Nhờ người thân xem giúp",
+            "story": "Là con của một người lớn tuổi, tôi muốn xem nhanh tình huống và chặn kịp, để bố mẹ không mất tiền.",
+            "criteria": [
+              "Link và QR dùng một lần, hết hạn sau 30 phút, gửi qua Zalo hoặc SMS.",
+              "Trang người thân luôn nền sáng, chữ lớn, tương phản cao.",
+              "Bấm Chặn ngay thì màn hình người gửi khóa ngay theo thời gian thực."
+            ]
+          },
+          {
+            "id": "US-4",
+            "title": "Điều tra và duyệt luật",
+            "story": "Là chuyên viên Fraud Ops, tôi muốn AI dựng sẵn bằng chứng và bản nháp luật, để tôi chỉ cần xem và duyệt.",
+            "criteria": [
+              "Tín hiệu rủi ro từ 50 trở lên vào hàng đợi theo thời gian thực.",
+              "Ba agent: pháp y, đồ thị tài khoản trung gian, soạn luật; AI chỉ tạo bản nháp.",
+              "Chuyên viên ký duyệt, mọi quyết định ghi vào nhật ký; bốn luật nền không thể sửa."
+            ]
+          },
+          {
+            "id": "US-5",
+            "title": "Nhúng lá chắn qua API",
+            "story": "Là lập trình viên ở một ví hoặc ngân hàng, tôi muốn gọi một API trước bước xác thực, để chặn giao dịch lừa đảo trong sản phẩm của mình.",
+            "criteria": [
+              "Một endpoint kiểm tra trả cùng kết luận như ứng dụng.",
+              "Luật vừa duyệt có hiệu lực ngay, không cần deploy lại."
+            ]
+          },
+          {
+            "id": "US-6",
+            "title": "Biết phải làm gì khi đã lỡ chuyển",
+            "story": "Là người vừa bị lừa, tôi muốn một kế hoạch rõ ràng từng bước, để không mất thêm tiền.",
+            "criteria": [
+              "Kế hoạch gồm liên hệ ngân hàng, trình báo, giữ bằng chứng, khóa tài khoản.",
+              "Cảnh báo lừa đảo lấy lại tiền.",
+              "Số điện thoại và link chính thức chỉ lấy từ nguồn đã kiểm chứng."
+            ]
+          }
+        ],
+        "metrics": {
+          "note": "Đo trên bộ holdout tổng hợp · chưa có người dùng thật",
+          "items": [
+            {
+              "label": "Chỉ số chính",
+              "body": "Tỷ lệ ca nghiêm trọng và rủi ro cao được chặn trước khi chuyển (holdout: 6/6 và 19/20)."
+            },
+            {
+              "label": "Chỉ số bảo vệ",
+              "body": "Tỷ lệ báo nhầm trên giao dịch sạch, giữ ở mức thấp nhất có thể (holdout: 0/17)."
+            },
+            {
+              "label": "An toàn AI",
+              "body": "Tỷ lệ chặn prompt injection (4/4) và bản nháp luật hợp lệ (6/6)."
+            },
+            {
+              "label": "Chi phí",
+              "body": "Chi phí mỗi lượt kiểm tra, khoảng 14 đồng; giao dịch sạch dừng ở tầng 1 với chi phí 0 đồng."
+            }
+          ]
+        },
+        "phases": [
+          {
+            "label": "Giai đoạn 1 · Hiện tại",
+            "title": "Bản live",
+            "body": "Lá chắn cho người dùng, người thân đồng duyệt, không gian điều tra ba agent và Public API v1."
+          },
+          {
+            "label": "Giai đoạn 2 · Q1/2027",
+            "title": "SDK cho đối tác",
+            "body": "SDK nhúng cho ví và ngân hàng, chia sẻ cảnh báo liên ngân hàng ở dạng ẩn danh."
+          },
+          {
+            "label": "Giai đoạn 3 · Q2/2027",
+            "title": "Bảo vệ đa kênh",
+            "body": "Học thích nghi theo vùng miền, bảo vệ cả cuộc gọi thời gian thực và tin nhắn Zalo, SMS."
+          }
+        ],
+        "risks": {
+          "head": [
+            "Rủi ro / giả định",
+            "Cách kiểm chứng hoặc giảm thiểu"
+          ],
+          "rows": [
+            [
+              "Báo nhầm làm người dùng khó chịu và bỏ qua cảnh báo",
+              "Phanh chỉ bật khi bấm Tiếp tục chuyển; theo dõi tỷ lệ báo nhầm như chỉ số bảo vệ"
+            ],
+            [
+              "Kẻ gian nhúng lệnh để lừa AI",
+              "Tầng xác định chạy trước, AI trả JSON theo schema chặt, có bộ kiểm thử prompt injection"
+            ],
+            [
+              "Lộ thông tin cá nhân",
+              "Che số điện thoại, số giấy tờ trước khi lưu; số tài khoản băm một chiều"
+            ],
+            [
+              "Cảnh báo cộng đồng thành bôi nhọ",
+              "Ghi rõ là báo cáo, che định danh, bài có ảnh chờ chuyên viên duyệt"
+            ],
+            [
+              "Người dùng tưởng phần mô phỏng là thật",
+              "Mọi phần mô phỏng mang nhãn Mô phỏng ngay trên giao diện"
+            ]
+          ]
+        }
+      },
+      "next": {
+        "heading": "Nếu làm tiếp",
+        "items": [
+          "Kiểm thử với người lớn tuổi và con cái của họ, đo việc phanh 15 giây có thật sự đổi quyết định không.",
+          "Chạy holdout lớn hơn với thủ đoạn mới xuất hiện sau cuộc thi.",
+          "Tìm một đối tác thử nghiệm API trước bước xác thực chuyển tiền."
+        ]
+      },
+      "notes": {
+        "heading": "Lưu ý",
+        "items": [
+          "Sản phẩm dự thi, không đoạt giải; không phải sản phẩm của MoMo.",
+          "Ảnh mẫu bill, QR, chat trong sản phẩm là hư cấu và mang nhãn Demo.",
+          "Không có khách hàng hay lời chứng thực thật."
+        ]
+      },
+      "figures": {
+        "result": {
+          "name": "Màn kết quả",
+          "alt": "Màn kết quả FinShield AI ở nền tối: chữ Dừng lại màu đỏ, mức nguy hiểm 98 trên 100 và heatmap vùng bị sửa trên một bill giả.",
+          "caption": "Kết luận đi kèm bằng chứng: vùng số tiền bị sửa hiện ngay trên bill."
+        },
+        "community": {
+          "name": "Bảng tin cộng đồng",
+          "alt": "Bảng tin cảnh báo cộng đồng của FinShield AI với hộp hỏi Bạn đang cần giúp gấp ở lần đầu truy cập.",
+          "caption": "Lần đầu vào, người dùng được hỏi có đang cần giúp gấp không."
+        },
+        "recovery": {
+          "name": "Tự vệ sau khi bị lừa",
+          "alt": "Trang Tự vệ của FinShield AI với kế hoạch từng bước sau khi bị lừa.",
+          "caption": "Kế hoạch sau khi bị lừa, cá nhân hóa theo tình huống."
+        },
+        "api": {
+          "name": "Trang cho lập trình viên",
+          "alt": "Trang developers của FinShield AI mô tả endpoint kiểm tra và ví dụ phản hồi.",
+          "caption": "Public API để đối tác nhúng cùng lá chắn."
+        }
+      }
+    }
   }
 }
