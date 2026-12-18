@@ -73,6 +73,7 @@
         "title": "FINSHIELD AI",
         "category": "Product Design",
         "event": "MoMo Tech Contest 2026",
+        "award": "Top 100 of 500+ teams",
         "description": "An anti-scam shield for the moment before money leaves the wallet: it reads messages, bill photos and VietQR codes and shows why they look suspicious, then adds a 15-second brake and a relative who can look it over. It caught 6 of 6 of the most dangerous cases with 0 false alarms in 17 safe ones.",
         "tags": [
           "Product Design",
@@ -1124,7 +1125,7 @@
       "title": "FinShield AI",
       "lead": "Stop before the money leaves.",
       "intro": "FinShield AI checks messages, links, chat screenshots, transfer bills and VietQR codes before someone sends money. It shows why something looks suspicious, then brings people in at the right moment: a 15-second brake, a relative who can look it over, and specialists who approve new blocking rules.",
-      "context": "Entry by team HooCsGang (3 people) at MoMo Tech Contest 2026. An independent product, not using MoMo branding and not integrated with MoMo or any bank.",
+      "context": "Entry by team HooCsGang (3 people) at MoMo Tech Contest 2026, named one of the Top 100 teams out of more than 500 registered. An independent product, not using MoMo branding and not integrated with MoMo or any bank.",
       "facts": [
         {
           "label": "Role",
@@ -1415,7 +1416,7 @@
       "notes": {
         "heading": "Notes",
         "items": [
-          "A contest entry that did not win an award; not a MoMo product.",
+          "A contest entry that reached the Top 100 but not the final; not a MoMo product.",
           "Sample bills, QR codes and chats in the product are fictional and labelled Demo.",
           "There are no real customers or testimonials."
         ]

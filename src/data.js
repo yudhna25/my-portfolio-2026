@@ -54,6 +54,7 @@ export const PORTFOLIO_DATA = {
       link: 'https://finshield-ai-phi.vercel.app',
       repo: 'https://github.com/yudhna25/finshield-ai-momo-techday-2026',
       event: true,
+      award: true,
     },
     {
       id: '04',
