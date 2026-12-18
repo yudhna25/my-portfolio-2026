@@ -73,6 +73,7 @@
         "title": "FINSHIELD AI",
         "category": "Product Design",
         "event": "MoMo Tech Contest 2026",
+        "award": "Top 100 trên hơn 500 đội",
         "description": "Lá chắn chống lừa đảo trước khi tiền rời ví: đọc tin nhắn, ảnh bill, mã VietQR và chỉ ra vì sao đáng ngờ, kèm phanh 15 giây và người thân xem giúp. Bắt đúng 6/6 ca nguy hiểm nhất, 0/17 báo nhầm.",
         "tags": [
           "Product Design",
@@ -1124,7 +1125,7 @@
       "title": "FinShield AI",
       "lead": "Dừng lại trước khi tiền rời ví.",
       "intro": "FinShield AI kiểm tra tin nhắn, đường link, ảnh chụp chat, bill chuyển khoản và mã VietQR trước khi người dùng chuyển tiền. Hệ thống chỉ ra vì sao đáng ngờ, rồi đưa con người vào đúng lúc: phanh 15 giây, người thân xem giúp và chuyên viên duyệt luật chặn mới.",
-      "context": "Bài dự thi của đội HooCsGang (3 người) tại MoMo Tech Contest 2026. Sản phẩm độc lập, không dùng thương hiệu và không tích hợp với MoMo hay ngân hàng.",
+      "context": "Bài dự thi của đội HooCsGang (3 người) tại MoMo Tech Contest 2026, được Ban Tổ chức công nhận vào Top 100 trong hơn 500 đội đăng ký. Sản phẩm độc lập, không dùng thương hiệu và không tích hợp với MoMo hay ngân hàng.",
       "facts": [
         {
           "label": "Vai trò",
@@ -1415,7 +1416,7 @@
       "notes": {
         "heading": "Lưu ý",
         "items": [
-          "Sản phẩm dự thi, không đoạt giải; không phải sản phẩm của MoMo.",
+          "Sản phẩm dự thi, lọt Top 100 nhưng không vào chung kết; không phải sản phẩm của MoMo.",
           "Ảnh mẫu bill, QR, chat trong sản phẩm là hư cấu và mang nhãn Demo.",
           "Không có khách hàng hay lời chứng thực thật."
         ]
