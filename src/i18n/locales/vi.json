@@ -103,7 +103,7 @@
       "stellarOdyssey": {
         "title": "STELLAR ODYSSEY",
         "category": "Creative Development",
-        "description": "Chính trang web bạn đang du hành: một portfolio kể chuyện bằng lực hấp dẫn qua 10 chương liền mạch, nơi hố đen, sao chổi và những tinh vân sống dẫn lối. React 19, Three.js với hàng chục shader GLSL viết tay, GSAP ScrollSmoother, song ngữ Việt–Anh.",
+        "description": "Chính trang web bạn đang du hành: một portfolio kể chuyện bằng lực hấp dẫn qua 11 chương liền mạch, nơi hố đen, sao chổi và những tinh vân sống dẫn lối. React 19, Three.js với hàng chục shader GLSL viết tay, GSAP ScrollSmoother, song ngữ Việt–Anh.",
         "tags": [
           "Creative Development",
           "WebGL / GLSL",
@@ -254,6 +254,76 @@
     },
     "headingAccent": "Sao"
   },
+  "achievements": {
+    "sectionLabel": "Hall of Stars",
+    "heading": "Đài Thiên Văn",
+    "headingAccent": "Thiên Văn",
+    "intro": "Những lần có người khác nhìn vào công việc của tôi và ghi lại độ sáng của nó.",
+    "groups": {
+      "awards": "Giải thưởng",
+      "certifications": "Chứng chỉ",
+      "credentials": "Ngoại ngữ"
+    },
+    "actions": {
+      "view": "Xem chứng nhận",
+      "verify": "Xác minh trên {{provider}}",
+      "project": "Case study"
+    },
+    "lightbox": {
+      "close": "Đóng",
+      "alt": "Bản chụp chứng nhận: {{title}}"
+    },
+    "items": {
+      "tokenLeader": {
+        "title": "TOKEN LEADER",
+        "issuer": "Lollypop Design Studio",
+        "period": "11/2026",
+        "description": "Giải thưởng tại Designathon 2026 cho KINTRA, nền tảng nối lao động Việt ở Aichi với nhà máy đang cần người, cả đội dựng trong 24 giờ.",
+        "caption": "Giấy chứng nhận tham gia Designathon 2026"
+      },
+      "momoTechContest": {
+        "title": "Top 100 MoMo Tech Contest",
+        "issuer": "MoMo TechDay 2026",
+        "period": "12/2026",
+        "description": "Đội HooCsGang và FinShield AI vào Top 100 bảng Sinh viên, giữa hơn 500 đội đăng ký.",
+        "caption": "Chứng nhận Top 100 MoMo Tech Contest 2026"
+      },
+      "luongDien": {
+        "title": "Đồ án Xuất sắc: Lưỡng Diện",
+        "issuer": "Arena Multimedia",
+        "period": "Học kỳ 3, 2026",
+        "description": "Phim ngắn cuối kỳ 3, được Arena Multimedia trao giải Đồ án Xuất sắc."
+      },
+      "edura": {
+        "title": "Đồ án Xuất sắc: EDURA",
+        "issuer": "Arena Multimedia",
+        "period": "Học kỳ 2",
+        "description": "Đồ án UX/UI cuối kỳ 2, xếp loại Xuất sắc. Hội đồng chấm có Senior Product Manager tại Aperia và Lead UX/UI Product Designer tại Buymed."
+      },
+      "businessAnalysis": {
+        "title": "Introduction to Business Analysis",
+        "issuer": "IBM",
+        "period": "11/2026",
+        "caption": "Chứng chỉ Introduction to Business Analysis, IBM"
+      },
+      "aiFundamentals": {
+        "title": "AI Fundamentals",
+        "issuer": "Google",
+        "period": "09/2026",
+        "caption": "Chứng chỉ AI Fundamentals, Google"
+      },
+      "videoEditing": {
+        "title": "Dựng phim Chuyên nghiệp",
+        "issuer": "Green Academy",
+        "period": "08/2024"
+      },
+      "ielts": {
+        "title": "IELTS 7.0",
+        "issuer": "Overall band",
+        "period": "2024"
+      }
+    }
+  },
   "experience": {
     "sectionLabel": "Voyage Log",
     "heading": "Nhật Ký Hành Trình",
@@ -328,6 +398,7 @@
     "works": "Dự án",
     "skills": "Kỹ năng",
     "education": "Học vấn",
+    "achievements": "Thành tựu",
     "experience": "Kinh nghiệm",
     "contact": "Liên hệ",
     "hero": "Khởi đầu",
@@ -393,7 +464,7 @@
     "title": "Phím tắt của hành trình",
     "close": "Đóng",
     "chapters": {
-      "key": "1 đến 7",
+      "key": "1 đến 8",
       "text": "Bay tới chương tương ứng trên bản đồ sao"
     },
     "escape": {

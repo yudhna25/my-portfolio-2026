@@ -15,6 +15,8 @@ export default defineConfig({
         navigateFallback: 'index.html',
         navigateFallbackDenylist: [/^\/kintra-prd(\/|$)/],
         globPatterns: ["**/*.{js,css,html,woff2,webp,png,svg}"],
+        // Certificate scans load only when opened; the image cache below keeps them after that.
+        globIgnores: ["achievements/**"],
         runtimeCaching: [
           {
             urlPattern: ({ request, url }) => url.origin === self.location.origin && request.destination === "image",

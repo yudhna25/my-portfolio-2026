@@ -6,21 +6,25 @@
 
 **Kiến trúc:** một store giữ mode, một file cấu hình cho mỗi mode, một bộ token CSS theo `data-mode` và một "look preset" điều khiển uniform của hố đen. Mode `ux` là bản gốc và luôn cho kết quả giống hiện tại. Nội dung riêng của `video` và `3d` chỉ tải khi được chọn.
 
-**Nguồn yêu cầu:** brief của Jue ngày 24/12/2026. **Trạng thái: chờ Jue duyệt, chưa sửa code ứng dụng.**
+**Nguồn yêu cầu:** brief của Jue ngày 24/12/2026. **Trạng thái: chương Achievements đã dựng (6.1 phần script, 6.8 đến 6.10), chờ Jue xem trên PR #25.**
 
 ---
 
-## 1. Việc Jue cần chốt
+## 1. Jue đã chốt (24/12/2026)
 
-Trả lời "duyệt" là mình làm theo cột **Đề xuất**.
+| Việc | Quyết định |
+|:--|:--|
+| Thứ tự | **Achievements & Certifications → Video Editor → 3D Artist** |
+| Nền | Tối cho cả 3 chế độ, không làm Light |
+| Khi chưa có nội dung thật | Ẩn Video Editor và 3D Artist trên production; bản preview luôn thấy đủ. Khi chỉ còn `ux` thì bộ chọn cũng ẩn |
+| Cá tính từng chế độ | **Mỗi chế độ có art direction, ý tưởng và concept riêng**, không phải đổi màu cùng một bố cục |
+| Điểm chung | **Hố đen**, đồng thời là chìa khóa của chuyển cảnh giữa 3 chế độ |
+| PR #16 | Đã đóng, không merge |
+| Đồ án xuất sắc | Là 2 mục: **EDURA** (kỳ 2) và phim ngắn **Lưỡng Diện** (kỳ 3, thuộc Video Editor) |
 
-| # | Brief viết | Trên `main` hiện tại | Đề xuất |
-|:--|:--|:--|:--|
-| Q1 | Kiểm ở Dark/Light toggle sẵn có | Site cố định nền tối từ 07/10; không còn nút đổi, không còn token sáng | **Giữ tối cho cả 3 mode.** Làm Light nghĩa là vẽ lại toàn bộ cảnh 3D cho nền sáng, nên tách thành việc riêng |
-| Q2 | Dữ liệu ban đầu: Top 100 MoMo, Đồ án xuất sắc Arena, IELTS 7.0 | Site còn có TOKEN LEADER (Designathon 2026) và chứng chỉ dựng phim Green Academy; Arena đang ghi "Loại Xuất sắc kỳ 2" | **Thêm TOKEN LEADER và Green Academy.** Cần Jue xác nhận "Đồ án xuất sắc" là giải riêng hay chính là "Xuất sắc kỳ 2" |
-| Q3 | Tên chương gợi ý "Hall of Stars" / "Đài Thiên Văn" | Nhãn chương nhỏ luôn giữ tiếng Anh, tiêu đề lớn dịch theo ngôn ngữ | Nhãn **Hall of Stars**; tiêu đề Vi **Đài Thiên Văn**, En **The Observatory** |
-| Q4 | (không nhắc) | PR #16 (hút chữ Hero thật vào hố đen) còn mở từ 31/10, sửa đúng `PortalHeading`, `About`, `PortalBridge` | **Jue xem và quyết PR #16 trước Task 6.5.** Nếu chưa, mình làm trên `main` và PR #16 sẽ phải gỡ xung đột sau |
-| Q5 | Mode `video`/`3d` dùng nội dung "PLACEHOLDER" | Production là trang đang chạy thật | **Ẩn 2 mode này trên production** đến khi có nội dung thật; bản preview Vercel luôn thấy đủ. Khi chỉ còn `ux`, Switcher cũng ẩn |
+Mình chọn, Jue đổi lúc nào cũng được: tên chương "Hall of Stars" / "Đài Thiên Văn" / "The Observatory"; có TOKEN LEADER và Green Academy.
+
+Vì mỗi chế độ có concept riêng, token màu và look preset ở mục 4 chỉ là hạ tầng. Bố cục, chữ, nhịp và cảnh riêng của Video Editor và 3D Artist chốt ở buổi brainstorm trước khi dựng hình ảnh cuối.
 
 Các điểm lệch khác mình tự xử lý, không cần Jue trả lời:
 
@@ -241,6 +245,8 @@ Nơi phải cập nhật theo: `STORY_CHAPTERS`, `NEXT`, `JOURNEY`, `cameraPath`
 
 ## 7. Task Phase 6
 
+Thứ tự chạy mới: 6.1 → 6.8 → 6.9 → 6.10 → 6.2 đến 6.7 → 6.11 → **brainstorm Video Editor** → 6.12 → **brainstorm 3D Artist** → 6.13 → 6.14.
+
 Giờ là thời gian mình chạy, gồm build và chụp kiểm; chưa tính lúc chờ Jue. P0 là bắt buộc.
 
 | # | Task | P | Giờ | Deps |
@@ -328,22 +334,21 @@ assert.equal(withMode('/?mode=video#work', 'ux'), '/#work');
 
 ### 6.8 Chương Achievements trong bầu trời
 
-- [ ] `skyPose(chapter, p)` cùng test: `skyPose('achievements', 0.7)` trả về `['experience', 0]`, chương khác giữ nguyên.
-- [ ] Cập nhật các nơi ở cuối mục 4.6. `check-story.mjs` vẫn khớp cho 10 chương cũ.
-- [ ] Test nối liền: camera ở cuối Education, suốt Achievements và đầu Experience trùng nhau.
-- [ ] Hash `#achievements`, phím 1 đến 8, Back từ case study và cuộn ngược đều đúng.
+- [x] `skyPose(chapter, p)` cùng test: `skyPose('achievements', 0.7)` trả về `['experience', 0]`, chương khác giữ nguyên.
+- [x] Cập nhật các nơi ở cuối mục 4.6. `check-story.mjs` vẫn khớp cho 10 chương cũ.
+- [x] Test nối liền: camera ở cuối Education, suốt Achievements và đầu Experience trùng nhau.
+- [ ] Hash `#achievements` đã kiểm; phím 1 đến 8, Back từ case study và cuộn ngược còn cần kiểm trên máy thật.
 
 ### 6.9 Section Achievements và lightbox
 
-- [ ] Mỗi mục trong `achievements.js`: `{ id, type: 'award' | 'certification' | 'credential', modes, date, issuer, link, image, verified }`. Chữ hiển thị ở `achievements.items.<id>`.
-- [ ] Mục có `verified: false` hiện nhãn "Chờ xác nhận" ở preview và không hiện trên production.
-- [ ] 3 nhóm trình bày dạng danh mục sao: hàng chữ lớn, năm và đơn vị cấp thẳng cột, hover nâng 4px. Không dùng lưới 3 thẻ giống nhau.
-- [ ] `Lightbox`: thẻ `dialog`, giữ focus bên trong, Esc và bấm nền để đóng, trả focus về nút mở, khóa cuộn như MenuOverlay.
+- [x] Mỗi mục trong `achievements.js`: `{ id, type: 'awards' | 'certifications' | 'credentials', modes, project?, verify?, image? }`. Chữ, đơn vị cấp và ngày ở `achievements.items.<id>`. Bỏ cờ `verified`: chỉ đưa mục đã có nguồn.
+- [x] 3 nhóm trình bày dạng danh mục sao: hàng chữ lớn, năm và đơn vị cấp thẳng cột, hover nâng 4px. Không dùng lưới 3 thẻ giống nhau.
+- [x] `Lightbox`: thẻ `dialog`, giữ focus bên trong, Esc và bấm nền để đóng, trả focus về nút mở, khóa cuộn như MenuOverlay.
 - [ ] Set piece sao sáng lên theo từng mục: chỉ làm sau khi có FPS, và bỏ nếu giảm quá 5%.
 
 ### 6.10 QA Achievements
 
-- [ ] Ma trận như 6.7 cho Education, Achievements và Experience; kiểm bàn phím, trình đọc màn hình và Vi/En.
+- [ ] Đã kiểm Achievements; còn trình đọc màn hình và FPS trên máy thật. Ma trận như 6.7 cho Education, Achievements và Experience; kiểm bàn phím, trình đọc màn hình và Vi/En.
 
 ### 6.11 Gói lazy và section theo mode
 

@@ -42,12 +42,13 @@
 | **Timeline** | Không deadline cứng — theo dõi bằng cột Trạng thái trong Excel |
 | **Benchmark** | ✅ 165fps ổn định trên máy dev (prototype Phase 0) |
 
-### Sections (8 sections)
+### Sections (8 sections, thêm Achievements từ 24/12/2026)
 1. 🌌 **Hero** — Galaxy entrance điện ảnh + tên & tagline
 2. 👤 **About Me** — Storytelling giới thiệu bản thân
 3. 💼 **Selected Works** — Dự án nổi bật (3 project + "Case study coming soon")
 4. 🛠 **Skills & Tools** — Kỹ năng và công cụ
 5. 📚 **Education** — Học vấn
+   - 🏅 **Achievements & Certifications** (24/12/2026) — Giải thưởng, chứng chỉ, ngoại ngữ; đứng ngay sau Education
 6. 💫 **Experience / Timeline** — Kinh nghiệm làm việc
 7. 🧪 **Playground / Lab** — Grid experiments + 2-3 live demos tương tác
 8. 📬 **Contact** — Liên hệ (Email + LinkedIn + Behance + Facebook)
@@ -77,6 +78,8 @@
 | R3-Q2 | Màu sắc | **MONO TRẮNG-ĐEN toàn bộ UI** — bỏ purple/cyan/pink/blue; glow trắng chỉ dành cho button |
 | R3-Q3 | Điểm đến hành trình | **HỐ ĐEN** thay vì ngôi sao — horizon đen + đĩa bồi tụ trắng + vòng photon (chất Interstellar) |
 | R3-Q4 | Benchmark FPS | **165fps ổn định** trên máy dev — prototype Phase 0 đạt chuẩn vượt mức |
+| R6-Q1 | Ba chế độ (24/12/2026) | Một trang, 3 chế độ AI Product Designer, Video Editor, 3D Artist. Nền tối cho cả ba; mỗi chế độ có art direction, ý tưởng và concept riêng; **hố đen là điểm chung và là chìa khóa chuyển cảnh** |
+| R6-Q2 | Thứ tự (24/12/2026) | Achievements & Certifications, rồi Video Editor, rồi 3D Artist; ẩn 2 chế độ sau trên production đến khi có nội dung thật |
 
 ---
 
@@ -455,7 +458,16 @@ Cấu hình: `AGENTS.md` (Codex + OpenCode), `CLAUDE.md` (Claude), skill `tools/
 | 5.6 | Submit Awwwards (optional) | Manual | P2 | 1h | 5.4 |
 | 5.7 | Social announcement | Manual | P2 | 30m | 5.4 |
 
-**Tổng ước lượng: ~145 giờ**
+### Phase 6: Ba chế độ và Achievements
+> Chi tiết: `docs/ke-hoach-multi-mode-2026-12.md`
+
+| # | Task | Agent | P | Giờ | Deps |
+|:---|:---|:---|:---:|:---|:---|
+| 6.1, 6.8-6.10 | Chương Achievements & Certifications | Claude | P0 | 4h | Phase 5 |
+| 6.2-6.7, 6.11, 6.12 | Hạ tầng chế độ và Video Editor | Claude | P0 | 9h | 6.10 |
+| 6.13, 6.14 | 3D Artist, QA cuối | Claude | P1 | 3h | 6.12 |
+
+**Tổng ước lượng: ~161 giờ**
 
 ---
 
@@ -485,6 +497,8 @@ Cấu hình: `AGENTS.md` (Codex + OpenCode), `CLAUDE.md` (Claude), skill `tools/
 - [ ] Ảnh `project2.jpg` 11.5MB → optimize WebP < 300KB
 - [ ] Email + số điện thoại + URL chính xác của 4 kênh liên hệ (Email, LinkedIn, Behance, Facebook)
 - [ ] Nội dung bio, experience, education Vi+En (Claude sẽ soạn — cần bạn duyệt)
+- [ ] Achievements: ảnh chứng nhận IELTS, 2 giải Đồ án Xuất sắc của Arena, Green Academy; năm của kỳ 2 Arena
+- [ ] Brainstorm art direction riêng cho Video Editor và 3D Artist
 - [ ] Domain riêng (mua sau khi ra mắt bản `*.vercel.app`)
 - [ ] Danh sách 6-8 experiments cho Playground (đề xuất: particle field, shader aurora, magnetic buttons, scroll progress, text scramble, grid hover, wormhole shader, marquee)
 

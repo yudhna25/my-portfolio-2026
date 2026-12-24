@@ -24,6 +24,7 @@ import About from '@/components/About';
 import Work from '@/components/Work';
 import Skills from '@/components/sections/Skills';
 import Education from '@/components/Education';
+import Achievements from '@/components/sections/Achievements';
 import Experience from '@/components/sections/Experience';
 import Contact from '@/components/sections/Contact';
 import Footer from '@/components/Footer';
@@ -185,6 +186,7 @@ function Portfolio({ restore }) {
           <div ref={reading} data-story-content className="invisible">
             <div data-story-chapter="skills"><Skills stageRef={skillsStage} /></div>
             <div data-story-chapter="education"><Education /></div>
+            <div data-story-chapter="achievements"><Achievements /></div>
             <div data-story-chapter="experience"><Experience onLayout={captureMeteorLayout} /></div>
             <div data-story-chapter="works"><Work layoutRef={worksLayout} /></div>
             <div data-story-chapter="finale" aria-hidden="true" className={staticMotion ? 'min-h-0' : 'min-h-[400vh]'} />

@@ -62,7 +62,7 @@ export const PORTFOLIO_DATA = {
       subtitle: 'WEB',
       category: 'Creative Development',
       description:
-        'The very site you are travelling through: a portfolio told in gravity across 10 seamless chapters, guided by a black hole, a comet and living nebulae.',
+        'The very site you are travelling through: a portfolio told in gravity across 11 seamless chapters, guided by a black hole, a comet and living nebulae.',
       tags: ['Creative Development', 'WebGL / GLSL', 'Motion Design'],
       imageUrl: '/project4.webp',
     },
