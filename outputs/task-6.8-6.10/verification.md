@@ -10,6 +10,8 @@
 | Giảm chuyển động | Chạy ở 1920px, không lỗi |
 | Trang có WebGL | iPhone 13 giả lập, không lỗi trang |
 
+Cập nhật 25/12/2026: Green Academy học 2023 – 2024 (chứng chỉ 08/2024); thêm Google Student Ambassador; ảnh TOKEN LEADER thật thay ảnh chứng nhận tham gia. Ảnh chỉ nắn phẳng và cắt viền.
+
 `public/theme-init.js` đặt `theme-color` là `#050505`, lệch với `#07080D` của trang; đã sửa cho khớp.
 
 Bố cục desktop kiểm ở chế độ tắt WebGL vì máy kiểm không có GPU. Chưa kiểm: FPS và Lighthouse trên GPU thật, trình đọc màn hình, desktop có cảnh 3D.

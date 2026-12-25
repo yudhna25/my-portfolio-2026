@@ -240,7 +240,7 @@
       },
       "greenAcademy": {
         "name": "Green Academy",
-        "period": "2022 – 2023",
+        "period": "2023 – 2024",
         "degree": "Certificate in Professional Video Editing",
         "description": "Distinction. Focus: VFX compositing, motion graphics. Top-performing student in Premiere and After Effects."
       }
@@ -278,8 +278,8 @@
         "title": "TOKEN LEADER",
         "issuer": "Lollypop Design Studio",
         "period": "Nov 2026",
-        "description": "An award at Designathon 2026 for KINTRA, which connects Vietnamese workers in Aichi with the factories that need them. Our team built it in 24 hours.",
-        "caption": "Designathon 2026 certificate of participation"
+        "description": "Given for our team's steady drive through every milestone of Designathon 2026, where KINTRA took shape in 24 hours.",
+        "caption": "TOKEN LEADER certificate, Designathon 2026"
       },
       "momoTechContest": {
         "title": "Top 100 MoMo Tech Contest",
@@ -299,6 +299,12 @@
         "issuer": "Arena Multimedia",
         "period": "Semester 2",
         "description": "The UX/UI final project of semester 2, graded Distinction. The jury included a Senior Product Manager from Aperia and a Lead UX/UI Product Designer from Buymed."
+      },
+      "studentAmbassador": {
+        "title": "Google Student Ambassador",
+        "issuer": "Google Vietnam",
+        "period": "Season 1, 2026",
+        "caption": "Google Student Ambassador certificate, Season 1, 2026"
       },
       "businessAnalysis": {
         "title": "Introduction to Business Analysis",

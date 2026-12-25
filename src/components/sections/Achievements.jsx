@@ -11,7 +11,7 @@ const linkClass = 'inline-flex min-h-11 min-w-11 items-center font-mono text-sm 
 
 // Where each star of a group sits across the thread (0..100). The thread is one figure per
 // group: every row draws the stroke from its own star to the next one.
-const THREAD = { awards: [22, 74, 38, 84], certifications: [66, 28, 78], credentials: [50] };
+const THREAD = { awards: [22, 74, 38, 84], certifications: [66, 28, 78, 40], credentials: [50] };
 
 function ThreadStar({ group, index }) {
   const xs = THREAD[group];

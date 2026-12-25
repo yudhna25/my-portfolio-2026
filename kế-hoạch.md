@@ -497,7 +497,7 @@ Cấu hình: `AGENTS.md` (Codex + OpenCode), `CLAUDE.md` (Claude), skill `tools/
 - [ ] Ảnh `project2.jpg` 11.5MB → optimize WebP < 300KB
 - [ ] Email + số điện thoại + URL chính xác của 4 kênh liên hệ (Email, LinkedIn, Behance, Facebook)
 - [ ] Nội dung bio, experience, education Vi+En (Claude sẽ soạn — cần bạn duyệt)
-- [ ] Achievements: ảnh chứng nhận IELTS, 2 giải Đồ án Xuất sắc của Arena, Green Academy; năm của kỳ 2 Arena
+- [ ] Achievements: ảnh 2 giải Đồ án Xuất sắc của Arena (Jue bổ sung sau), ảnh Green Academy; năm của kỳ 2 Arena. IELTS đã thất lạc bản giấy
 - [ ] Brainstorm art direction riêng cho Video Editor và 3D Artist
 - [ ] Domain riêng (mua sau khi ra mắt bản `*.vercel.app`)
 - [ ] Danh sách 6-8 experiments cho Playground (đề xuất: particle field, shader aurora, magnetic buttons, scroll progress, text scramble, grid hover, wormhole shader, marquee)

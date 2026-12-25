@@ -240,7 +240,7 @@
       },
       "greenAcademy": {
         "name": "Green Academy",
-        "period": "2022 – 2023",
+        "period": "2023 – 2024",
         "degree": "Chứng chỉ Dựng phim Chuyên nghiệp",
         "description": "Loại Xuất sắc. Trọng tâm: VFX compositing, motion graphics. Học viên xuất sắc môn Premiere và After Effects."
       }
@@ -278,8 +278,8 @@
         "title": "TOKEN LEADER",
         "issuer": "Lollypop Design Studio",
         "period": "11/2026",
-        "description": "Giải thưởng tại Designathon 2026 cho KINTRA, nền tảng nối lao động Việt ở Aichi với nhà máy đang cần người, cả đội dựng trong 24 giờ.",
-        "caption": "Giấy chứng nhận tham gia Designathon 2026"
+        "description": "Giải ghi nhận sự bền bỉ và quyết tâm của cả đội qua từng chặng Designathon 2026, nơi KINTRA thành hình trong 24 giờ.",
+        "caption": "Chứng nhận TOKEN LEADER, Designathon 2026"
       },
       "momoTechContest": {
         "title": "Top 100 MoMo Tech Contest",
@@ -299,6 +299,12 @@
         "issuer": "Arena Multimedia",
         "period": "Học kỳ 2",
         "description": "Đồ án UX/UI cuối kỳ 2, xếp loại Xuất sắc. Hội đồng chấm có Senior Product Manager tại Aperia và Lead UX/UI Product Designer tại Buymed."
+      },
+      "studentAmbassador": {
+        "title": "Google Student Ambassador",
+        "issuer": "Google Việt Nam",
+        "period": "Mùa 1, 2026",
+        "caption": "Chứng nhận Đại sứ Sinh viên Google, Mùa 1 năm 2026"
       },
       "businessAnalysis": {
         "title": "Introduction to Business Analysis",

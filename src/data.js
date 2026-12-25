@@ -154,7 +154,7 @@ export const PORTFOLIO_DATA = {
     {
       school: 'Green Academy',
       degree: 'Certificate in Professional Video Editing',
-      year: '2022 – 2023',
+      year: '2023 – 2024',
       details:
         'Distinction. Focus: VFX compositing, motion graphics. Top-performing student in Premiere and After Effects.',
     },
