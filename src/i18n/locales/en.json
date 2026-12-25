@@ -103,7 +103,7 @@
       "stellarOdyssey": {
         "title": "STELLAR ODYSSEY",
         "category": "Creative Development",
-        "description": "The very site you are travelling through: a portfolio told in gravity across 10 seamless chapters, guided by a black hole, a comet and living nebulae. React 19, Three.js with dozens of hand-written GLSL shaders, GSAP ScrollSmoother, bilingual Vietnamese–English.",
+        "description": "The very site you are travelling through: a portfolio told in gravity across 11 seamless chapters, guided by a black hole, a comet and living nebulae. React 19, Three.js with dozens of hand-written GLSL shaders, GSAP ScrollSmoother, bilingual Vietnamese–English.",
         "tags": [
           "Creative Development",
           "WebGL / GLSL",
@@ -240,7 +240,7 @@
       },
       "greenAcademy": {
         "name": "Green Academy",
-        "period": "2022 – 2023",
+        "period": "2023 – 2024",
         "degree": "Certificate in Professional Video Editing",
         "description": "Distinction. Focus: VFX compositing, motion graphics. Top-performing student in Premiere and After Effects."
       }
@@ -253,6 +253,82 @@
       "Leo": "Leo"
     },
     "headingAccent": "Map"
+  },
+  "achievements": {
+    "sectionLabel": "Hall of Stars",
+    "heading": "The Observatory",
+    "headingAccent": "Observatory",
+    "intro": "The times someone else looked at my work and wrote down how bright it was.",
+    "groups": {
+      "awards": "Awards",
+      "certifications": "Certifications",
+      "credentials": "Languages"
+    },
+    "actions": {
+      "view": "View certificate",
+      "verify": "Verify on {{provider}}",
+      "project": "Case study"
+    },
+    "lightbox": {
+      "close": "Close",
+      "alt": "Scan of the certificate: {{title}}"
+    },
+    "items": {
+      "tokenLeader": {
+        "title": "TOKEN LEADER",
+        "issuer": "Lollypop Design Studio",
+        "period": "Nov 2026",
+        "description": "Given for our team's steady drive through every milestone of Designathon 2026, where KINTRA took shape in 24 hours.",
+        "caption": "TOKEN LEADER certificate, Designathon 2026"
+      },
+      "momoTechContest": {
+        "title": "Top 100 MoMo Tech Contest",
+        "issuer": "MoMo TechDay 2026",
+        "period": "Dec 2026",
+        "description": "Team HooCsGang and FinShield AI reached the Top 100 of the Student Track, out of more than 500 registered teams.",
+        "caption": "Top 100 certificate, MoMo Tech Contest 2026"
+      },
+      "luongDien": {
+        "title": "Outstanding Project: Lưỡng Diện",
+        "issuer": "Arena Multimedia",
+        "period": "Semester 3, 2026",
+        "description": "The short film that closed semester 3, named an Outstanding Project by Arena Multimedia."
+      },
+      "edura": {
+        "title": "Outstanding Project: EDURA",
+        "issuer": "Arena Multimedia",
+        "period": "Semester 2",
+        "description": "The UX/UI final project of semester 2, graded Distinction. The jury included a Senior Product Manager from Aperia and a Lead UX/UI Product Designer from Buymed."
+      },
+      "studentAmbassador": {
+        "title": "Google Student Ambassador",
+        "issuer": "Google Vietnam",
+        "period": "Season 1, 2026",
+        "caption": "Google Student Ambassador certificate, Season 1, 2026"
+      },
+      "businessAnalysis": {
+        "title": "Introduction to Business Analysis",
+        "issuer": "IBM",
+        "period": "Nov 2026",
+        "caption": "Introduction to Business Analysis certificate, IBM"
+      },
+      "aiFundamentals": {
+        "title": "AI Fundamentals",
+        "issuer": "Google",
+        "period": "Sep 2026",
+        "caption": "AI Fundamentals certificate, Google"
+      },
+      "videoEditing": {
+        "title": "Professional Video Editing",
+        "issuer": "Green Academy",
+        "period": "Aug 2024"
+      },
+      "ielts": {
+        "title": "IELTS 7.0",
+        "issuer": "Overall band",
+        "period": "2024"
+      }
+    }
   },
   "experience": {
     "sectionLabel": "Voyage Log",
@@ -328,6 +404,7 @@
     "works": "Works",
     "skills": "Skills",
     "education": "Education",
+    "achievements": "Achievements",
     "experience": "Experience",
     "contact": "Contact",
     "hero": "Home",
@@ -393,7 +470,7 @@
     "title": "Keys for the voyage",
     "close": "Close",
     "chapters": {
-      "key": "1 to 7",
+      "key": "1 to 8",
       "text": "Fly to that chapter on the star map"
     },
     "escape": {

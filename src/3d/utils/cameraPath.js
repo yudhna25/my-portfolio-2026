@@ -1,5 +1,6 @@
 import { bandFollow } from './skyPath.js';
 import { knotFocus } from './educationKnots.js';
+import { skyChapter, skyProgress } from './skyPose.js';
 
 // Scene units are Schwarzschild radii. The thin disk occupies r = 3..14, y = 0.
 export const BLACK_HOLE_CENTER = Object.freeze([0, 0, -200]);
@@ -23,7 +24,7 @@ export const INITIAL_CAMERA_POSITION = Object.freeze([start.x, start.y, start.z]
 export const STORY_CHAPTERS = Object.freeze([
   { id: 'hero', height: 1 }, { id: 'portal', height: 4, transition: true },
   { id: 'about', height: 1 }, { id: 'skills', height: 1 },
-  { id: 'education', height: 1.75 }, { id: 'experience', height: 1 },
+  { id: 'education', height: 1.75 }, { id: 'achievements', height: 2 }, { id: 'experience', height: 1 },
   { id: 'departure', height: 1.1, transition: true },
   { id: 'works', height: 1 }, { id: 'finale', height: 4, transition: true },
   { id: 'contact', height: 1 },
@@ -153,7 +154,8 @@ function chapterMove(chapter, progress, target) {
   target.roll += o.roll * Math.sin(Math.PI * Math.min(1, progress)) * (own?.roll ? 1 : 0);
 }
 
-export function storyCameraPath(chapter, progress, target = {}, frozen = false, aspect = 1, follow = true) {
+export function storyCameraPath(storyChapter, storyProgress, target = {}, frozen = false, aspect = 1, follow = true) {
+  const chapter = skyChapter(storyChapter), progress = skyProgress(storyChapter, storyProgress);
   let p = frozen ? 1 : clampStoryProgress(progress);
   let from = HERO, to = HERO;
   switch (chapter) {

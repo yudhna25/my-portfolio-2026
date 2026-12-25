@@ -1,0 +1,37 @@
+/* Achievements: each group is one thread of stars, a row hanging from every star. */
+
+.ach-row { position: relative; display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); column-gap: 0.75rem; }
+.ach-thread { position: relative; }
+/* The star sits on the middle of the name's first line; the line runs from it to the next. */
+.ach-star { position: absolute; top: 0.35rem; left: 0; width: 100%; height: 1.5rem; overflow: visible; }
+.ach-line { position: absolute; top: 1.1rem; left: 0; width: 100%; height: 100%; overflow: visible; }
+.ach-line line { stroke: var(--accent-amber); stroke-opacity: 0.32; stroke-width: 1; vector-effect: non-scaling-stroke; transition: stroke-opacity 0.5s ease; }
+.ach-star circle { fill: #fff3e2; scale: 1.8; }
+.ach-star g { transform-box: view-box; }
+.ach-spikes { fill: var(--accent-amber); opacity: 0.35; scale: 1.4; transition: scale 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease; }
+
+.ach-body { display: grid; gap: 0.75rem; transition: translate 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+
+@media (min-width: 1024px) {
+  .ach-row { grid-template-columns: 7rem minmax(0, 1fr); column-gap: 1.5rem; }
+  .ach-body { grid-template: 'name meta' auto 'about meta' 1fr / minmax(0, 1fr) 15rem; column-gap: 3rem; }
+  .ach-name { grid-area: name; }
+  .ach-about { grid-area: about; }
+  .ach-star circle { scale: 1; }
+  .ach-spikes { scale: 0.7; }
+  .ach-meta { grid-area: meta; padding-top: 0.5rem; }
+}
+
+/* A star flares when its row is looked at. */
+.ach-row:focus-within .ach-spikes { opacity: 1; scale: 2.2; }
+.ach-row:focus-within .ach-line line { stroke-opacity: 0.7; }
+@media (hover: hover) {
+  .ach-row:hover .ach-spikes { opacity: 1; scale: 2.2; }
+  .ach-row:hover .ach-line line { stroke-opacity: 0.7; }
+  .ach-row:hover .ach-body { translate: 0 -4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ach-body, .ach-spikes, .ach-line line { transition: none; }
+  .ach-row:hover .ach-body { translate: none; }
+}
