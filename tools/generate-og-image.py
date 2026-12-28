@@ -134,7 +134,7 @@ for tag in tags:
 
 # 6. Tech coordinates / specs watermark
 draw.text((80, 520), "SPEC: REACT 19 · THREE.JS · GSAP · TAILWIND 4 · AWWWARDS SOTD READY", fill=(100, 100, 100), font=font_small)
-draw.text((80, 545), "https://stellar-odyssey.vercel.app", fill=(150, 150, 150), font=font_small)
+draw.text((80, 545), "https://my-portfolio-2026-seven.vercel.app", fill=(150, 150, 150), font=font_small)
 
 # 7. Coordinates under black hole
 draw.text((bh_cx - 85, bh_cy + 130), "SINGULARITY [z = -200]", fill=(120, 120, 120), font=font_small)
