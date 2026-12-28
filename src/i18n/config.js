@@ -41,7 +41,7 @@ function applyLanguage(lang) {
   document.title = copy.title;
   const metaDesc = document.querySelector('meta[name="description"]');
   if (metaDesc) metaDesc.setAttribute('content', copy.description);
-  const url = `https://stellar-odyssey.vercel.app${reader ? path : '/'}`;
+  const url = `https://my-portfolio-2026-seven.vercel.app${reader ? path : '/'}`;
   document.querySelectorAll('link[rel="canonical"],link[rel="alternate"]').forEach(link => link.setAttribute('href', url));
   for (const [name, value] of Object.entries({ title: copy.title, description: copy.description, url })) {
     document.querySelector(`meta[property="og:${name}"]`)?.setAttribute('content', value);
