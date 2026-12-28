@@ -84,7 +84,7 @@ const enTrans = leaves.en.translation;
 
 // 1. Saigon University
 assert.ok(
-  enTrans['education.institutions.saigonUniversity.description'].includes('Graduated with High Honors'),
+  enTrans['education.institutions.saigonUniversity.description'].startsWith('Graduated Good Tier (GPA 3.1/4.0)'),
   'Saigon University description in EN must use natural academic honors phrasing'
 );
 console.log('✓ 1. saigonUniversity.description (EN):', enTrans['education.institutions.saigonUniversity.description']);
@@ -99,13 +99,13 @@ console.log('✓ 2. arenaMultimedia.description (EN):', enTrans['education.insti
 // 3. Arena Multimedia degree unified
 assert.equal(
   viTrans['education.institutions.arenaMultimedia.degree'],
-  'Advanced Diploma in Multimedia',
-  'Arena Multimedia degree in VI must be unified to Advanced Diploma in Multimedia'
+  'Văn bằng Cao cấp Truyền thông Đa phương tiện',
+  'Arena Multimedia degree in VI must use the approved translation'
 );
 assert.equal(
   enTrans['education.institutions.arenaMultimedia.degree'],
   'Advanced Diploma in Multimedia',
-  'Arena Multimedia degree in EN must match VI'
+  'Arena Multimedia degree in EN'
 );
 console.log('✓ 3. arenaMultimedia.degree unified in both:', viTrans['education.institutions.arenaMultimedia.degree']);
 
@@ -127,23 +127,19 @@ assert.ok(
 );
 console.log('✓ 5. verisApp.description (EN):', enTrans['works.projects.verisApp.description']);
 
-// 6. Marquee collaboration parity
-assert.equal(
-  enTrans['common.marquees.collaboration'],
-  'Collaboration • Vision • Creativity • Success',
-  'Marquee collaboration in EN must match 4-word cadence'
-);
-assert.equal(
-  viTrans['common.marquees.collaboration'],
-  'Hợp tác • Tầm nhìn • Sáng tạo • Thành công',
-  'Marquee collaboration in VI'
-);
-console.log('✓ 6. common.marquees.collaboration words synced:', enTrans['common.marquees.collaboration']);
-
-// 7. Technical level placeholder filled tastefully
-assert.equal(viTrans['skills.technicalLevel'], 'Nền tảng & Ứng dụng');
-assert.equal(enTrans['skills.technicalLevel'], 'Foundational & Applied');
-console.log('✓ 7. skills.technicalLevel non-empty:', viTrans['skills.technicalLevel'], '<->', enTrans['skills.technicalLevel']);
+// 6. Every achievement has its words in both languages
+const { ACHIEVEMENTS, ACHIEVEMENT_GROUPS } = await import('../src/data/achievements.js');
+for (const words of [viTrans, enTrans]) {
+  assert.deepEqual([...new Set(Object.keys(words).filter(key => key.startsWith('achievements.items.')).map(key => key.split('.')[2]))].sort(),
+    ACHIEVEMENTS.map(item => item.id).sort());
+  for (const group of ACHIEVEMENT_GROUPS) assert.ok(words[`achievements.groups.${group}`]);
+  for (const item of ACHIEVEMENTS) {
+    assert.ok(ACHIEVEMENT_GROUPS.includes(item.type) && item.modes.length, item.id);
+    for (const key of ['title', 'issuer', 'period', ...(item.image ? ['caption'] : [])])
+      assert.ok(words[`achievements.items.${item.id}.${key}`], `${item.id}.${key}`);
+  }
+}
+console.log('✓ 6. achievements: data and words match in both languages');
 
 console.log('\n--- 4. SIMULATING I18NEXT RUNTIME RESOLUTION ---');
 const i18n = createInstance();

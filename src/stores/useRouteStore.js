@@ -9,11 +9,11 @@ import { WORKS_IDS } from '@/3d/utils/worksOrbit';
 export const CASE_ROUTES = { edura: '/projects/edura', kintra: '/projects/kintra', finshield: '/projects/finshield' };
 const CASE_PATHS = Object.values(CASE_ROUTES);
 export const caseOf = path => Object.keys(CASE_ROUTES).find(id => CASE_ROUTES[id] === path) ?? null;
-const chapters = { hero: 'hero', about: 'about', skills: 'skills', education: 'education', experience: 'experience', work: 'works', transmission: 'contact' };
+const chapters = { hero: 'hero', about: 'about', skills: 'skills', education: 'education', achievements: 'achievements', experience: 'experience', work: 'works', transmission: 'contact' };
 const finite = value => Number.isFinite(value) && Math.abs(value) < 1e7;
 
 export function readMainSnapshot(value) {
-  if (!value || !finite(value.y) || value.y < 0 || !['hero', 'portal', 'about', 'skills', 'education', 'experience', 'departure', 'works', 'finale', 'contact'].includes(value.chapter)
+  if (!value || !finite(value.y) || value.y < 0 || !['hero', 'portal', 'about', 'skills', 'education', 'achievements', 'experience', 'departure', 'works', 'finale', 'contact'].includes(value.chapter)
     || !finite(value.p) || value.p < 0 || value.p > 1 || !finite(value.width) || value.width <= 0
     || !finite(value.height) || value.height <= 0 || !finite(value.scrollProgress)
     || !value.orbit || !['phase', 'origin', 'velocity', 'captures'].every(key => finite(value.orbit[key]))

@@ -3,7 +3,10 @@
 // the frame open onto the new region. Everything is a pure function of the scroll clock,
 // so scrolling back replays it exactly. The 3D wave and the DOM reveal read the same state.
 
-const NEXT = { about: 'skills', skills: 'education', education: 'experience', experience: 'departure' };
+import { skyChapter, skyProgress } from './skyPose.js';
+
+// Achievements hands over to Experience without a wave: both share one sky.
+const NEXT = { about: 'skills', skills: 'education', education: 'achievements', experience: 'departure' };
 
 // One continuous sky story: a nebula ribbon (About) unravels into a flowing stream of light
 // (Skills) that pours into the colliding galaxy pair Arp 273 (Education), whose collision
@@ -68,18 +71,18 @@ export function waveRadius(phase) {
 // first and last fade with the portal arrival and the Works departure.
 export function paletteWeights(chapter, progress, out = {}) {
   for (const key of PALETTE_CHAPTERS) out[key] = 0;
-  const p = clamp01(progress);
+  const p = clamp01(skyProgress(chapter, progress));
   if (chapter === 'portal') {
     out.about = smooth(0.62, 0.96, p);
     return out;
   }
-  const own = chapter === 'departure' ? 'experience' : chapter;
+  const own = chapter === 'departure' ? 'experience' : skyChapter(chapter);
   if (!(own in out)) return out;
   const wave = chapterWave(chapter, p, scratch);
   if (wave.active && wave.to !== 'departure') {
     const cross = smooth(0.3, 0.7, wave.phase);
     out[wave.from] = 1 - cross;
-    out[wave.to] = cross;
+    out[skyChapter(wave.to)] = cross;
   } else out[own] = 1;
   if (chapter === 'departure') out.experience *= 1 - smooth(0.25, 0.7, p);
   return out;
@@ -88,7 +91,8 @@ export function paletteWeights(chapter, progress, out = {}) {
 // Position along the reading journey: portal -1..0, About 0..1, Skills 1..2, Education 2..3,
 // Experience 3..4, departure 4..5; null outside it.
 export function journey(chapter, progress) {
-  return chapter in JOURNEY ? JOURNEY[chapter] + clamp01(progress) : null;
+  const sky = skyChapter(chapter);
+  return sky in JOURNEY ? JOURNEY[sky] + clamp01(skyProgress(chapter, progress)) : null;
 }
 
 const smoother = (a, b, value) => {

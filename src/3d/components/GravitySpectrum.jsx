@@ -28,7 +28,7 @@ for (const [chapter, { haze, light }] of Object.entries(CHAPTER_PALETTE)) {
   const inner = new Color(light);
   auraColors[chapter] = [inner, lift(haze[1], inner)];
 }
-auraColors.departure = auraColors.experience;
+auraColors.departure = auraColors.achievements = auraColors.experience;
 
 // Isopotential lines + the cursor's hidden spectrum, one convolution pass after bloom.
 export function GravitySpectrum({ portal, reduced = false }) {

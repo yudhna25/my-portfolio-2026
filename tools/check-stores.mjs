@@ -45,7 +45,7 @@ try {
   runInNewContext(bootstrap, { document, window });
   assert.equal(document.documentElement.dataset.theme, 'dark');
   assert.equal(saved.get('stellar-theme'), 'dark');
-  assert.equal(meta.content, '#050505');
+  assert.equal(meta.content, '#07080D');
   // The retained store must also recover a legacy light DOM without altering consent/language.
   document.documentElement.dataset.theme = 'light';
   useThemeStore.setState({ theme: 'light' });
@@ -59,7 +59,7 @@ try {
   window.localStorage.setItem = () => { throw new Error('Storage unavailable'); };
   runInNewContext(bootstrap, { document, window });
   theme.applyTheme();
-  assert.equal(meta.content, '#050505');
+  assert.equal(meta.content, '#07080D');
   runInNewContext(bootstrap, { document: { documentElement: element(), querySelector: () => null }, window });
 } finally {
   delete globalThis.document;

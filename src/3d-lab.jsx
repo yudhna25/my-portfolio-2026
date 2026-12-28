@@ -13,6 +13,7 @@ import { createWorksLayout } from '@/3d/utils/worksOrbit';
 import Work from '@/components/Work';
 import Skills from '@/components/sections/Skills';
 import Education from '@/components/Education';
+import Achievements from '@/components/sections/Achievements';
 import Experience from '@/components/sections/Experience';
 import { ConstellationCredits } from '@/components/ui/ConstellationCredits';
 import { PortalHeading } from '@/components/effects/PortalHeading';
@@ -76,6 +77,7 @@ export default function Lab() {
         {story ? <>
           {STORY_CHAPTERS.filter(item => item.id !== 'departure').map(item => item.id === 'skills' ? <div key={item.id} data-story-chapter="skills" inert={entering && !staticMotion} className="pointer-events-auto"><Skills stageRef={skillsAnchor} /></div>
             : item.id === 'education' ? <div key={item.id} data-story-chapter="education" inert={entering && !staticMotion} className="pointer-events-auto"><Education stageRefs={educationStages} /></div>
+            : item.id === 'achievements' ? <div key={item.id} data-story-chapter="achievements" inert={entering && !staticMotion} className="pointer-events-auto"><Achievements /></div>
             : item.id === 'experience' ? <div key={item.id} data-story-chapter="experience" inert={entering && !staticMotion} className="pointer-events-auto"><Experience onLayout={captureMeteorLayout} /></div>
             : item.id === 'works' ? <div key={item.id} data-story-chapter="works" inert={entering && !staticMotion} className="pointer-events-auto"><Work layoutRef={worksLayout} nativeNavigation /></div>
             : item.id === 'contact' ? <div key={item.id} data-story-chapter="contact" className="pointer-events-auto"><Contact /></div>

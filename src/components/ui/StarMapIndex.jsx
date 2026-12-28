@@ -7,10 +7,10 @@ import { navigationSections } from '@/data/navigation';
 import { pushMainAnchor } from '@/stores/useRouteStore';
 import '@/styles/star-map.css';
 
-// Fixed journey index along the left edge: seven chapters as numbered stations. The current chapter is lit; choosing another flies the camera
+// Fixed journey index along the left edge: eight chapters as numbered stations. The current chapter is lit; choosing another flies the camera
 // there along the real scroll path, so the chapter waves play on the way.
-const NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
-const CHAPTER_INDEX = { hero: 0, portal: 0, about: 1, skills: 2, education: 3, experience: 4, departure: 4, works: 5, finale: 5, contact: 6 };
+const NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+const CHAPTER_INDEX = { hero: 0, portal: 0, about: 1, skills: 2, education: 3, achievements: 4, experience: 5, departure: 5, works: 6, finale: 6, contact: 7 };
 
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
@@ -47,7 +47,7 @@ export function StarMapIndex() {
     return useScrollStore.subscribe(draw);
   }, []);
   useEffect(() => () => flight.current?.kill(), []);
-  // Keys 1 to 7 fly to a chapter; "?" opens the key legend. Never while typing or with modifiers.
+  // Keys 1 to 8 fly to a chapter; "?" opens the key legend. Never while typing or with modifiers.
   const flyRef = useRef(null);
   useEffect(() => {
     const onKey = (event) => {
@@ -134,7 +134,7 @@ export function StarMapIndex() {
         </div>)}
       </dl>
     </aside>
-    {/* Phones: the same seven stations as a quiet thread of stars on the right edge. Navigation stays in the menu. */}
+    {/* Phones: the same eight stations as a quiet thread of stars on the right edge. Navigation stays in the menu. */}
     <div aria-hidden="true" data-star-map-compact
       className={`pointer-events-none fixed right-[max(0.375rem,env(safe-area-inset-right))] top-1/2 z-[60] -translate-y-1/2 transition-opacity duration-700 lg:hidden ${shown ? 'opacity-100' : 'opacity-0'}`}>
       <span className="absolute top-1 bottom-1 left-1/2 w-px -translate-x-1/2 bg-white/10">

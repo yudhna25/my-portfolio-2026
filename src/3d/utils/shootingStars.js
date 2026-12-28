@@ -5,7 +5,7 @@ export function ambientMeteorVisibility(chapter, progress) {
   const p = Number.isFinite(progress) ? Math.min(1, Math.max(0, progress)) : 0;
   if (chapter === 'about' || chapter === 'contact') return Math.min(1, p / 0.1);
   if (chapter === 'education') return Math.min(1, (1 - p) / 0.1);
-  if (chapter === 'works') return Math.min(1, p / 0.1, (1 - p) / 0.1);
+  if (chapter === 'works' || chapter === 'achievements') return Math.min(1, p / 0.1, (1 - p) / 0.1);
   return chapter === 'skills' ? 1 : 0;
 }
 
