@@ -6,6 +6,8 @@ import '@/index.css';
 import { i18n } from '@/i18n/config';
 import { TienPhuSky } from '@/3d/tienphu/TienPhuSky';
 import { SpiritLake } from '@/3d/tienphu/SpiritLake';
+import { SpiritDragon } from '@/3d/tienphu/dragon/SpiritDragon';
+import { createOmen } from '@/3d/tienphu/dragon/flight';
 import { createTienPhuView, VIEW_ASPECT } from '@/3d/tienphu/view';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useMediaQuery } from '@/3d/hooks/useMediaQuery';
@@ -17,6 +19,11 @@ import { Vector4 } from 'three';
 
 i18n.addResourceBundle('vi', 'lab', vi, true, true);
 i18n.addResourceBundle('en', 'lab', en, true, true);
+
+// ?at=12 holds the dragon's story at that second; ?crop=x,y,w,h leans in. Both are for checking frames.
+const query = new URLSearchParams(window.location.search);
+const MOMENT = query.has('at') ? Number(query.get('at')) : null;
+const CROP = query.get('crop')?.split(',').map(Number);
 
 /** Crops the 16:9 scene to fill any window. A window too narrow for all of it can be dragged sideways. */
 function Cover({ coverRef }) {
@@ -49,7 +56,8 @@ function Cover({ coverRef }) {
   useFrame((_, delta) => {
     const aspect = size.width / size.height;
     pan.current.at += (pan.current.to - pan.current.at) * Math.min(1, delta * 6);
-    if (aspect < VIEW_ASPECT) {
+    if (CROP) coverRef.current.set(...CROP);
+    else if (aspect < VIEW_ASPECT) {
       const w = aspect / VIEW_ASPECT;
       coverRef.current.set((1 - w) * pan.current.at, 0, w, 1);
     } else {
@@ -81,9 +89,17 @@ export default function TienPhuLab() {
   const view = useMemo(() => createTienPhuView(), []);
   const skyRef = useRef(null);
   const coverRef = useRef(new Vector4(0, 0, 1, 1));
+  const omenRef = useRef(null);
+  omenRef.current ??= createOmen(view);
   const [ready, setReady] = useState(false);
   const [fps, setFps] = useState(null);
+  const [moment, setMoment] = useState(MOMENT);
   const onReady = useCallback(() => setReady(true), []);
+  useEffect(() => { // steps the story frame by frame: dispatch a `moment` event with the second as detail
+    const step = event => setMoment(event.detail);
+    window.addEventListener('moment', step);
+    return () => window.removeEventListener('moment', step);
+  }, []);
 
   return (
     <main className="fixed inset-0 touch-none overflow-hidden bg-[#080A14] text-[#F1F2F4]">
@@ -91,8 +107,9 @@ export default function TienPhuLab() {
       <div className="absolute inset-0" role="img" aria-label={t('tienPhu.scene')}>
         <Canvas dpr={[1, 1.5]} gl={{ antialias: false, powerPreference: 'high-performance' }} flat linear>
           <Cover coverRef={coverRef} />
-          <TienPhuSky view={view} skyRef={skyRef} coverRef={coverRef} width={small ? 1280 : 1920} height={small ? 720 : 1080} octaves={small ? 3 : 4} frozen={reduced} onReady={onReady} />
-          {ready && <SpiritLake view={view} skyRef={skyRef} coverRef={coverRef} land={land} lakeMask={lakeMask} frozen={reduced} />}
+          <TienPhuSky view={view} skyRef={skyRef} coverRef={coverRef} width={small ? 1280 : 1920} height={small ? 720 : 1080} octaves={small ? 3 : 4} frozen={reduced} onReady={onReady} omenRef={omenRef} />
+          {ready && <SpiritLake view={view} skyRef={skyRef} coverRef={coverRef} land={land} lakeMask={lakeMask} omenRef={omenRef} frozen={reduced} />}
+          {ready && !reduced && <SpiritDragon view={view} coverRef={coverRef} omenRef={omenRef} at={moment} />}
           <Meter onSample={setFps} />
         </Canvas>
       </div>

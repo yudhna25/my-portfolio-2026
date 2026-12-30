@@ -8,8 +8,8 @@ import { createRayMap } from './rayMap';
 
 const TRACE_STRIPS = 12; // one strip a frame: a fifth of a second, no frozen frame
 
-/** Black hole, disk and stars, painted from rays traced once. Shares its image through `skyRef`. */
-export function TienPhuSky({ view, skyRef, coverRef, width = 1920, height = 1080, octaves = 4, frozen = false, onReady }) {
+/** Black hole, disk and stars, painted from rays traced once. Shares its image through `skyRef`. `omenRef` carries the dragon's roar. */
+export function TienPhuSky({ view, skyRef, coverRef, width = 1920, height = 1080, octaves = 4, frozen = false, onReady, omenRef }) {
   const gl = useThree((state) => state.gl);
   const time = useRef(11);
   const painted = useRef(false);
@@ -53,7 +53,7 @@ export function TienPhuSky({ view, skyRef, coverRef, width = 1920, height = 1080
     return { trace: map.trace, texture: target.texture, paint, dispose };
   }, [gl, view, width, height, octaves]);
 
-  const uniforms = useMemo(() => ({ uSkyMap: { value: resources.texture }, uCover: { value: new Vector4(0, 0, 1, 1) } }), [resources]);
+  const uniforms = useMemo(() => ({ uSkyMap: { value: resources.texture }, uCover: { value: new Vector4(0, 0, 1, 1) }, uRoar: { value: new Vector4() } }), [resources]);
   const screen = useRef(null);
 
   useEffect(() => {
@@ -67,7 +67,10 @@ export function TienPhuSky({ view, skyRef, coverRef, width = 1920, height = 1080
 
   useFrame((_, delta) => {
     if (!resources.trace(Math.ceil(height / TRACE_STRIPS))) return;
-    if (screen.current) screen.current.uniforms.uCover.value.copy(coverRef.current);
+    if (screen.current) {
+      screen.current.uniforms.uCover.value.copy(coverRef.current);
+      if (omenRef) screen.current.uniforms.uRoar.value.copy(omenRef.current.roar);
+    }
     if (frozen && painted.current) return;
     if (!frozen) time.current += Math.min(delta, 0.1);
     resources.paint(time.current);

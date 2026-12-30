@@ -6,6 +6,8 @@ import { useMediaQuery } from '@/3d/hooks/useMediaQuery';
 import { SceneBoundary } from '@/3d/components/SceneBoundary';
 import { TienPhuSky } from '@/3d/tienphu/TienPhuSky';
 import { SpiritLake } from '@/3d/tienphu/SpiritLake';
+import { SpiritDragon } from '@/3d/tienphu/dragon/SpiritDragon';
+import { createOmen } from '@/3d/tienphu/dragon/flight';
 import { createTienPhuView } from '@/3d/tienphu/view';
 import { FULLSCREEN_VERT } from '@/3d/shaders/tienPhuSky';
 import { farMouth, portalProgress, portalSmooth } from '@/3d/utils/portal';
@@ -14,6 +16,9 @@ import land from '@/assets/tien-phu-lab/tien-phu-land.webp';
 import lakeMask from '@/assets/tien-phu-lab/tien-phu-lake.webp';
 import still from '@/assets/tien-phu-lab/tien-phu-still.webp';
 import { coverOf, journeyAt } from './journey';
+
+// Local checks can hold the dragon at one second of its story: ?dragon=12.2
+const DRAGON_AT = import.meta.env.DEV && window.location.search.includes('dragon=') ? Number(new URLSearchParams(window.location.search).get('dragon')) : null;
 
 /** Scroll drives the frame; the camera follows a moment behind, like something with weight. */
 function Journey({ coverRef, still }) {
@@ -79,10 +84,14 @@ export function VideoWorld({ covers, staticMotion = false, onReady }) {
   const view = useMemo(() => createTienPhuView(), []);
   const skyRef = useRef(null);
   const coverRef = useRef(new Vector4(0, 0, 1, 1));
+  const omenRef = useRef(null);
+  omenRef.current ??= createOmen(view);
   const [ready, setReady] = useState(false);
   const [paused, setPaused] = useState(false);
   const seen = useScrollStore(state => portalProgress(state.storyChapter, state.chapterProgress, staticMotion) >= 0.46);
   const reading = useScrollStore(state => portalProgress(state.storyChapter, state.chapterProgress, staticMotion) >= covers);
+  // Films come first: no new dragon rises while the works are being watched.
+  const calm = useScrollStore(state => state.storyChapter === 'works');
   const painted = useCallback(() => { setReady(true); onReady?.(true); }, [onReady]);
   useEffect(() => () => onReady?.(false), [onReady]);
   const frozen = staticMotion || paused;
@@ -93,8 +102,9 @@ export function VideoWorld({ covers, staticMotion = false, onReady }) {
       <Canvas dpr={[1, 1.5]} gl={{ antialias: false, powerPreference: 'high-performance' }} flat linear
         frameloop={seen || !ready ? 'always' : 'never'} className="pointer-events-none!">
         <Journey coverRef={coverRef} still={staticMotion} />
-        <TienPhuSky view={view} skyRef={skyRef} coverRef={coverRef} width={small ? 1280 : 1920} height={small ? 720 : 1080} octaves={small ? 3 : 4} frozen={frozen} onReady={painted} />
-        {ready && <SpiritLake view={view} skyRef={skyRef} coverRef={coverRef} land={land} lakeMask={lakeMask} frozen={frozen} />}
+        <TienPhuSky view={view} skyRef={skyRef} coverRef={coverRef} width={small ? 1280 : 1920} height={small ? 720 : 1080} octaves={small ? 3 : 4} frozen={frozen} onReady={painted} omenRef={omenRef} />
+        {ready && <SpiritLake view={view} skyRef={skyRef} coverRef={coverRef} land={land} lakeMask={lakeMask} omenRef={omenRef} frozen={frozen} />}
+        {ready && !staticMotion && <SpiritDragon view={view} coverRef={coverRef} omenRef={omenRef} frozen={frozen} mayStart={reading && !calm} at={DRAGON_AT} />}
         <Mouth covers={covers} still={staticMotion} />
       </Canvas>
       </SceneBoundary>

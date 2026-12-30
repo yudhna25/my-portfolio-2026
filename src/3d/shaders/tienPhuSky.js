@@ -157,7 +157,7 @@ export const TIEN_PHU_SKY_FRAG = /* glsl */ `
   }
 `;
 
-const TONE_GLSL = /* glsl */ `
+export const TONE_GLSL = /* glsl */ `
   vec3 filmic(vec3 x) {
     x = max(x, vec3(0.0));
     return pow(clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0), vec3(1.0 / 2.2));
@@ -168,6 +168,7 @@ const TONE_GLSL = /* glsl */ `
 export const TIEN_PHU_VIEW_FRAG = /* glsl */ `
   uniform sampler2D uSkyMap;
   uniform vec4 uCover;
+  uniform vec4 uRoar; // where the dragon looks at the viewer (0..1 of the frame), ring radius, strength
   varying vec2 vUv;
   ${TONE_GLSL}
   vec3 glare(vec2 uv, float level) {
@@ -178,6 +179,11 @@ export const TIEN_PHU_VIEW_FRAG = /* glsl */ `
   }
   void main() {
     vec2 uv = uCover.xy + vUv * uCover.zw;
+    if (uRoar.w > 0.0) { // a silent roar: one ring crosses the stars
+      vec2 d = (uv - uRoar.xy) * vec2(1.7778, 1.0);
+      float r = length(d), band = (r - uRoar.z) / 0.07;
+      uv += d / max(r, 0.001) * vec2(0.5625, 1.0) * band * exp(-band * band) * 0.022 * uRoar.w;
+    }
     vec3 c = texture2D(uSkyMap, uv).rgb;
     c += glare(uv, 3.0) * 0.12 + glare(uv, 5.0) * 0.12 + glare(uv, 7.0) * vec3(0.24, 0.17, 0.10);
     gl_FragColor = vec4(filmic(c * 0.92), 1.0);
@@ -189,7 +195,9 @@ export const LAKE_RIPPLES = 8;
 // The land is a still for now; the water is live. Each visible lake pixel is traced back to
 // the water plane, tilted by the ripples, and shown the piece of sky it mirrors.
 export const SPIRIT_LAKE_FRAG = /* glsl */ `
-  uniform sampler2D uSkyMap, uLand, uLakeMask;
+  uniform sampler2D uSkyMap, uLand, uLakeMask, uDragonMap;
+  uniform vec4 uOmen;  // dragon's place in the frame, its light, the hush before it comes
+  uniform float uMirror; // height in the frame where the water would meet the dragon, 0 when it is away
   uniform vec4 uCover;
   uniform float uTime, uWaterLevel;
   uniform vec3 uEye;
@@ -236,8 +244,17 @@ export const SPIRIT_LAKE_FRAG = /* glsl */ `
       vec3 below = mix(land.rgb, texture2D(uLand, bent).rgb, step(0.5, texture2D(uLakeMask, bent).r));
       vec3 lit = below * (0.86 + 1.6 * w.x) + filmic(reflected * 1.5) * fresnel * 0.75;
       lit += vec3(0.50, 0.85, 0.78) * w.y * 0.6;
+      if (uMirror > 0.0) {
+        vec2 there = (vec2(uv.x + w.x * 0.05, 2.0 * uMirror - uv.y + w.z * 0.06) - uCover.xy) / uCover.zw;
+        float inside = smoothstep(0.0, 0.04, there.x) * smoothstep(1.0, 0.96, there.x) * smoothstep(1.0, 0.94, there.y);
+        lit += filmic(textureLod(uDragonMap, there, 2.0).rgb) * inside * (0.22 + 0.5 * fresnel);
+      }
       colour = mix(colour, lit, wet);
     }
+    // Lanterns sink while the world holds its breath; then platinum light sweeps the land below the dragon.
+    vec2 off = (uv - uOmen.xy) * vec2(1.7778, 0.8);
+    colour *= 1.0 - 0.42 * uOmen.w;
+    colour += colour * vec3(0.95, 1.0, 1.15) * uOmen.z * 0.5 * land.a * exp(-dot(off, off) * 9.0);
     // Premultiplied: light in the air over the land adds to the sky behind it.
     gl_FragColor = vec4(colour, land.a);
   }

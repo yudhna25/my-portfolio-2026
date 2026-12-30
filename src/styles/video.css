@@ -25,9 +25,14 @@
   inset: -4rem -7rem;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(closest-side, rgb(8 10 20 / 0.9), rgb(8 10 20 / 0.74) 60%, rgb(8 10 20 / 0));
+  background: radial-gradient(closest-side, rgb(8 10 20 / 0.9), rgb(8 10 20 / 0.82) 68%, rgb(8 10 20 / 0));
 }
 
 @media (min-width: 1024px) {
   .video-chapter { padding-inline: 8.5rem 2rem; }
+}
+
+/* The chapter rail floats over a bright sky here: a dark breath behind each numeral keeps it legible. */
+:root[data-mode='video'] [data-star-map] {
+  text-shadow: 0 0 0.375rem rgb(8 10 20), 0 0 0.75rem rgb(8 10 20);
 }

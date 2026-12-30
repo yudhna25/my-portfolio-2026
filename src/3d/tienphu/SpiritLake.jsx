@@ -14,17 +14,21 @@ function loadStill(url) {
   return texture;
 }
 
-/** The land as a still, with a live lake that mirrors the sky and answers the pointer. */
-export function SpiritLake({ view, skyRef, coverRef, land, lakeMask, frozen = false }) {
+/** The land as a still, with a live lake that mirrors the sky and answers the pointer and, through `omenRef`, the dragon. */
+export function SpiritLake({ view, skyRef, coverRef, land, lakeMask, omenRef, frozen = false }) {
   const canvas = useThree((state) => state.gl.domElement);
   const material = useRef(null);
   const next = useRef(0);
+  const splashes = useRef(0);
   const last = useRef(new Vector3(1e3, 0, 1e3));
 
   const uniforms = useMemo(() => ({
     uSkyMap: { value: null },
     uLand: { value: loadStill(land) },
     uLakeMask: { value: loadStill(lakeMask) },
+    uDragonMap: { value: null },
+    uOmen: { value: new Vector4() },
+    uMirror: { value: 0 },
     uCover: { value: new Vector4(0, 0, 1, 1) },
     uTime: { value: 0 },
     uWaterLevel: { value: WATER_LEVEL },
@@ -79,6 +83,16 @@ export function SpiritLake({ view, skyRef, coverRef, land, lakeMask, frozen = fa
     if (!shader) return;
     shader.uniforms.uSkyMap.value = skyRef.current;
     shader.uniforms.uCover.value.copy(coverRef.current);
+    if (omenRef) {
+      const omen = omenRef.current;
+      if (omen.splash.count !== splashes.current) {
+        splashes.current = omen.splash.count;
+        ripple(omen.splash.x, omen.splash.z, 2.4);
+      }
+      shader.uniforms.uDragonMap.value = omen.map;
+      shader.uniforms.uMirror.value = omen.on ? omen.waterline : 0;
+      shader.uniforms.uOmen.value.set(omen.x, omen.y, omen.light, omen.hush);
+    }
     if (!frozen) shader.uniforms.uTime.value += Math.min(delta, 0.1);
   });
 
