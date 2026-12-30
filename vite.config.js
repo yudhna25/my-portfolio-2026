@@ -1,3 +1,4 @@
+/* global process */
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
@@ -6,6 +7,8 @@ import path from "path";
 const __dirname = import.meta.dirname;
 
 export default defineConfig({
+  // Unfinished showcase modes open everywhere but on the production site.
+  define: { __DRAFT_MODES__: JSON.stringify(process.env.VERCEL_ENV !== 'production') },
   plugins: [
     react(),
     VitePWA({
@@ -15,8 +18,8 @@ export default defineConfig({
         navigateFallback: 'index.html',
         navigateFallbackDenylist: [/^\/kintra-prd(\/|$)/],
         globPatterns: ["**/*.{js,css,html,woff2,webp,png,svg}"],
-        // Certificate scans load only when opened; the image cache below keeps them after that.
-        globIgnores: ["achievements/**"],
+        // Certificate scans and the other showcase modes load only when opened.
+        globIgnores: ["achievements/**", "assets/mode-*", "assets/tien-phu-*"],
         runtimeCaching: [
           {
             urlPattern: ({ request, url }) => url.origin === self.location.origin && request.destination === "image",

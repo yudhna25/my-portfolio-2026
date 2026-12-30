@@ -76,9 +76,10 @@ Jue chốt màu và khí chất 30/12: trắng bạch kim, viền sáng glow, uy
 | Thân | Cổ dựng, ngực nở, thuôn dần về đuôi; bụng có vảy ngang lớn |
 | Vảy | Vảy cá chép xếp lớp, nhỏ ở cổ, lớn ở lưng, có hàng vây lưng dựng |
 | Chân | Bốn chân có cơ bắp, năm móng kiểu đại bàng |
-| Bờm và râu | Bờm dài chảy như lửa trắng, hai râu dài uốn chậm |
+| Bờm và râu | Bờm dài chảy như lửa trắng, hai râu dài uốn chậm (vòng 13: bờm là lửa bạch kim bập bùng) |
 | Đuôi | Chùm bờm hình ngọn lửa, không còn vây cá |
-| Linh châu | Một viên sáng dưới cằm |
+| Linh châu | Không có dưới cằm (Jue bỏ 30/12); mỗi bàn chân có một long châu sáng |
+| Hào quang | Aura mạnh, sừng toả thất quang, có lôi điện; không dùng tia sáng (Jue 30/12). Mẫu vòng 13 đã duyệt |
 
 Uy thế đến từ cách cả cõi phản ứng với rồng, không chỉ từ hình dáng:
 
@@ -178,7 +179,7 @@ Mình chọn cách đầu cho máy tính. Điện thoại và máy yếu dùng c
 - **Ánh sáng:** nướng ánh đĩa và đèn vào texture. Lúc rồng bay có thêm một lớp sáng nướng riêng, tăng giảm theo rồng.
 - **Hố đen:** đây là phần nặng nhất vì chiếm gần nửa màn hình. Mình sẽ tính đường đi tia sáng một lần, lưu thành bản đồ, rồi mỗi khung hình chỉ xoay đĩa trên bản đồ đó. Shader hố đen hiện tại không bị sửa.
 - **Dung lượng:** cảnh tối đa 8 MB ở mức cao và 3 MB trên điện thoại. Code của chế độ tối đa 40 kB gzip. Cả hai chỉ tải khi chọn chế độ này.
-- **Tổ chức:** dùng canvas đang có, không tạo canvas thứ hai. Cảnh nằm trong `src/3d/`, nội dung trong `src/modes/video/`.
+- **Tổ chức:** tiên phủ có canvas riêng, chỉ tạo khi chọn chế độ này; khi nó che kín thì cảnh thiên hà ngừng vẽ, nên mỗi lúc chỉ một cảnh chạy và chế độ AI Product Designer không phải sửa.  Phần dựng hình nằm trong `src/3d/`, nội dung trong `src/modes/video/`.
 
 * **Mặt hồ và Thuỷ kính:** hồ soi hố đen bằng chính bản đồ tia sáng, không dựng cảnh lần hai. Đoạn ngắn là texture video trên tấm gương, mỗi lúc chỉ một video chạy. Bản đầy đủ là trình phát HTML, chỉ tải khi bấm.
 * **Viền sáng của rồng:** tính trong vật liệu theo góc nhìn, cộng bloom sẵn có ở mức vừa và cao. Điện thoại không có bloom nên dùng một lớp quầng sáng mềm.

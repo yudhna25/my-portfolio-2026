@@ -75,8 +75,8 @@ export function createLockupRaster({ intro: withIntro = false } = {}) {
     context.letterSpacing = '0px';
 
     // The intro paragraph wraps, so each word is drawn at its own line box.
-    const intro = withIntro && stage.querySelector('[data-hero-layer="intro"]');
-    if (intro) {
+    const wrapped = withIntro ? stage.querySelectorAll('[data-hero-layer="intro"], [data-mode-name]') : [];
+    for (const intro of wrapped) {
       const style = getComputedStyle(intro);
       context.font = fontOf(style);
       context.textBaseline = 'middle';

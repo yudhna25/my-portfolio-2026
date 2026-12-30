@@ -42,7 +42,7 @@ console.log('--- 1. PARSING & CHECKING LOCALE FILES ---');
 for (const lang of ['vi', 'en']) {
   resources[lang] = {};
   leaves[lang] = {};
-  for (const ns of ['translation', 'lab', 'scene']) {
+  for (const ns of ['translation', 'lab', 'scene', 'video']) {
     const path = ns === 'translation' ? `${lang}.json` : `${lang}/${ns}.json`;
     const content = await read(`src/i18n/locales/${path}`);
     resources[lang][ns] = JSON.parse(content);
@@ -56,10 +56,10 @@ for (const lang of ['vi', 'en']) {
     }
   }
 }
-console.log('✓ All 6 locale JSON files parsed and validated successfully (0 syntax errors, 0 bracket placeholders).');
+console.log('✓ All 8 locale JSON files parsed and validated successfully (0 syntax errors, 0 bracket placeholders).');
 
 console.log('\n--- 2. VERIFYING PARITY ACROSS ALL NAMESPACES ---');
-for (const ns of ['translation', 'lab', 'scene']) {
+for (const ns of ['translation', 'lab', 'scene', 'video']) {
   assert.deepEqual(shape(resources.vi[ns]), shape(resources.en[ns]), `${ns}: object/array types must match`);
   
   const viKeys = Object.keys(leaves.vi[ns]).sort();
@@ -157,7 +157,7 @@ const allowedEmpty = new Set([
 
 for (const lang of ['vi', 'en']) {
   await i18n.changeLanguage(lang);
-  for (const ns of ['translation', 'lab', 'scene']) {
+  for (const ns of ['translation', 'lab', 'scene', 'video']) {
     for (const [key, value] of Object.entries(leaves[lang][ns])) {
       if (typeof value === 'string') {
         const options = { lng: lang, ns, version: '3.15', value: 165, count: 24, author: 'Awwwards' };

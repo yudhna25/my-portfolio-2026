@@ -464,7 +464,7 @@ Cấu hình: `AGENTS.md` (Codex + OpenCode), `CLAUDE.md` (Claude), skill `tools/
 | # | Task | Agent | P | Giờ | Deps |
 |:---|:---|:---|:---:|:---|:---|
 | 6.1, 6.8-6.10 | Chương Achievements & Certifications | Claude | P0 | 4h | Phase 5 |
-| 6.2-6.7, 6.11, 6.12 | Hạ tầng chế độ và Video Editor | Claude | P0 | 9h | 6.10 |
+| 6.2-6.7, 6.11, 6.12 | Hạ tầng chế độ và Video Editor (khung chế độ xong 30/12, đang làm rồng) | Claude | P0 | 9h | 6.10 |
 | 6.13, 6.14 | 3D Artist, QA cuối | Claude | P1 | 3h | 6.12 |
 
 **Tổng ước lượng: ~161 giờ**

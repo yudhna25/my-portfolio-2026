@@ -177,7 +177,7 @@ export function PortalHeading({ label, heading, name, year, role, visible = true
           <span aria-hidden="true" className="invisible col-start-1 row-start-1">{name}</span>
           <span aria-hidden="true" data-hero-decode className="absolute inset-x-[4px] inset-y-0 flex items-center">{name}</span>
         </p>
-        {role && <p data-hero-role className="max-w-full leading-relaxed text-white/70">{role}</p>}
+        {role && <p data-hero-role data-mode-swap className="max-w-full leading-relaxed text-white/70">{role}</p>}
       </div>
       {children}
       </div>

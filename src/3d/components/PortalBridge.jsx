@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { BufferAttribute, BufferGeometry, Color, DoubleSide, HalfFloatType, LinearFilter, MirroredRepeatWrapping, NormalBlending, Vector2, Vector3, WebGLRenderTarget } from 'three';
 import { BLACK_HOLE_CENTER } from '@/3d/utils/cameraPath';
-import { bridgeCamera, portalProgress, portalState } from '@/3d/utils/portal';
+import { bridgeCamera, farMouth, portalProgress, portalState } from '@/3d/utils/portal';
 import { createLockupRaster } from '@/3d/utils/openingLockup';
 import { createTextRaster } from '@/3d/utils/textRaster';
 import { BRIDGE_SHEET_FRAG, BRIDGE_SHEET_VERT, BRIDGE_VEIL_FRAG, BRIDGE_VEIL_VERT } from '@/3d/shaders/portalBridge';
@@ -186,6 +186,7 @@ export function PortalBridge({ quality = 'high', reduced = false, linear = true 
     vu.uTravel.value = p * 160 + time * (0.15 + ph.speed * 1.5);
     // The far mouth swells as we close in, then sweeps past the frame as we pass through.
     vu.uRing.value = height * (0.02 + 0.2 * Math.pow(ph.speed, 4)) + Math.hypot(width, height) * 1.3 * ph.pass;
+    farMouth.x = vu.uCenter.value.x; farMouth.y = vu.uCenter.value.y; farMouth.radius = vu.uRing.value;
     vu.uRingGlow.value = ph.ring;
     vu.uReveal.value = ph.reveal;
     vu.uRibbon.value = ph.ribbon;

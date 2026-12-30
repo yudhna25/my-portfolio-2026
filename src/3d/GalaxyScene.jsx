@@ -51,7 +51,7 @@ function SceneReady() {
   return null;
 }
 
-export function GalaxyScene({ children, count, quality: chosenQuality, rayQuality, enableBloom = true, story = false, freezeAmbient = story, opening }) {
+export function GalaxyScene({ children, count, quality: chosenQuality, rayQuality, enableBloom = true, story = false, freezeAmbient = story, paused = false, opening }) {
   const host = useRef(null);
   const [contextLost, setContextLost] = useState(false);
   const hidden = useSyncExternalStore(subscribeToVisibility, isHidden, () => false);
@@ -79,7 +79,7 @@ export function GalaxyScene({ children, count, quality: chosenQuality, rayQualit
           camera={{ position: INITIAL_CAMERA_POSITION, fov: 60, near: 0.1, far: 400 }}
           dpr={mobile || quality === 'low' ? 1 : [1, tablet || quality === 'medium' ? 1.5 : 1.75]}
           gl={{ antialias: false, powerPreference: 'high-performance' }}
-          frameloop={hidden ? 'never' : 'always'}
+          frameloop={hidden || paused ? 'never' : 'always'}
           fallback={<SceneFallback />}
         >
           <color attach="background" args={['#07080D']} />

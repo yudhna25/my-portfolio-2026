@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { Fragment, lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { gsap, ScrollTrigger, ScrollSmoother, useGSAPSetup } from '@/hooks/useGSAPSetup';
 import { useSmoothScroll } from '@/hooks/useSmoothScroll';
@@ -30,6 +30,7 @@ import Contact from '@/components/sections/Contact';
 import Footer from '@/components/Footer';
 import { ConstellationCredits } from '@/components/ui/ConstellationCredits';
 import { revealWithin } from '@/lib/textReveal';
+import { loadMode, useModeStore } from '@/stores/useModeStore';
 import { StarMapIndex } from '@/components/ui/StarMapIndex';
 
 const SkillsSymbols = lazy(() => import('@/3d/components/SkillsSymbols').then((module) => ({ default: module.SkillsSymbols })));
@@ -38,9 +39,16 @@ const PortraitStars = lazy(() => import('@/3d/components/PortraitStars').then((m
 const WorksConstellations = lazy(() => import('@/3d/components/WorksConstellations').then((module) => ({ default: module.WorksConstellations })));
 const GalaxyScene = lazy(() => import('@/3d/GalaxyScene').then((module) => ({ default: module.GalaxyScene })));
 
+// The Video Editor mode: its chapters replace the ones below the Hero, its world covers the sky.
+const VideoChapters = lazy(() => loadMode('video').then(module => ({ default: module.VideoChapters })));
+const VideoWorld = lazy(() => loadMode('video').then(module => ({ default: module.VideoWorld })));
+// Past this point of the crossing the world fills the frame and the sky can rest.
+const WORLD_COVERS = 0.66;
+
 function Portfolio({ restore }) {
   const root = useRef(null);
   const reading = useRef(null);
+  const arrived = useRef(null);
   const skillsStage = useRef(null);
   const meteorLayout = useRef(null);
   const portrait = useRef({ intent: 0 });
@@ -52,6 +60,11 @@ function Portfolio({ restore }) {
   const reduced = useReducedMotion();
   const fallback = useScrollStore(state => state.sceneFallback);
   const staticMotion = reduced || fallback;
+  const mode = useModeStore(state => state.mode);
+  const video = mode === 'video';
+  const [worldReady, setWorldReady] = useState(false);
+  const [chaptersReady, setChaptersReady] = useState(false);
+  const covered = useScrollStore(state => portalProgress(state.storyChapter, state.chapterProgress, staticMotion) >= WORLD_COVERS);
   const loading = useLoadingStore((state) => state.isLoading);
   const setLoading = useLoadingStore((state) => state.setLoading);
   // Fresh visits open on the language gate; its chosen star hands off to the preloader.
@@ -65,11 +78,12 @@ function Portfolio({ restore }) {
   }, []);
 
   useSmoothScroll({ scope: root, paused: loading });
-  useChapterReveal({ scope: root, disabled: staticMotion });
-  const progress = useScrollProgress({ scope: root, story: true, locale: i18n.resolvedLanguage, ready: !loading, initialPosition: restore, historyManaged: true, staticMotion });
+  useChapterReveal({ scope: root, disabled: staticMotion || video });
+  const progress = useScrollProgress({ scope: root, story: true, locale: `${i18n.resolvedLanguage}:${mode}`, ready: !loading && (!video || chaptersReady), initialPosition: restore, historyManaged: true, staticMotion });
 
   useGSAPSetup(() => {
-    if (loading || !restore) return;
+    // Only once per visit to a place: a later switch of mode must not send the reader back.
+    if (loading || !restore || arrived.current === restore || video && !chaptersReady) return;
     let active = true;
     let frame;
     let tries = 0;
@@ -95,12 +109,13 @@ function Portfolio({ restore }) {
         const focus = () => {
           if (!active) return;
           // Projection is published after the restored camera pose has rendered.
-          if (restore.chapter === 'works' && !useScrollStore.getState().sceneFallback
+          if (!video && restore.chapter === 'works' && !useScrollStore.getState().sceneFallback
             && !worksLayout.current.ready && tries++ < 120) { frame = requestAnimationFrame(focus); return; }
           const target = document.getElementById(restore.chapter === 'works' ? 'work-target-edura'
             : restore.chapter === 'contact' ? 'transmission' : restore.chapter);
           target?.setAttribute('tabindex', target.matches('button,a') ? '0' : '-1');
           target?.focus({ preventScroll: true });
+          arrived.current = restore;
           // The sky is back in place under the route veil: open it.
           requestAnimationFrame(revealVeil);
         };
@@ -109,7 +124,7 @@ function Portfolio({ restore }) {
     };
     document.fonts.ready.then(() => { if (active) frame = requestAnimationFrame(settle); });
     return () => { cancel(); inputs.forEach(type => window.removeEventListener(type, cancel)); };
-  }, { scope: root, dependencies: [loading, restore], revertOnUpdate: true });
+  }, { scope: root, dependencies: [loading, restore, video, chaptersReady], revertOnUpdate: true });
 
   useGSAPSetup(() => {
     const stage = reading.current;
@@ -119,7 +134,8 @@ function Portfolio({ restore }) {
     let previous;
     const draw = () => {
       const state = useScrollStore.getState();
-      const settled = portalProgress(state.storyChapter, state.chapterProgress, staticMotion) === 1;
+      // The estate is already around the reader when its first chapter scrolls in.
+      const settled = portalProgress(state.storyChapter, state.chapterProgress, staticMotion) >= (video ? WORLD_COVERS : 1);
       if (settled === previous) return;
       previous = settled;
       // Publish the readable DOM immediately with inert, before native focus runs.
@@ -130,13 +146,13 @@ function Portfolio({ restore }) {
     };
     draw();
     return useScrollStore.subscribe(draw);
-  }, { scope: root, dependencies: [staticMotion], revertOnUpdate: true });
+  }, { scope: root, dependencies: [staticMotion, video], revertOnUpdate: true });
 
   // Headings and body copy born from starlight, signal-decoded labels, wired by data-reveal.
   useGSAPSetup((context, contextSafe) => {
-    if (loading || staticMotion) return;
+    if (loading || staticMotion || video && !chaptersReady) return;
     return revealWithin(reading.current, contextSafe);
-  }, { scope: root, dependencies: [loading, staticMotion, i18n.resolvedLanguage], revertOnUpdate: true });
+  }, { scope: root, dependencies: [loading, staticMotion, i18n.resolvedLanguage, mode, chaptersReady], revertOnUpdate: true });
 
   useEffect(() => {
     document.body.classList.toggle('loading-lock', loading);
@@ -167,13 +183,14 @@ function Portfolio({ restore }) {
       {!loading && <StarMapIndex />}
 
       <Suspense fallback={null}>
-        <GalaxyScene story freezeAmbient={false} opening={opening}>{quality => <>
+        <GalaxyScene story freezeAmbient={false} paused={video && worldReady && covered} opening={opening}>{quality => <>
           <SkillsSymbols anchor={skillsStage} educationAnchors={educationStages} />
           <StoryMeteor layout={meteorLayout} frozen={reduced} />
           <PortraitStars key={quality} layout={portrait} frozen={reduced} quality={quality} />
           <WorksConstellations frozen={reduced} quality={quality} layoutRef={worksLayout} />
         </>}</GalaxyScene>
       </Suspense>
+      {video && !loading && <Suspense fallback={null}><VideoWorld covers={WORLD_COVERS} staticMotion={staticMotion} onReady={setWorldReady} /></Suspense>}
       <Hero active opening={opening} />
 
       <div id="smooth-wrapper" className="z-10">
@@ -182,6 +199,9 @@ function Portfolio({ restore }) {
             <div data-story-chapter="hero" />
             <div data-story-chapter="portal" aria-hidden="true" className={staticMotion ? 'min-h-screen' : 'min-h-[400vh]'} />
           </section>
+          {video ? <div key="video" ref={reading} data-story-content className="invisible">
+            <Suspense fallback={null}><VideoChapters onReady={setChaptersReady} /></Suspense>
+          </div> : <Fragment key="ux">
           <div data-story-chapter="about"><About portrait={portrait} /></div>
           <div ref={reading} data-story-content className="invisible">
             <div data-story-chapter="skills"><Skills stageRef={skillsStage} /></div>
@@ -193,6 +213,7 @@ function Portfolio({ restore }) {
             <div data-story-chapter="contact"><Contact /></div>
             <Footer />
           </div>
+          </Fragment>}
         </main>
       </div>
     </div>

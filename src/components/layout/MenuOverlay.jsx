@@ -11,7 +11,9 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useLangStore } from '@/stores/useLangStore';
 import { useScrollStore } from '@/stores/useScrollStore';
 
-import { navigationSections } from '@/data/navigation';
+import { useNavigationSections } from '@/data/navigation';
+import { ModeSwitcher } from '@/components/ui/ModeSwitcher';
+import { useModeStore } from '@/stores/useModeStore';
 import { navigateRoute, pushMainAnchor } from '@/stores/useRouteStore';
 
 import '@/styles/menu.css';
@@ -25,6 +27,7 @@ const focusRing = 'focus-visible:outline-2 focus-visible:outline-white focus-vis
 export function MenuOverlay({ open, onClose, reader = false }) {
 
   const { t, i18n } = useTranslation();
+  const navigationSections = useNavigationSections();
 
   const lang = useLangStore((state) => state.lang);
 
@@ -293,6 +296,16 @@ export function MenuOverlay({ open, onClose, reader = false }) {
 
 
 
+  // A mode always starts at the Hero: go there and swap while the menu still covers the page.
+  async function chooseMode(id) {
+    await useModeStore.getState().jump(id);
+    if (reader) { session.current.trigger = null; onClose(); navigateRoute(null, '/'); return; }
+    const smoother = ScrollSmoother.get();
+    if (smoother) smoother.scrollTop(0);
+    else window.scrollTo(0, 0);
+    onClose();
+  }
+
   function trapFocus(event) {
 
     session.current.keyboard = true;
@@ -484,6 +497,8 @@ export function MenuOverlay({ open, onClose, reader = false }) {
               ))}
 
             </div>
+
+            <ModeSwitcher variant="menu" onChoose={chooseMode} />
 
             <p className="hidden font-body text-sm text-(--text-secondary) lg:block">{t('keys.menuHint')}</p>
 

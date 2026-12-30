@@ -13,6 +13,6 @@ export class SceneBoundary extends Component {
   }
 
   render() {
-    return this.state.failed ? <SceneFallback /> : this.props.children;
+    return this.state.failed ? this.props.fallback ?? <SceneFallback /> : this.props.children;
   }
 }

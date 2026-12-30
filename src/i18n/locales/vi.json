@@ -1521,5 +1521,15 @@
         }
       }
     }
+  },
+  "modes": {
+    "label": "Chọn chế độ xem portfolio",
+    "menuLabel": "Chế độ",
+    "failed": "Chưa mở được chế độ này. Bạn vẫn đang ở {{name}}, hãy thử lại sau.",
+    "now": "Đã chuyển sang chế độ {{name}}",
+    "video": {
+      "name": "Video Editor",
+      "intro": "Cắt, xem, làm lại, cho tới một khoảnh khắc đúng."
+    }
   }
 }

@@ -1521,5 +1521,15 @@
         }
       }
     }
+  },
+  "modes": {
+    "label": "Choose how to view the portfolio",
+    "menuLabel": "Mode",
+    "failed": "That mode could not open. You are still in {{name}}. Please try again later.",
+    "now": "Now in {{name}} mode",
+    "video": {
+      "name": "Video Editor",
+      "intro": "Cut, watch, start over, until one moment is right."
+    }
   }
 }

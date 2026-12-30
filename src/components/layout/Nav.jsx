@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { gsap, ScrollTrigger, ScrollSmoother } from '@/hooks/useGSAPSetup';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useScrollStore } from '@/stores/useScrollStore';
-import { navigationSections } from '@/data/navigation';
+import { useNavigationSections } from '@/data/navigation';
 import { SoundToggle } from '@/components/ui/SoundToggle';
 import { playRadioClick } from '@/lib/audioEngine';
 import { navigateRoute, pushMainAnchor } from '@/stores/useRouteStore';
@@ -14,6 +14,7 @@ const focusRing = 'focus-visible:outline-2 focus-visible:outline-white focus-vis
 
 export function Nav({ onMenuClick, menuOpen = false, reader = false }) {
   const { t } = useTranslation();
+  const navigationSections = useNavigationSections();
   const currentSection = useScrollStore((state) => state.currentSection);
   const reducedMotion = useReducedMotion();
   const fallback = useScrollStore(state => state.sceneFallback);

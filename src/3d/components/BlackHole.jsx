@@ -5,7 +5,7 @@ import { RAY_QUALITY, renderBudget } from '@/3d/quality';
 import { BLACK_HOLE_CENTER } from '@/3d/utils/cameraPath';
 import { BLACK_HOLE_VERT, BLACK_HOLE_FRAG, BLACK_HOLE_COPY } from '@/3d/shaders/blackHole';
 import { useScrollStore } from '@/stores/useScrollStore';
-import { bridgeCamera, bridgeProject, portalProgress, portalSmooth, portalState } from '@/3d/utils/portal';
+import { bridgeCamera, bridgeProject, modePulse, portalProgress, portalSmooth, portalState } from '@/3d/utils/portal';
 import { finaleScreenScale, finaleState } from '@/3d/utils/finale';
 import { createLockupRaster } from '@/3d/utils/openingLockup';
 import { createYearMirror } from '@/3d/utils/yearMirror';
@@ -233,7 +233,7 @@ export function BlackHole({ target, frozen = false, quality = 'high', story = fa
         maskYear(ready ? { x, y, reach } : null);
       } else { lens.x = 0; maskYear(null); }
     }
-    uniforms.uDiskIntensity.value = 1 + (ending ? 0.35 * authored.hole : 0);
+    uniforms.uDiskIntensity.value = 1 + (ending ? 0.35 * authored.hole : 0) + modePulse.value;
     portal.uDiskWarm.value = ending ? authored.warm : 0;
     uniforms.uObserver.value.copy(camera.position).sub(center);
     const observer = uniforms.uObserver.value;

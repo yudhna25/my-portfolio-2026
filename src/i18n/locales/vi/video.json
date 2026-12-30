@@ -1,0 +1,19 @@
+{
+  "scene": "Tiên phủ bên linh hồ, phía sau là hố đen với đĩa sáng đang quay",
+  "pause": "Dừng chuyển động",
+  "play": "Cho cảnh chuyển động",
+  "about": {
+    "lead": "Tôi dựng phim như cá koi vượt thác: thử, trượt, thử lại, cho tới lần hoá rồng.",
+    "body": "Tôi học dựng phim chuyên nghiệp ở Green Academy, xếp loại Xuất sắc, rồi quay dựng TVC và MV ở Hosana Media. Phim ngắn Lưỡng Diện của tôi được Arena Multimedia trao giải Đồ án Xuất sắc."
+  },
+  "works": {
+    "heading": "Phim",
+    "lead": "Mặt linh hồ đang lặng, chờ những thước phim đầu tiên.",
+    "luongDien": "Phim ngắn, học kỳ 3 năm 2026 tại Arena Multimedia"
+  },
+  "skills": {
+    "heading": "Vườn Linh Dược",
+    "accent": "Linh Dược",
+    "lead": "Mỗi công cụ là một luống cây tôi chăm mỗi ngày."
+  }
+}

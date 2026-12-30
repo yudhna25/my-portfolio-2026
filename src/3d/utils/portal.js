@@ -1,5 +1,10 @@
 import { clampStoryProgress } from './cameraPath.js';
 
+// Written once a frame, read without re-rendering. modePulse: extra disk light while the Hero's
+// words fall in and pour out. farMouth: where the far mouth is, in CSS px, and its radius.
+export const modePulse = { value: 0 };
+export const farMouth = { x: 0, y: 0, radius: 0 };
+
 export const portalSmooth = (a, b, value) => {
   const t = clampStoryProgress((value - a) / (b - a));
   return t * t * (3 - 2 * t);

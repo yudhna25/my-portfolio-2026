@@ -4,12 +4,16 @@ import { useScrollStore } from '@/stores/useScrollStore';
 import { useLoadingStore } from '@/stores/useLoadingStore';
 import { storyCameraPath } from '@/3d/utils/cameraPath';
 import { WORKS_IDS } from '@/3d/utils/worksOrbit';
+import { useModeStore } from '@/stores/useModeStore';
+import { withMode } from '@/lib/modeUrl';
 
 // Case study & PRD readers, one per Works project that has one.
 export const CASE_ROUTES = { edura: '/projects/edura', kintra: '/projects/kintra', finshield: '/projects/finshield' };
 const CASE_PATHS = Object.values(CASE_ROUTES);
 export const caseOf = path => Object.keys(CASE_ROUTES).find(id => CASE_ROUTES[id] === path) ?? null;
 const chapters = { hero: 'hero', about: 'about', skills: 'skills', education: 'education', achievements: 'achievements', experience: 'experience', work: 'works', transmission: 'contact' };
+const inMode = href => withMode(href, useModeStore.getState().mode);
+const here = () => location.pathname + location.search + location.hash;
 const finite = value => Number.isFinite(value) && Math.abs(value) < 1e7;
 
 export function readMainSnapshot(value) {
@@ -30,7 +34,7 @@ function readRoute() {
   const key = typeof entry.id === 'string' ? entry.id : crypto.randomUUID();
   const snapshot = path === '/' ? readMainSnapshot(entry.snapshot) : null;
   const chapter = chapters[location.hash.slice(1)];
-  return { path, entry, url: location.pathname + location.search + location.hash, restore: snapshot ? { ...snapshot, key } : path === '/' && chapter
+  return { path, entry, url: here(), restore: snapshot ? { ...snapshot, key } : path === '/' && chapter
     ? { key, chapter, p: 0, selection: chapter === 'works' ? 'edura' : null } : null };
 }
 
@@ -46,16 +50,26 @@ function prepare(route) {
   else state.setStoryPosition('hero', 0, 0, false);
 }
 
+// A remembered mode is not in the address yet.
+if (inMode(here()) !== here()) history.replaceState(history.state, '', inMode(here()));
 const initial = readRoute();
 prepare(initial);
 export const useRouteStore = create(() => ({ ...initial,
   sync: () => {
+    useModeStore.getState().adopt(location.search);
     const route = readRoute(), current = useRouteStore.getState();
     if (route.url === current.url && route.entry.id === current.entry.id) return;
     prepare(route);
     useRouteStore.setState(route);
   },
 }));
+
+// Switching mode keeps the entry and its place in history; only the address changes.
+useModeStore.subscribe((state, before) => {
+  if (state.mode === before.mode || inMode(here()) === here()) return;
+  history.replaceState(history.state, '', inMode(here()));
+  useRouteStore.setState({ url: here() });
+});
 
 function saveMainEntry() {
   const state = useScrollStore.getState();
@@ -75,13 +89,13 @@ export function navigateRoute(event, href) {
   if (event && (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
   event?.preventDefault();
   const from = useRouteStore.getState().path === '/' ? saveMainEntry() : null;
-  history.pushState({ stellar: { id: crypto.randomUUID(), from } }, '', href);
+  history.pushState({ stellar: { id: crypto.randomUUID(), from } }, '', inMode(href));
   useRouteStore.getState().sync();
 }
 
 export function pushMainAnchor(id) {
   saveMainEntry();
-  history.pushState({ stellar: { id: crypto.randomUUID() } }, '', `/#${id}`);
+  history.pushState({ stellar: { id: crypto.randomUUID() } }, '', inMode(`/#${id}`));
 }
 
 export function returnToWorks() {

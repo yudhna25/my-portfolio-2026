@@ -3,14 +3,15 @@ import { useTranslation } from 'react-i18next';
 import { gsap, ScrollSmoother, ScrollTrigger } from '@/hooks/useGSAPSetup';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useScrollStore } from '@/stores/useScrollStore';
-import { navigationSections } from '@/data/navigation';
+import { navigationSections, useNavigationSections } from '@/data/navigation';
 import { pushMainAnchor } from '@/stores/useRouteStore';
 import '@/styles/star-map.css';
 
 // Fixed journey index along the left edge: eight chapters as numbered stations. The current chapter is lit; choosing another flies the camera
 // there along the real scroll path, so the chapter waves play on the way.
 const NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
-const CHAPTER_INDEX = { hero: 0, portal: 0, about: 1, skills: 2, education: 3, achievements: 4, experience: 5, departure: 5, works: 6, finale: 6, contact: 7 };
+// Story chapters that belong to a section of another name.
+const SECTION_OF = { portal: 'hero', departure: 'experience', works: 'work', finale: 'work', contact: 'transmission' };
 
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
@@ -31,6 +32,7 @@ const pendingChapter = (from) => {
 
 export function StarMapIndex() {
   const { t } = useTranslation();
+  const sections = useNavigationSections();
   const reduced = useReducedMotion();
   const flight = useRef(null);
   const route = useRef(null);
@@ -64,16 +66,16 @@ export function StarMapIndex() {
       }
       if (event.key === '?') { event.preventDefault(); document.getElementById('key-legend')?.togglePopover(); return; }
       const index = Number(event.key) - 1;
-      if (Number.isInteger(index) && index >= 0 && index < navigationSections.length) {
+      if (Number.isInteger(index) && index >= 0 && index < sections.length) {
         event.preventDefault();
         document.getElementById('key-legend')?.hidePopover?.();
-        flyRef.current(navigationSections[index].id);
+        flyRef.current(sections[index].id);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
-  const active = CHAPTER_INDEX[chapter] ?? 0;
+  }, [sections]);
+  const active = Math.max(0, sections.findIndex(section => section.id === (SECTION_OF[chapter] ?? chapter)));
   // Out of the way while the Hero and the portal dive own the frame.
   const shown = chapter !== 'hero' && chapter !== 'portal';
 
@@ -155,7 +157,7 @@ export function StarMapIndex() {
         <span ref={route} className="absolute inset-0 origin-top scale-y-0 bg-[var(--accent-amber,#F2A65A)] opacity-70" />
       </span>
       <ol className="relative flex flex-col gap-1">
-        {navigationSections.map((section, index) => {
+        {sections.map((section, index) => {
           const current = index === active;
           const name = t(`nav.${section.key}`);
           return (
@@ -179,7 +181,7 @@ export function StarMapIndex() {
         })}
       </ol>
       </div>
-      <p aria-hidden="true" className="mt-4 min-h-[2.75rem] w-20 pl-1 font-mono text-sm uppercase leading-snug tracking-[0.12em] text-white/85">{t(`nav.${navigationSections[active].key}`)}</p>
+      <p aria-hidden="true" className="mt-4 min-h-[2.75rem] w-20 pl-1 font-mono text-sm uppercase leading-snug tracking-[0.12em] text-white/85">{t(`nav.${sections[active].key}`)}</p>
     </nav>
   </>);
 }

@@ -1,0 +1,33 @@
+/* Video Editor: words stand in the night sky above the estate, never on the land. */
+[data-video-chapters] {
+  --bg-void: #080A14;
+  --text-primary: #F1F2F4;
+  --text-secondary: #C6C9D4;
+  color: var(--text-primary);
+}
+
+.video-chapter {
+  min-height: 170vh;
+  padding: 7.5rem 1.5rem 60vh;
+}
+
+.video-column {
+  position: relative;
+  isolation: isolate;
+  max-width: 34rem;
+  text-shadow: 0 1px 0.875rem rgb(8 10 20 / 0.9);
+}
+
+/* A pool of night behind the words, feathered away before it reads as a box. */
+.video-column::before {
+  content: '';
+  position: absolute;
+  inset: -4rem -7rem;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgb(8 10 20 / 0.9), rgb(8 10 20 / 0.74) 60%, rgb(8 10 20 / 0));
+}
+
+@media (min-width: 1024px) {
+  .video-chapter { padding-inline: 8.5rem 2rem; }
+}
