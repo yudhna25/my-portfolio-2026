@@ -19,3 +19,7 @@ FPS trên GPU thật: máy cloud không có GPU. Trang có số khung hình ở 
 
 ## Giới hạn của bản thử
 Căn nhà, cây và cá còn là ảnh tĩnh. Chỉ hố đen, đĩa sáng và mặt nước chạy thời gian thực.
+
+## Đo trên máy thật (30/12/2026)
+
+Jue mở bản chạy thử trên máy tính của mình và đọc được 55 đến 60 khung hình mỗi giây. Chưa đo trên điện thoại thật.
