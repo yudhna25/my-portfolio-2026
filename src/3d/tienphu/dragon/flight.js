@@ -115,6 +115,6 @@ export const createAttempt = () => ({ koi: { at: new Vector3(), heading: at(1, 0
 
 /** What the rest of the world needs to know about the dragon, frame by frame. */
 export const createOmen = (view) => ({
-  on: false, map: null, x: 0.5, y: 0.5, light: 0, hush: 0, roar: new Vector4(), splash: { count: 0, x: 0, z: 0 },
+  on: false, map: null, at: new Vector3(), x: 0.5, y: 0.5, light: 0, hush: 0, roar: new Vector4(), splash: { count: 0, x: 0, z: 0 },
   waterline: at(0, -0.75, 10).project(view.camera).y * 0.5 + 0.5,
 });

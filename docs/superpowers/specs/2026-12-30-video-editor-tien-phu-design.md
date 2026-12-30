@@ -175,7 +175,7 @@ Giữ các font của site để ba chế độ vẫn là một người. Khác 
 
 Mình chọn cách đầu cho máy tính. Điện thoại và máy yếu dùng cách thứ hai.
 
-- **Mô hình:** bản phác có khoảng 1,19 triệu đa giác. Bản web tối đa 350.000 ở mức cao và 150.000 ở mức vừa. Cỏ, vảy, ngói và hoa dùng instancing hoặc texture.
+- **Mô hình:** bản phác có khoảng 1,19 triệu đa giác. Bản web tối đa 390.000 ở mức cao (nới từ 350.000 sau khi dựng, để cầu và mái giữ được nét). Máy chậm tự bỏ bóng cảnh dưới nước, rồi giảm độ phân giải. Cỏ, vảy, ngói và hoa dùng instancing hoặc texture.
 - **Ánh sáng:** nướng ánh đĩa và đèn vào texture. Lúc rồng bay có thêm một lớp sáng nướng riêng, tăng giảm theo rồng.
 - **Hố đen:** đây là phần nặng nhất vì chiếm gần nửa màn hình. Mình sẽ tính đường đi tia sáng một lần, lưu thành bản đồ, rồi mỗi khung hình chỉ xoay đĩa trên bản đồ đó. Shader hố đen hiện tại không bị sửa.
 - **Dung lượng:** cảnh tối đa 8 MB ở mức cao và 3 MB trên điện thoại. Code của chế độ tối đa 40 kB gzip. Cả hai chỉ tải khi chọn chế độ này.

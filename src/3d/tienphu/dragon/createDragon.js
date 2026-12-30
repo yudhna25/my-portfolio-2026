@@ -76,7 +76,7 @@ export function createDragon(gl, parts, view) {
   const glow = add(Mesh, card, { ...light, depthTest: false, vertexShader: CARD_VERT, fragmentShader: BURST_FRAG, uniforms: ember }, 6);
   burst.uCentre.value.copy(GATE);
 
-  const camera = view.camera.clone();
+  let camera = view.camera;
   const p = new Vector3(), q = new Vector3(), back = new Vector3(), side = new Vector3(), head = new Vector3(), toward = new Vector3();
 
   /** Lays the spine along the flight with the neck at `arc`, plus a slow swell that grows toward the tail. */
@@ -108,8 +108,9 @@ export function createDragon(gl, parts, view) {
     spineMap.needsUpdate = true;
   }
 
-  /** Draws one moment. `cover` is the visible part of the frame (x, y, width, height). */
-  function draw(state, time, cover, width, height) {
+  /** Draws one moment through `lens`, which already frames the window. */
+  function draw(state, time, lens, width, height) {
+    camera = lens;
     if (target.width !== width || target.height !== height) target.setSize(width, height);
     shared.uTime.value = time;
     const flying = state.head !== null;
@@ -145,9 +146,7 @@ export function createDragon(gl, parts, view) {
     ember.uCentre.value.copy(flying ? head : at);
     glow.visible = ember.uStrength.value > 0.004;
 
-    const fullWidth = width / cover.z, fullHeight = height / cover.w;
-    camera.setViewOffset(fullWidth, fullHeight, cover.x * fullWidth, (1 - cover.y - cover.w) * fullHeight, width, height);
-    pixels.value = fullHeight * camera.projectionMatrix.elements[5] * cover.w * 0.5;
+    pixels.value = height * camera.projectionMatrix.elements[5] * 0.5;
     const previous = gl.getRenderTarget(), alpha = gl.getClearAlpha();
     gl.setRenderTarget(target);
     gl.setClearAlpha(0);

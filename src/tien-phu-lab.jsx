@@ -8,7 +8,8 @@ import { TienPhuSky } from '@/3d/tienphu/TienPhuSky';
 import { SpiritLake } from '@/3d/tienphu/SpiritLake';
 import { SpiritDragon } from '@/3d/tienphu/dragon/SpiritDragon';
 import { createOmen } from '@/3d/tienphu/dragon/flight';
-import { createTienPhuView, VIEW_ASPECT } from '@/3d/tienphu/view';
+import { SpiritEstate } from '@/3d/tienphu/estate/SpiritEstate';
+import { aimLens, createTienPhuView, EYE, TARGET, VIEW_ASPECT } from '@/3d/tienphu/view';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useMediaQuery } from '@/3d/hooks/useMediaQuery';
 import land from '@/assets/tien-phu-lab/tien-phu-land.webp';
@@ -24,9 +25,13 @@ i18n.addResourceBundle('en', 'lab', en, true, true);
 const query = new URLSearchParams(window.location.search);
 const MOMENT = query.has('at') ? Number(query.get('at')) : null;
 const CROP = query.get('crop')?.split(',').map(Number);
+// ?eye=x,y,z&look=x,y,z stands somewhere in the estate; ?flat shows the still picture of the land instead.
+const PLACE = query.get('eye')?.split(',').map(Number) ?? EYE;
+const LOOK = query.get('look')?.split(',').map(Number) ?? TARGET;
+const FLAT = query.has('flat');
 
 /** Crops the 16:9 scene to fill any window. A window too narrow for all of it can be dragged sideways. */
-function Cover({ coverRef }) {
+function Cover({ coverRef, lensRef }) {
   const size = useThree((state) => state.size);
   const canvas = useThree((state) => state.gl.domElement);
   const pan = useRef({ at: 0.3, to: 0.3 });
@@ -63,6 +68,7 @@ function Cover({ coverRef }) {
     } else {
       coverRef.current.set(0, 0, 1, VIEW_ASPECT / aspect);
     }
+    aimLens(lensRef.current, PLACE, LOOK, coverRef.current, size.width, size.height);
   }, -2);
   return null;
 }
@@ -89,12 +95,15 @@ export default function TienPhuLab() {
   const view = useMemo(() => createTienPhuView(), []);
   const skyRef = useRef(null);
   const coverRef = useRef(new Vector4(0, 0, 1, 1));
+  const lensRef = useRef(null);
+  lensRef.current ??= view.camera.clone();
   const omenRef = useRef(null);
   omenRef.current ??= createOmen(view);
   const [ready, setReady] = useState(false);
   const [fps, setFps] = useState(null);
   const [moment, setMoment] = useState(MOMENT);
   const onReady = useCallback(() => setReady(true), []);
+  const onEstate = useCallback(ok => { document.body.dataset.estate = ok ? 'ready' : 'failed'; }, []);
   useEffect(() => { // steps the story frame by frame: dispatch a `moment` event with the second as detail
     const step = event => setMoment(event.detail);
     window.addEventListener('moment', step);
@@ -106,10 +115,11 @@ export default function TienPhuLab() {
       <h1 className="sr-only">{t('tienPhu.title')}</h1>
       <div className="absolute inset-0" role="img" aria-label={t('tienPhu.scene')}>
         <Canvas dpr={[1, 1.5]} gl={{ antialias: false, powerPreference: 'high-performance' }} flat linear>
-          <Cover coverRef={coverRef} />
-          <TienPhuSky view={view} skyRef={skyRef} coverRef={coverRef} width={small ? 1280 : 1920} height={small ? 720 : 1080} octaves={small ? 3 : 4} frozen={reduced} onReady={onReady} omenRef={omenRef} />
-          {ready && <SpiritLake view={view} skyRef={skyRef} coverRef={coverRef} land={land} lakeMask={lakeMask} omenRef={omenRef} frozen={reduced} />}
-          {ready && !reduced && <SpiritDragon view={view} coverRef={coverRef} omenRef={omenRef} at={moment} />}
+          <Cover coverRef={coverRef} lensRef={lensRef} />
+          <TienPhuSky view={view} skyRef={skyRef} lensRef={lensRef} width={small ? 1280 : 1920} height={small ? 720 : 1080} octaves={small ? 3 : 4} frozen={reduced} aurora={!FLAT} onReady={onReady} omenRef={omenRef} />
+          {ready && !FLAT && <SpiritEstate view={view} skyRef={skyRef} lensRef={lensRef} omenRef={omenRef} frozen={reduced} onReady={onEstate} />}
+          {ready && FLAT && <SpiritLake view={view} skyRef={skyRef} coverRef={coverRef} lensRef={lensRef} land={land} lakeMask={lakeMask} omenRef={omenRef} frozen={reduced} />}
+          {ready && !reduced && <SpiritDragon view={view} lensRef={lensRef} omenRef={omenRef} at={moment} />}
           <Meter onSample={setFps} />
         </Canvas>
       </div>

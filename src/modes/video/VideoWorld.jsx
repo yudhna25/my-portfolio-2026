@@ -8,7 +8,8 @@ import { TienPhuSky } from '@/3d/tienphu/TienPhuSky';
 import { SpiritLake } from '@/3d/tienphu/SpiritLake';
 import { SpiritDragon } from '@/3d/tienphu/dragon/SpiritDragon';
 import { createOmen } from '@/3d/tienphu/dragon/flight';
-import { createTienPhuView } from '@/3d/tienphu/view';
+import { SpiritEstate } from '@/3d/tienphu/estate/SpiritEstate';
+import { aimLens, createTienPhuView, EYE } from '@/3d/tienphu/view';
 import { FULLSCREEN_VERT } from '@/3d/shaders/tienPhuSky';
 import { farMouth, portalProgress, portalSmooth } from '@/3d/utils/portal';
 import { useScrollStore } from '@/stores/useScrollStore';
@@ -20,19 +21,65 @@ import { coverOf, journeyAt } from './journey';
 // Local checks can hold the dragon at one second of its story: ?dragon=12.2
 const DRAGON_AT = import.meta.env.DEV && window.location.search.includes('dragon=') ? Number(new URLSearchParams(window.location.search).get('dragon')) : null;
 
-/** Scroll drives the frame; the camera follows a moment behind, like something with weight. */
-function Journey({ coverRef, still }) {
+const RADIANS = Math.PI / 180;
+
+/**
+ * Scroll drives the lens, which follows a moment behind, like something with weight.
+ * `inside`: it walks through the estate. Otherwise it stands still and the picture is framed for it.
+ */
+function Journey({ coverRef, lensRef, inside, still }) {
   const size = useThree(state => state.size);
   const pose = useRef(null);
-  const goal = useRef({});
+  const goal = useRef([]);
+  const drift = useRef({ time: 0, x: 0, y: 0, toX: 0, toY: 0 });
+  useEffect(() => {
+    if (still) return undefined;
+    const lean = (event) => {
+      if (event.pointerType === 'touch') return;
+      drift.current.toX = event.clientX / window.innerWidth * 2 - 1;
+      drift.current.toY = event.clientY / window.innerHeight * 2 - 1;
+    };
+    window.addEventListener('pointermove', lean, { passive: true });
+    return () => window.removeEventListener('pointermove', lean);
+  }, [still]);
   useFrame((_, delta) => {
     const { storyChapter, chapterProgress } = useScrollStore.getState();
     const next = journeyAt(storyChapter, chapterProgress, goal.current);
-    const now = pose.current ??= { ...next };
-    const k = still ? 1 : 1 - Math.exp(-Math.min(delta, 0.1) * 5);
-    for (const key of ['x', 'y', 'zoom']) now[key] += (next[key] - now[key]) * k;
-    coverOf(now, size.width / size.height, coverRef.current);
+    if (inside) next[6] = storyChapter === 'portal' ? next[6] : 1;
+    else for (let i = 0; i < 3; i++) next[i] = EYE[i];
+    const now = pose.current ??= [...next], air = drift.current, step = Math.min(delta, 0.1);
+    const k = still ? 1 : 1 - Math.exp(-step * 5);
+    for (let i = 0; i < now.length; i++) now[i] += (next[i] - now[i]) * k;
+    coverOf(now[4], now[5], now[6], size.width / size.height, coverRef.current);
+    let x = now[0], y = now[1], z = now[2];
+    const down = inside ? now[3] : 2.18;
+    if (inside && !still) { // a breath of its own, and a slight lean toward the pointer
+      air.time += step;
+      air.x += (air.toX - air.x) * (1 - Math.exp(-step * 2.5));
+      air.y += (air.toY - air.y) * (1 - Math.exp(-step * 2.5));
+      const reach = z / 88;
+      x += (0.9 * air.x + 0.35 * Math.sin(air.time * 0.21)) * reach;
+      y += (-0.35 * air.y + 0.16 * Math.sin(air.time * 0.33 + 1)) * reach;
+    }
+    aimLens(lensRef.current, [x, y, z], [x, y - Math.tan(down * RADIANS) * z, 0], coverRef.current, size.width, size.height);
   }, -2);
+  return null;
+}
+
+const SLOW = 1 / 44; // seconds a frame may take, on average, before the scene gives something up
+
+/** Counts two seconds of frames at a time and calls `onSlow` when the machine falls behind. */
+function Pace({ onSlow }) {
+  const seen = useRef({ frames: 0, time: -1.5 }); // the first moments only warm the shaders up
+  useFrame((_, delta) => {
+    const now = seen.current;
+    if (delta > 0.25) return; // a hidden tab or a page still loading says nothing about the machine
+    now.time += delta;
+    if (now.time > 0) now.frames += 1;
+    if (now.time < 2) return;
+    if (now.time / now.frames > SLOW) onSlow();
+    now.time = now.frames = 0;
+  });
   return null;
 }
 
@@ -84,27 +131,39 @@ export function VideoWorld({ covers, staticMotion = false, onReady }) {
   const view = useMemo(() => createTienPhuView(), []);
   const skyRef = useRef(null);
   const coverRef = useRef(new Vector4(0, 0, 1, 1));
+  const lensRef = useRef(null);
+  lensRef.current ??= view.camera.clone();
   const omenRef = useRef(null);
   omenRef.current ??= createOmen(view);
-  const [ready, setReady] = useState(false);
+  // Large screens walk through the estate; small ones, and any that cannot load it, keep the picture.
+  const [estate, setEstate] = useState('loading');
+  const [eased, setEased] = useState(0); // 1: water without the estate in it, 2: also one pixel per point
+  const ease = useCallback(() => setEased(level => Math.min(2, level + 1)), []);
+  const inside = !small && estate === 'ready';
+  const [painted, setPainted] = useState(false);
+  const ready = painted && (small || estate !== 'loading');
   const [paused, setPaused] = useState(false);
   const seen = useScrollStore(state => portalProgress(state.storyChapter, state.chapterProgress, staticMotion) >= 0.46);
   const reading = useScrollStore(state => portalProgress(state.storyChapter, state.chapterProgress, staticMotion) >= covers);
-  // Films come first: no new dragon rises while the works are being watched.
-  const calm = useScrollStore(state => state.storyChapter === 'works');
-  const painted = useCallback(() => { setReady(true); onReady?.(true); }, [onReady]);
+  // A new dragon rises only where the lens stands back far enough to hold all of it, and never over the films.
+  const wide = useScrollStore(state => ['about', 'contact'].includes(state.storyChapter));
+  const onPainted = useCallback(() => setPainted(true), []);
+  const onEstate = useCallback(ok => setEstate(ok ? 'ready' : 'failed'), []);
+  useEffect(() => { onReady?.(ready); }, [onReady, ready]);
   useEffect(() => () => onReady?.(false), [onReady]);
   const frozen = staticMotion || paused;
 
   return <>
     <div aria-hidden="true" data-video-world={ready ? 'ready' : 'loading'} className={`pointer-events-none fixed inset-0 z-0 ${seen && ready ? '' : 'invisible'}`}>
-      <SceneBoundary fallback={<Still onShown={painted} />}>
-      <Canvas dpr={[1, 1.5]} gl={{ antialias: false, powerPreference: 'high-performance' }} flat linear
+      <SceneBoundary fallback={<Still onShown={onPainted} />}>
+      <Canvas dpr={eased > 1 ? 1 : [1, 1.5]} gl={{ antialias: false, powerPreference: 'high-performance' }} flat linear
         frameloop={seen || !ready ? 'always' : 'never'} className="pointer-events-none!">
-        <Journey coverRef={coverRef} still={staticMotion} />
-        <TienPhuSky view={view} skyRef={skyRef} coverRef={coverRef} width={small ? 1280 : 1920} height={small ? 720 : 1080} octaves={small ? 3 : 4} frozen={frozen} onReady={painted} omenRef={omenRef} />
-        {ready && <SpiritLake view={view} skyRef={skyRef} coverRef={coverRef} land={land} lakeMask={lakeMask} omenRef={omenRef} frozen={frozen} />}
-        {ready && !staticMotion && <SpiritDragon view={view} coverRef={coverRef} omenRef={omenRef} frozen={frozen} mayStart={reading && !calm} at={DRAGON_AT} />}
+        <Journey coverRef={coverRef} lensRef={lensRef} inside={inside} still={staticMotion} />
+        <TienPhuSky view={view} skyRef={skyRef} lensRef={lensRef} width={small ? 1280 : 1920} height={small ? 720 : 1080} octaves={small ? 3 : 4} frozen={frozen} aurora={!small && estate !== 'failed'} onReady={onPainted} omenRef={omenRef} />
+        {painted && !small && estate !== 'failed' && <SpiritEstate view={view} skyRef={skyRef} lensRef={lensRef} omenRef={omenRef} frozen={frozen} reflect={eased === 0} onReady={onEstate} />}
+        {inside && reading && eased < 2 && <Pace key={eased} onSlow={ease} />}
+        {ready && !inside && <SpiritLake view={view} skyRef={skyRef} coverRef={coverRef} lensRef={lensRef} land={land} lakeMask={lakeMask} omenRef={omenRef} frozen={frozen} />}
+        {ready && !staticMotion && <SpiritDragon view={view} lensRef={lensRef} omenRef={omenRef} frozen={frozen} mayStart={reading && wide} at={DRAGON_AT} />}
         <Mouth covers={covers} still={staticMotion} />
       </Canvas>
       </SceneBoundary>

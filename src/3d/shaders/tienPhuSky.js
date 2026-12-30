@@ -167,10 +167,37 @@ export const TONE_GLSL = /* glsl */ `
 // Shows the sky with a soft glare read from its own mip chain, so the glow costs three fetches.
 export const TIEN_PHU_VIEW_FRAG = /* glsl */ `
   uniform sampler2D uSkyMap;
-  uniform vec4 uCover;
-  uniform vec4 uRoar; // where the dragon looks at the viewer (0..1 of the frame), ring radius, strength
+  uniform mat3 uToSky; // from the window to the traced sky, whichever way the lens turns
+  uniform vec4 uRoar; // where the dragon looks at the viewer (0..1 of the traced sky), ring radius, strength
+  uniform vec4 uAurora; // the hole's place in degrees, strength, time
+  uniform mat4 uFromSky; // back from the traced sky to a direction in the world
   varying vec2 vUv;
   ${TONE_GLSL}
+  float roll(float x, float seed) {
+    float i = floor(x), f = fract(x);
+    f = f * f * (3.0 - 2.0 * f);
+    vec2 h = fract(sin(vec2(i, i + 1.0) * 127.1 + seed * 311.7) * 43758.5453);
+    return mix(h.x, h.y, f);
+  }
+  // One folded curtain over the ancient tree, gone well before the hole. Its folds drift like cloth in deep water.
+  vec3 aurora(vec2 uv) {
+    vec4 far = uFromSky * vec4(uv * 2.0 - 1.0, 1.0, 1.0);
+    vec3 d = normalize(far.xyz / far.w);
+    float az = degrees(atan(d.x, -d.z)), el = degrees(asin(d.y)), t = uAurora.w;
+    if (az > -5.0 || el < 3.0) return vec3(0.0);
+    vec3 sum = vec3(0.0);
+    for (int k = 0; k < 2; k++) {
+      float fk = float(k), x = az + 0.9 * sin(az * 0.62 + fk * 2.0 + el * 0.18 + t * 0.07);
+      float base = mix(5.7, 7.1, fk) + 0.55 * sin(x * 0.42 + fk + t * 0.05) + 0.30 * sin(x * 1.1 - t * 0.09);
+      float h = el - base, tall = 2.3 * (0.6 + 0.7 * roll(x * 1.6 + t * 0.06, fk + 3.0));
+      float ray = 0.32 + 0.95 * pow(roll(x * 4.0 - t * 0.12, fk + 1.0) * 0.6 + roll(x * 9.0 + t * 0.2, fk + 5.0) * 0.4, 1.4);
+      float veil = h > 0.0 ? exp(-h / tall) : exp(-h * h / 0.1444);
+      float edge = exp(-pow((az + 15.0) / 3.4, 4.0)), q = clamp(h / (tall * 1.7), 0.0, 1.0);
+      sum += veil * ray * edge * mix(1.0, 0.45, fk) * mix(vec3(0.05, 0.60, 0.44), vec3(0.30, 0.15, 0.58), q);
+    }
+    float open = smoothstep(6.6, 11.1, distance(vec2(az, el), uAurora.xy));
+    return sum * 0.52 * open * uAurora.z;
+  }
   vec3 glare(vec2 uv, float level) {
     vec2 d = vec2(0.5) * exp2(level) / vec2(textureSize(uSkyMap, 0));
     vec3 sum = textureLod(uSkyMap, uv + d, level).rgb + textureLod(uSkyMap, uv - d, level).rgb
@@ -178,7 +205,8 @@ export const TIEN_PHU_VIEW_FRAG = /* glsl */ `
     return max(sum * 0.25 - 0.10, 0.0);
   }
   void main() {
-    vec2 uv = uCover.xy + vUv * uCover.zw;
+    vec3 way = uToSky * vec3(vUv * 2.0 - 1.0, 1.0);
+    vec2 uv = way.xy / way.z * 0.5 + 0.5;
     if (uRoar.w > 0.0) { // a silent roar: one ring crosses the stars
       vec2 d = (uv - uRoar.xy) * vec2(1.7778, 1.0);
       float r = length(d), band = (r - uRoar.z) / 0.07;
@@ -186,6 +214,7 @@ export const TIEN_PHU_VIEW_FRAG = /* glsl */ `
     }
     vec3 c = texture2D(uSkyMap, uv).rgb;
     c += glare(uv, 3.0) * 0.12 + glare(uv, 5.0) * 0.12 + glare(uv, 7.0) * vec3(0.24, 0.17, 0.10);
+    if (uAurora.z > 0.0) c += aurora(uv);
     gl_FragColor = vec4(filmic(c * 0.92), 1.0);
   }
 `;

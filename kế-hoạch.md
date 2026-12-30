@@ -464,7 +464,7 @@ Cấu hình: `AGENTS.md` (Codex + OpenCode), `CLAUDE.md` (Claude), skill `tools/
 | # | Task | Agent | P | Giờ | Deps |
 |:---|:---|:---|:---:|:---|:---|
 | 6.1, 6.8-6.10 | Chương Achievements & Certifications | Claude | P0 | 4h | Phase 5 |
-| 6.2-6.7, 6.11, 6.12 | Hạ tầng chế độ và Video Editor (khung chế độ xong 30/12, đang làm rồng) | Claude | P0 | 9h | 6.10 |
+| 6.2-6.7, 6.11, 6.12 | Hạ tầng chế độ và Video Editor (khung chế độ xong 30/12, rồng đã duyệt, tiên phủ 3D chờ xem thử) | Claude | P0 | 9h | 6.10 |
 | 6.13, 6.14 | 3D Artist, QA cuối | Claude | P1 | 3h | 6.12 |
 
 **Tổng ước lượng: ~161 giờ**
@@ -498,7 +498,7 @@ Cấu hình: `AGENTS.md` (Codex + OpenCode), `CLAUDE.md` (Claude), skill `tools/
 - [ ] Email + số điện thoại + URL chính xác của 4 kênh liên hệ (Email, LinkedIn, Behance, Facebook)
 - [ ] Nội dung bio, experience, education Vi+En (Claude sẽ soạn — cần bạn duyệt)
 - [ ] Achievements: ảnh 2 giải Đồ án Xuất sắc của Arena (Jue bổ sung sau), ảnh Green Academy; năm của kỳ 2 Arena. IELTS đã thất lạc bản giấy
-- [x] Art direction Video Editor (tiên phủ bên linh hồ): spec đã duyệt 30/12/2026, đang ở chặng 1 (mẫu hình và bản thử web)
+- [x] Art direction Video Editor (tiên phủ bên linh hồ): spec đã duyệt 30/12/2026, khung chế độ và rồng đã duyệt, tiên phủ 3D thật chờ xem thử
 - [ ] Video Editor cần từ Jue: showreel, 6 đến 9 dự án, danh sách phần mềm
 - [ ] Brainstorm art direction riêng cho 3D Artist
 - [ ] Domain riêng (mua sau khi ra mắt bản `*.vercel.app`)
