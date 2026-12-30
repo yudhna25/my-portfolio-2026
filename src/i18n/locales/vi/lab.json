@@ -113,5 +113,14 @@
       "ai": "AI · ChatGPT / Claude / Antigravity"
     },
     "reset": "Trả về gốc"
+  },
+  "tienPhu": {
+    "title": "Tiên phủ, bản thử",
+    "intro": "Chạm hoặc rê trên mặt linh hồ để gợn nước và linh khí lan ra.",
+    "loading": "Đang gọi hố đen…",
+    "fps": "{{value}} khung hình mỗi giây",
+    "still": "Chuyển động đang giảm theo tuỳ chọn hệ thống.",
+    "scene": "Căn nhà tu tiên bên linh hồ, phía sau là hố đen với đĩa sáng đang quay",
+    "introNarrow": "Chạm mặt linh hồ để linh khí lan ra. Kéo ngang để xem hết cảnh."
   }
 }

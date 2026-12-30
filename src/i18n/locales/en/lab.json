@@ -113,5 +113,14 @@
       "ai": "AI · ChatGPT / Claude / Antigravity"
     },
     "reset": "Return to origins"
+  },
+  "tienPhu": {
+    "title": "Immortal estate, prototype",
+    "intro": "Touch or sweep across the spirit lake to send ripples and qi over the water.",
+    "loading": "Calling the black hole…",
+    "fps": "{{value}} frames per second",
+    "still": "Motion is reduced to match your system setting.",
+    "scene": "A xianxia house beside the spirit lake, with a black hole and its turning disk behind it",
+    "introNarrow": "Touch the spirit lake to send qi over the water. Drag sideways to see the whole scene."
   }
 }

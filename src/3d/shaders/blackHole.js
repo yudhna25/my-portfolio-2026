@@ -37,28 +37,18 @@ export const PORTAL_IMAGE_GLSL = /* glsl */ `
   }
 `;
 
-export const BLACK_HOLE_FRAG = /* glsl */ `
-  uniform float uTime;
-  uniform float uDiskIntensity;
-  uniform vec3 uObserver;
-  uniform mat4 uCameraMatrix;
-  uniform mat4 uInverseProjection;
-  uniform mat3 uDiskFrame;
-  uniform float uDiskWarm;
-  // Angular speed at the innermost stable orbit (rad/s) and the flow-layer period (s).
-  #define DISK_SPIN 0.85
-  #define DISK_FLOW 7.0
-  ${PORTAL_IMAGE_GLSL}
-  // Soft amber blackbody seen through the disk's own glare: embers, orange, gold,
+// Shared with the Video Editor sky, which shades the same disk from stored rays.
+export const DISK_PALETTE_GLSL = /* glsl */ `// Soft amber blackbody seen through the disk's own glare: embers, orange, gold,
   // warm cream at the hottest inner lanes. Never blue-white, never saturated red.
   vec3 diskPalette(float t) {
     vec3 c = mix(vec3(0.62, 0.17, 0.03), vec3(1.0, 0.43, 0.10), smoothstep(0.05, 0.42, t));
     c = mix(c, vec3(1.0, 0.64, 0.27), smoothstep(0.38, 0.74, t));
     return mix(c, vec3(1.0, 0.84, 0.60), smoothstep(0.72, 1.2, t));
   }
-  varying vec2 vUv;
+`;
 
-  float hash(vec3 p) {
+// Value noise behind every gas streak.
+export const VALUE_NOISE_GLSL = /* glsl */ `float hash(vec3 p) {
     p = fract(p * 0.1031);
     p += dot(p, p.yzx + 33.33);
     return fract((p.x + p.y) * p.z);
@@ -71,11 +61,10 @@ export const BLACK_HOLE_FRAG = /* glsl */ `
       mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x),
       mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y), f.z);
   }
-  float turbulence(vec3 p) {
-    return noise(p) * 0.55 + noise(p * 2.03) * 0.3 + noise(p * 4.01) * 0.15;
-  }
-  ${FORMATION_GLSL}
-  // Gas streaks, periodic in angle: radially fine, azimuthally long. Octaves finer
+`;
+
+// Moving gas of the accretion disk: density, Doppler shift, opacity.
+export const DISK_GAS_GLSL = /* glsl */ `// Gas streaks, periodic in angle: radially fine, azimuthally long. Octaves finer
   // than the pixel footprint settle to their mean instead of aliasing into rings.
   float diskGas(float r, float phase, float seed, float footprint) {
     vec3 q = vec3(r * 2.4 + seed, cos(phase) * 1.7, sin(phase) * 1.7);
@@ -130,7 +119,10 @@ export const BLACK_HOLE_FRAG = /* glsl */ `
     float opacity = clamp((inner * (1.0 - smoothstep(6.5, 9.0, r)) * (0.30 + 0.75 * streak) + plunge) * 1.1, 0.0, 0.94);
     return vec4(diskPalette(temperature) * intensity, opacity);
   }
-  vec3 acceleration(vec3 p, float angularMomentum2) {
+`;
+
+// Light bending: one RK4 step along a null geodesic.
+export const GEODESIC_GLSL = /* glsl */ `vec3 acceleration(vec3 p, float angularMomentum2) {
     // RK4 substages can cross the horizon; bound gravity before any division.
     float r2 = max(dot(p, p), 1.0);
     return -1.5 * angularMomentum2 * p / (r2 * r2 * sqrt(r2));
@@ -146,7 +138,27 @@ export const BLACK_HOLE_FRAG = /* glsl */ `
     p += h / 6.0 * (v + 2.0 * v2 + 2.0 * v3 + v4);
     v += h / 6.0 * (a1 + 2.0 * a2 + 2.0 * a3 + a4);
   }
-  void main() {
+`;
+
+export const BLACK_HOLE_FRAG = /* glsl */ `
+  uniform float uTime;
+  uniform float uDiskIntensity;
+  uniform vec3 uObserver;
+  uniform mat4 uCameraMatrix;
+  uniform mat4 uInverseProjection;
+  uniform mat3 uDiskFrame;
+  uniform float uDiskWarm;
+  // Angular speed at the innermost stable orbit (rad/s) and the flow-layer period (s).
+  #define DISK_SPIN 0.85
+  #define DISK_FLOW 7.0
+  ${PORTAL_IMAGE_GLSL}
+  ${DISK_PALETTE_GLSL}  varying vec2 vUv;
+
+  ${VALUE_NOISE_GLSL}  float turbulence(vec3 p) {
+    return noise(p) * 0.55 + noise(p * 2.03) * 0.3 + noise(p * 4.01) * 0.15;
+  }
+  ${FORMATION_GLSL}
+  ${DISK_GAS_GLSL}  ${GEODESIC_GLSL}  void main() {
     vec4 formation = stellarFormation(vUv);
     float birth = uFinaleEnabled > 0.5 ? smoothstep(0.0, 0.4, uFinaleHole)
       : uOpening.x > 0.5 ? smoothstep(0.40, 0.50, uOpening.y) : 1.0;
